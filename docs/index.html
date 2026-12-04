@@ -169,8 +169,8 @@ header{padding:9px 14px 8px}.game button{min-height:30px}
 .optb i{font-style:normal;transition:transform .2s}.optb.on{background:#fff;color:#10261C}.optb.on i{transform:rotate(180deg)}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.opts button{height:30px;border-radius:8px;border:0;background:rgba(255,255,255,.1);color:#fff;font:800 12px Inter,sans-serif}.opts button.arm{background:#C0262D}
 .ground{display:flex;flex-direction:column;gap:6px}
-.cockpit .pitch{position:relative;background:none;padding:6px 0 7px;gap:2px;border-radius:0;--av:31px}
-.cockpit .pitch.supercoach{--av:25px;gap:0}
+.cockpit .pitch{position:relative;background:none;padding:6px 0 7px;border-radius:0}
+
 .cockpit .pitch::before{content:"";position:absolute;top:0;bottom:0;left:20px;right:0;background:linear-gradient(180deg,#1F7A4C,#176B41);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);border-radius:12px}
 .cockpit .line{position:relative;display:flex;align-items:center}
 .cockpit .line .lt{width:20px;flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;letter-spacing:.08em;color:#8A978E;text-align:center}
@@ -211,9 +211,18 @@ header{padding:9px 14px 8px}.game button{min-height:30px}
 .pl .pr{opacity:.7}
 .dugout .ints .pl,.dugout .emgs .pl{padding-left:12px}
 @media (max-width:767px){.pl .pr{display:none}.pl .bt{padding:0;background:none}.pl .bt b{display:none}.pl .bt.in u{background:#9B4DB5;color:#fff}.pl .bt.em u{background:#E0504F;color:#fff}.dugout .ints .pl,.dugout .emgs .pl{padding-left:0}}
+
+/* field scales with --av (set by fitField) */
+.pl .nm{font-size:clamp(11px,calc(var(--av,31px)*.27),15px)}
+.pl .sb{height:clamp(15px,calc(var(--av,31px)*.4),22px);min-width:clamp(20px,calc(var(--av,31px)*.55),30px);border-radius:11px;font-size:clamp(9.5px,calc(var(--av,31px)*.26),13px);top:calc(var(--av,31px)/2 - clamp(8px,calc(var(--av,31px)*.2),11px));left:calc(50% + var(--av,31px)/2 - 10px)}
+.pl .cv{width:clamp(14px,calc(var(--av,31px)*.36),20px);height:clamp(14px,calc(var(--av,31px)*.36),20px);font-size:clamp(9px,calc(var(--av,31px)*.24),12px)}
+.pl .nm .ck{width:clamp(11px,calc(var(--av,31px)*.28),15px);height:clamp(11px,calc(var(--av,31px)*.28),15px);font-size:clamp(7.5px,calc(var(--av,31px)*.19),10px)}
+.cockpit .pitch,.cockpit .pitch.supercoach{gap:0}
+@media (max-width:767px){body.wide header{padding:7px 12px 6px}body.wide .brand b{font-size:22px}body.wide .sub{font-size:8.5px}body.wide .help{width:30px;height:30px;font-size:13px}body.wide .game{margin-top:6px}body.wide .game button{min-height:26px;font-size:11px}
+ body.wide main{padding-top:8px;gap:6px;padding-bottom:72px}body.wide .sub{margin-top:1px}body.wide .badge{font-size:9px;padding:2px 6px}.dugout .dh:not(.dh2){display:none}.band{padding:3px 9px}}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
- .cockpit .pitch{--av:40px;gap:4px;padding:10px 0}.cockpit .pitch.supercoach{--av:28px;gap:0;padding:6px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
+ .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
  .ints,.emgs,.emgs.open{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dugout{--av:34px}
  .emgbar{display:none}.dh2{display:block;margin-top:4px}.strip{padding:8px 12px}}
 </style>
@@ -631,6 +640,15 @@ const end=()=>{if(y0==null)return;y0=null;const v=dy/Math.max(1,performance.now(
 sh.addEventListener("touchend",end,{passive:true});sh.addEventListener("touchcancel",end,{passive:true});
 // the dimmed backdrop never scrolls the page behind it
 if(bg)bg.addEventListener("touchmove",(e)=>{if(e.target===bg)e.preventDefault();},{passive:false});}
+
+// grow the field to fill the screen: biggest avatars that still leave no scroll (bench drawer ignored)
+function fitField(){const pt=document.querySelector(".cockpit .pitch");if(!pt)return;const dg=document.querySelector(".dugout");const wide=innerWidth>=768;const sc=st.game==="supercoach";
+const em=document.querySelector(".emgs.open");if(em)em.style.display="none";
+let a=wide?(sc?52:64):(sc?46:58);const min=sc?24:28;
+const put=(v)=>{pt.style.setProperty("--av",v+"px");if(dg)dg.style.setProperty("--av",Math.round(v*(wide?.75:.82))+"px");};
+put(a);while(a>min&&document.documentElement.scrollHeight>innerHeight+1){a-=2;put(a);}
+if(em)em.style.display="";}
+let fitT;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitField,120);});
 function render(){
 const t=st.tab;let head=`<header><div class="brand"><div><b>MONEY<span>BALL</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:auto;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">NRL FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
 let ctrl="";if(t==="engine")ctrl=engineCtrl();
@@ -642,7 +660,7 @@ const askbar=t==="ask"?`<div class="askbar"><input id="askq" placeholder="e.g. c
 const fid=document.activeElement&&document.activeElement.id;const hadFocus=fid==="q";
 const ov=overlayKey();const staged=ov?" staged":"";
 document.getElementById("app").innerHTML=`<div class="stagewrap${staged}">`+head+`<main style="${t==="ask"?"padding-bottom:150px":""}">${ctrl}${body}</main></div>`+askbar+nav+(st.addFor&&!st.sel?outPicker():"")+(st.pick&&!st.sel?picker():"")+(st.sel?sheet():"")+(st.legend?legend():"")+(st.mu&&!st.sel?muSheet():"")+(st.filt&&!st.sel?filterSheet():"")+(st.cmpA&&!st.sel?cmpSheet():"");
-document.body.classList.toggle("wide",st.tab==="team");afterRender(ov);
+document.body.classList.toggle("wide",st.tab==="team");afterRender(ov);fitField();
 document.body.style.overflow=st.sel||st.legend||st.pick||st.addFor||st.mu||st.filt||st.cmpA?"hidden":"";
 if(hadFocus||fid==="pq"){const q=document.getElementById(fid);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}}
 document.addEventListener("click",(e)=>{const b=e.target.closest("[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;

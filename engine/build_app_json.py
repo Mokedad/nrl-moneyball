@@ -42,6 +42,9 @@ for p in P:
     d['health']={'status':hl['status'],'line':hl['line'],'call':call_h[0] if call_h else None,'why':call_h[1] if call_h else None}
     pos=POS_OF.get(p['name']); team_now=TEAM.get(p['name'])
     d['matchup']=MU.player_matchup(p['name'],team_now,pos,NOW_ROUND,OPP,MT) if pos and team_now else None
+    a=av.get(p['name'],{})
+    d['pg']={'tck':round(a.get('TCK',0),1),'run_m':round(a.get('MG',0)),'kick_m':round(a.get('KM',0)),
+             'mt':round(a.get('MT',0),1),'err':round(a.get('ER',0)+a.get('PC',0),1),'lb':round(a.get('LB',0),2),'t':round(a.get('T',0),2)} if a else None
     d.update(sym=sym,n1=n1,n2=n2,note=note)
     # split the spec's AVOID / TRAP into what it actually means
     if p['trade_signal']=='AVOID / TRAP':

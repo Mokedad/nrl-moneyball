@@ -42,7 +42,7 @@ h2{margin:0;font-size:22px;font-weight:800}.sec{display:flex;flex-direction:colu
 .list .card{flex-direction:row;align-items:center;padding:10px 12px}
 .sorts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.sorts button{min-height:40px;border-radius:8px;font-size:12px;font-weight:800;border:1px solid #DCE3DC;background:#fff;color:#3D5247}
 .sorts button.on{background:#0B5D3B;color:#fff;border-color:#0B5D3B}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #DCE3DC;display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #DCE3DC;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:6}
 nav button{border:0;background:none;min-height:58px;font-size:11px;font-weight:800;color:#5B6B62;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav button.on{color:#0B5D3B}nav button.on::before{content:"";width:28px;height:3px;border-radius:2px;background:#F5B700;margin-bottom:2px}
 .sheetbg{position:fixed;inset:0;background:rgba(16,38,28,.45);z-index:9;display:flex;align-items:flex-end;justify-content:center}
@@ -62,6 +62,29 @@ nav button.on{color:#0B5D3B}nav button.on::before{content:"";width:28px;height:3
 .askbar button{height:44px;border-radius:22px;border:0;background:#0B5D3B;color:#fff;font-weight:800;padding:0 18px}
 .foot{font-size:11px;color:#5B6B62;text-align:center}
 .leg{display:flex;gap:10px;align-items:flex-start}
+.game{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.18);border-radius:999px;padding:3px;margin-top:10px}
+.game button{min-height:32px;border:0;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.04em;background:transparent;color:#fff}
+.game button.on{background:#F5B700;color:#10261C}
+.hl{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;align-self:flex-start}
+.bar{display:grid;grid-template-columns:92px 1fr 86px;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.bar .tr{height:10px;border-radius:5px;background:#E6EAE5;overflow:hidden}.bar .tr i{display:block;height:100%;border-radius:5px}
+.bar em{font-style:normal;font-size:11px;font-weight:800;text-align:right}
+.note2{font-size:12px;color:#5B6B62;line-height:1.4}
+.pitch{background:linear-gradient(180deg,#1F7A4C,#176B41);border-radius:16px;padding:12px 8px;display:flex;flex-direction:column;gap:8px}
+.line{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.lt{font-size:10px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.75);text-align:center}
+.slot{width:31%;max-width:118px;min-height:84px;border-radius:10px;background:#fff;border:0;font:inherit;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;cursor:pointer}
+.slot.empty{background:rgba(255,255,255,.14);border:1.5px dashed rgba(255,255,255,.6);color:#fff}
+.slot .nm{font-size:12px;font-weight:800;text-align:center;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.slot .pr{font-size:10px;color:#5B6B62;font-weight:700}
+.slot .cv{position:absolute;top:-6px;left:-4px;width:20px;height:20px;border-radius:50%;background:#F5B700;color:#10261C;font-size:11px;font-weight:800;display:grid;place-items:center}
+.slot .fl{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+.bench{background:#fff;border:1px solid #DCE3DC;border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;gap:6px}
+.bench .slot{background:#F3F5F0}.bench .slot.empty{background:#fff;border-color:#B9C5BC;color:#5B6B62}
+.rate{background:#10261C;color:#fff;border-radius:14px;padding:14px;display:flex;gap:14px;align-items:center}
+.rate b.big{font-size:46px;line-height:1;color:#F5B700}
+.sug{display:flex;flex-direction:column;gap:6px}.sug .box{font-size:13px}
+.cap-in{width:92px;height:34px;border-radius:8px;border:1px solid #DCE3DC;padding:0 8px;font:inherit;font-weight:700}
 </style>
 </head>
 <body>
@@ -115,9 +138,10 @@ f.label.push("fit, 3+ games");
 return f;}
 
 const E=(s)=>String(s==null?"":s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const k=(n)=>"$"+Math.round(n/1000)+"k";
+const k=(n)=>n>=1e6?"$"+(n/1e6).toFixed(2)+"m":"$"+Math.round(n/1000)+"k";
 let DATA=[],MU=null;
-let st={view:"round",tab:"engine",pos:"ALL",max:0,club:"",q:"",wOnly:false,sort:"avg_score",sel:null,stats:false,legend:false,convo:[],watch:[]};
+let st={view:"round",tab:"engine",pos:"ALL",max:0,club:"",q:"",wOnly:false,sort:"avg_score",sel:null,stats:false,legend:false,convo:[],watch:[],game:"fantasy",pick:null,pq:""};
+try{const g=localStorage.getItem("mb-game");if(g==="supercoach")st.game=g;}catch(e){}
 try{const w=JSON.parse(localStorage.getItem("mb-watch")||"[]");if(Array.isArray(w))st.watch=w;}catch(e){}
 function set(o){Object.assign(st,o);render();}
 const icon=(s,sz)=>`<span class="ic" style="background:${s.t};width:${sz||40}px;height:${sz||40}px"><svg width="${(sz||40)*.5}" height="${(sz||40)*.5}" viewBox="0 0 24 24" fill="none" stroke="${s.c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${s.d1}"/>${s.d2?`<path d="${s.d2}"/>`:""}</svg></span>`;
@@ -126,9 +150,76 @@ const anchors=(p,sz)=>{const a=sp(p.n1),b=sp(p.n2);if(!p.n1)return"";return `<di
 function card(p){const s=SYM[p.sym||"NONE"];const out=p.health&&p.health.status!=="FIT";
 return `<button class="card" data-open="${p.player_id}"><div class="row">${icon(s)}<div style="min-width:0"><div class="name">${E(p.full_name||p.name)}</div>
 <div class="meta">${clubTag(p.team)}${out?`<span class="out">${p.health.status==="RETURNING"?"RETURNING":"OUT"}</span>`:""}<span style="color:${s.c};letter-spacing:.06em">${E(p.sym||"NO EDGE")}</span> · ${E(p.positions.join("/"))} · ${k(p.current_price)}</div></div></div>
-${anchors(p)}${p.note?`<span class="note">${E(p.note)}</span>`:""}</button>`;}
+${highlight(p)}${highlight(p)}${anchors(p)}${p.note?`<span class="note">${E(p.note)}</span>`:""}</button>`;}
 function row(p){const s=SYM[p.sym||"NONE"];return `<button class="card" data-open="${p.player_id}">${icon(s,34)}<div style="flex:1;min-width:0"><div class="name" style="font-size:15px">${E(p.full_name||p.name)}</div><div class="meta">${clubTag(p.team)}${E(p.positions.join("/"))} · ${k(p.current_price)}</div></div>
 <div style="text-align:right"><b class="num" style="font-size:24px">${Math.round(p[st.sort==="cash_spread"?"cash_spread":st.sort==="min_5g"?"min_5g":"avg_score"])}</b><div class="meta" style="justify-content:flex-end">${st.sort==="cash_spread"?"VS BE":st.sort==="min_5g"?"FLOOR":"AVG"}</div></div></button>`;}
+const PG=(p,k)=>k==="avg_score"||k==="avg_mins"||k==="min_5g"||k==="base_pct"?p[k]:k==="err"?(p.pg&&p.avg_mins>=20?Math.round(p.pg.err/p.avg_mins*800)/10:null):(p.pg||{})[k];
+const STATS=[["avg_score","Points",1],["avg_mins","Minutes",1],["tck","Tackles",1],["run_m","Run metres",1],["min_5g","Floor",1],["err","Errors /80min",-1]];
+let PCT={};
+function buildPct(){PCT={};const by={};
+for(const p of DATA){if(p.matches<5)continue;const g=p.positions[0];(by[g]=by[g]||[]).push(p);}
+for(const g in by)for(const [k,,dir] of STATS){const v=by[g].map((p)=>PG(p,k)).filter((x)=>x!=null).sort((a,b)=>a-b);
+for(const p of by[g]){const x=PG(p,k);if(x==null)continue;let lo=0;while(lo<v.length&&v[lo]<x)lo++;let hi=lo;while(hi<v.length&&v[hi]===x)hi++;
+let pc=((lo+hi)/2)/v.length;if(dir<0)pc=1-pc;(PCT[p.player_id]=PCT[p.player_id]||{})[k]=pc;}}}
+function tier(pc){if(pc>=.9)return ["Top "+Math.max(1,Math.round((1-pc)*100))+"%","#16803C","#DFF4E5"];if(pc>=.75)return ["Top 25%","#16803C","#DFF4E5"];
+if(pc>=.4)return ["Average","#5B6B62","#EEF1EE"];if(pc>=.25)return ["Below average","#A16207","#FDF1C7"];return ["Bottom 25%","#C0262D","#FCE3E3"];}
+function highlight(p){const P=PCT[p.player_id];if(!P)return"";let best=null;
+for(const [k,l] of STATS){if(k==="avg_score")continue;if(P[k]!=null&&(!best||P[k]>best[1]))best=[l,P[k]];}
+if(!best||best[1]<.75)return"";const t=tier(best[1]);return `<span class="hl" style="color:${t[1]};background:${t[2]}">▲ ${t[0]} ${best[0].toLowerCase()} · ${p.positions[0]}</span>`;}
+function stack(p){const P=PCT[p.player_id];if(!P)return `<div class="box"><span class="lbl">HOW HE STACKS UP</span><span class="note2">Needs 5+ games to compare.</span></div>`;
+return `<div class="box"><span class="lbl">HOW HE STACKS UP · VS OTHER ${p.positions[0]}s</span>${STATS.map(([k,l])=>{if(P[k]==null)return"";const t=tier(P[k]);const raw=PG(p,k);
+const val=k==="base_pct"?Math.round(raw*100)+"%":Math.round(raw*10)/10;
+return `<div class="bar"><span>${l} <b style="color:#10261C">${val}</b></span><span class="tr"><i style="width:${Math.max(4,Math.round(P[k]*100))}%;background:${t[1]}"></i></span><em style="color:${t[1]}">${t[0]}</em></div>`;}).join("")}
+<span class="note2">Green = better than most at his position. Red = a weak spot. Floor = his lowest score in the last 5. Errors: fewer is better.</span></div>`;}
+const FORMATS={
+fantasy:{name:"NRL Fantasy",lines:[["HOK",["HOK"],1],["MID",["MID"],3],["EDG",["EDG"],2],["HLF",["HLF"],2],["CTR",["CTR"],2],["WFB",["WFB"],3]],bench:4},
+supercoach:{name:"SuperCoach",lines:[["HOK",["HOK"],1],["FRF",["MID"],2],["2RF",["EDG","MID"],3],["HFB",["HLF"],1],["5/8",["HLF"],1],["CTW",["CTR","WFB"],4],["FLB",["WFB"],1],["FLEX",null,1]],bench:4}};
+function slots(){const F=FORMATS[st.game];const out=[];for(const [lab,el,n] of F.lines)for(let i=0;i<n;i++)out.push({id:lab+i,lab:lab,el:el});
+for(let i=0;i<F.bench;i++)out.push({id:"BEN"+i,lab:"BENCH",el:null,bench:true});return out;}
+function loadTeam(){try{return JSON.parse(localStorage.getItem("mb-team-"+st.game)||"null")||{s:{},c:null,v:null,cap:""};}catch(e){return {s:{},c:null,v:null,cap:""};}}
+function saveTeam(T){try{localStorage.setItem("mb-team-"+st.game,JSON.stringify(T));}catch(e){}}
+const byId=(id)=>DATA.find((p)=>p.player_id===id);
+function flagOf(p){if(p.health&&p.health.status!=="FIT")return ["OUT","#C0262D"];if(p.sym==="SIREN")return ["!","#C0262D"];
+if(p.sym==="TICKING CLOCK")return ["SELL","#C2410C"];if(p.sym==="LIVEWIRE")return ["TRAP","#A16207"];return null;}
+function rateTeam(T){const S=slots().filter((x)=>!x.bench);const ps=S.map((x)=>byId(T.s[x.id])).filter(Boolean);
+if(ps.length<S.length)return null;
+const q=ps.reduce((a,p)=>a+((PCT[p.player_id]||{}).avg_score||.5),0)/ps.length;
+const flags=ps.filter(flagOf).length;let r=2+8*q-0.6*flags;if(T.c&&byId(T.c)&&(PCT[T.c]||{}).min_5g>=.75)r+=.3;
+return Math.max(1,Math.min(10,Math.round(r*10)/10));}
+function suggestions(T){const used=new Set(Object.values(T.s));const out=[];
+for(const x of slots()){if(x.bench)continue;const p=byId(T.s[x.id]);if(!p)continue;const f=flagOf(p);if(!f)continue;
+const alt=DATA.filter((q)=>!used.has(q.player_id)&&q.casualty_status==="FIT"&&q.matches>=3&&!flagOf(q)&&q.current_price<=p.current_price+50000&&
+(x.el?x.el.some((e)=>q.positions.indexOf(e)>-1):true)&&q.avg_3g>=p.avg_3g-3).sort((a,b)=>(b.min_5g-a.min_5g)||(b.avg_3g-a.avg_3g))[0];
+if(alt)out.push({out:p,in:alt,why:f[0]==="OUT"?(p.health.line):f[0]==="SELL"?"price about to turn":f[0]==="TRAP"?"relies on tries":"role risk"});}
+return out.slice(0,4);}
+function team(){const T=loadTeam();const F=FORMATS[st.game];const S=slots();const total=S.reduce((a,x)=>a+((byId(T.s[x.id])||{}).current_price||0),0);
+const filled=S.filter((x)=>T.s[x.id]).length;const rate=rateTeam(T);const sug=suggestions(T);
+const slot=(x)=>{const p=byId(T.s[x.id]);if(!p)return `<button class="slot empty" data-slot="${x.id}"><span style="font-size:20px;font-weight:800">+</span><span class="nm">${x.lab}</span></button>`;
+const f=flagOf(p);const c=CLUB[p.team]||["","#DCE3DC","#DCE3DC"];
+return `<button class="slot" data-slot="${x.id}">${T.c===p.player_id?`<span class="cv">C</span>`:T.v===p.player_id?`<span class="cv" style="background:#fff;border:1.5px solid #10261C">V</span>`:""}${f?`<span class="fl" style="background:${f[1]}">${f[0]}</span>`:""}
+<span style="width:28px;height:6px;border-radius:3px;background:linear-gradient(90deg,${c[1]} 60%,${c[2]} 60%)"></span><span class="nm">${E((p.full_name||p.name).split(" ").slice(-1)[0])}</span>
+<span class="pr">${x.lab} · ${k(p.current_price)}</span><span class="pr" style="color:#10261C">${Math.round(p.avg_3g)} L3</span></button>`;};
+let h=`<section class="sec"><div class="sechead"><h2 class="num">MY ${F.name.toUpperCase()} TEAM</h2><span>${filled}/${S.length} picked</span></div>`;
+if(st.game==="supercoach")h+=`<div class="box" style="background:#FDF1C7;border-color:#F5D77A"><span class="note2" style="color:#6B4E00"><b>SuperCoach layout, Fantasy numbers.</b> SuperCoach prices and scores aren't loaded yet, so prices and averages below are NRL Fantasy's.</span></div>`;
+h+=`<div class="rate"><div style="text-align:center"><b class="num big">${rate==null?"–":rate}</b><div style="font-size:10px;font-weight:800;letter-spacing:.1em">/ 10</div></div>
+<div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:15px">${rate==null?"Fill your "+S.filter((x)=>!x.bench).length+" starters to get a rating":rate>=8?"Strong side. Keep the cash cows growing.":rate>=6?"Solid. A couple of fixes below.":"Needs work. Start with the red flags."}</b>
+<span style="font-size:12px;opacity:.85">Team value ${k(total)}${T.cap?` · cap $${T.cap}k · ${total>T.cap*1000?"<b style=color:#FF8A80>over by "+k(total-T.cap*1000)+"</b>":"left "+k(T.cap*1000-total)}`:""}</span></div></div>
+<div class="row" style="gap:8px;font-size:12px;font-weight:700;color:#5B6B62">Salary cap $<input class="cap-in" id="capin" inputmode="numeric" placeholder="e.g. 11950" value="${E(T.cap)}">k<span class="note2">(enter this season's cap)</span></div>
+<div class="pitch">${F.lines.map(([lab,,n])=>`<div class="lt">${lab}</div><div class="line">${S.filter((x)=>x.lab===lab&&!x.bench).map(slot).join("")}</div>`).join("")}</div>
+<div class="bench"><div class="lt" style="color:#5B6B62">BENCH</div><div class="line">${S.filter((x)=>x.bench).map(slot).join("")}</div></div>`;
+if(sug.length)h+=`<div class="sug"><h2 class="num" style="font-size:20px">FIXES THE ENGINE WOULD MAKE</h2>${sug.map((g)=>`<div class="box"><span><b style="color:#C0262D">OUT</b> ${E(g.out.full_name||g.out.name)} <span class="note2">(${E(g.why)})</span></span><span><b style="color:#16803C">IN</b> ${E(g.in.full_name||g.in.name)} · ${k(g.in.current_price)} · ${Math.round(g.in.avg_3g)} last 3 vs ${Math.round(g.out.avg_3g)} · floor ${g.in.min_5g} vs ${g.out.min_5g}</span></div>`).join("")}</div>`;
+h+=`<div class="row"><button class="btn" data-copyteam="1">Copy team list</button><button class="btn" data-clearteam="1" style="color:#C0262D">${st.clearArm?"Tap again to clear":"Clear team"}</button></div>
+<p class="note2">This doesn't log in to your ${F.name} account: neither game offers a way for other apps to change your team. Plan here, then make the same moves in the official app.</p></section>`;
+return h;}
+function picker(){const T=loadTeam();const x=slots().find((y)=>y.id===st.pick);if(!x)return"";const cur=byId(T.s[x.id]);const used=new Set(Object.values(T.s));
+const q=(st.pq||"").toLowerCase();
+const L=DATA.filter((p)=>!used.has(p.player_id)&&(x.el?x.el.some((e)=>p.positions.indexOf(e)>-1):true)&&(!q||words(p).indexOf(q)>-1||((CLUB[p.team]||[""])[0]).toLowerCase().indexOf(q)>-1))
+.sort((a,b)=>(b.casualty_status==="FIT")-(a.casualty_status==="FIT")||b.avg_3g-a.avg_3g).slice(0,40);
+return `<div class="sheetbg" data-close="1"><div class="sheet"><div class="row"><b class="num" style="font-size:24px">${cur?"CHANGE":"PICK"} ${x.lab}</b><button class="x" data-close="1">×</button></div>
+${cur?`<div class="box"><b>${E(cur.full_name||cur.name)}</b><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn" data-open="${cur.player_id}">Profile</button><button class="btn" data-setc="${cur.player_id}">Captain</button><button class="btn" data-setv="${cur.player_id}">Vice</button><button class="btn" data-remove="${x.id}" style="color:#C0262D">Remove</button></div></div>`:""}
+<label class="search" style="border:1px solid #DCE3DC"><input id="pq" type="search" placeholder="Search players" value="${E(st.pq||"")}" autocomplete="off"></label>
+<span class="note2">Sorted by last-3 average. ${x.el?"Eligible: "+x.el.join(", "):"Any position"}.</span>
+${L.map((p)=>{const f=flagOf(p);return `<button class="card" data-put="${p.player_id}" style="flex-direction:row;align-items:center;padding:10px 12px">${icon(SYM[p.sym||"NONE"],34)}<div style="flex:1;min-width:0"><div class="name" style="font-size:15px">${E(p.full_name||p.name)}</div><div class="meta">${clubTag(p.team)}${E(p.positions.join("/"))} · ${k(p.current_price)}${f?` · <b style="color:${f[1]}">${f[0]}</b>`:""}</div>${highlight(p)}</div><div style="text-align:right"><b class="num" style="font-size:22px">${Math.round(p.avg_3g)}</b><div class="meta">LAST 3</div></div></button>`;}).join("")}</div></div>`;}
 function words(p){return [p.name,p.full_name||""].concat(p.aka||[]).join(" ").toLowerCase();}
 function pool(){const q=st.q.trim().toLowerCase();return DATA.filter((p)=>(st.pos==="ALL"||p.positions.indexOf(st.pos)>-1)&&(!st.max||p.current_price<st.max)&&(!st.club||p.team===st.club)&&(!st.wOnly||st.watch.indexOf(p.player_id)>-1)&&
 (!q||q.split(/\s+/).every((w)=>words(p).indexOf(w)>-1)||((CLUB[p.team]||[""])[0]).toLowerCase().indexOf(q)>-1||p.positions.join(" ").toLowerCase().indexOf(q)>-1||(p.sym||"").toLowerCase().indexOf(q)>-1));}
@@ -179,7 +270,7 @@ return `<div class="sheetbg" data-close="1"><div class="sheet" role="dialog" ari
 <div class="box" style="background:#F3F5F0;border:0;flex-direction:row;align-items:center;gap:12px">${icon(sy,52)}<div><span class="lbl" style="color:${sy.c}">${E(s.sym||"NO EDGE")}</span>${anchors(s,30)}</div></div>
 ${s.note?`<span class="note" style="font-size:14px">${E(s.note)}</span>`:""}
 <div class="row" style="gap:6px;flex-wrap:wrap"><span class="sig">${E(SIG[s.trade_signal]||s.trade_signal)}</span>${s.cap?`<span class="sig" style="background:#F5B700;color:#10261C">CAPTAINCY #${s.cap}</span>`:""}</div>
-<div class="box"><div class="row" style="gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:${dot}"></span><span class="lbl">HEALTH</span><b style="font-size:14px">${E(h.line||"Fit · no club injury listed")}</b></div>
+${stack(s)}<div class="box"><div class="row" style="gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:${dot}"></span><span class="lbl">HEALTH</span><b style="font-size:14px">${E(h.line||"Fit · no club injury listed")}</b></div>
 ${h.call?`<span class="note"><b style="color:${dot}">Engine: ${E(h.call)}.</b> ${E(h.why)}</span><span class="foot" style="text-align:left">Return date is the club's estimate.</span>`:""}</div>
 ${m?`<div class="box"><div class="row" style="gap:8px"><span class="lbl">MATCHUP R${MU?MU.round:""}</span><span style="font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;background:${mb[0]};color:${mb[1]}">${E(m.word)}</span></div><span class="note">${E(m.text)}</span></div>`:""}
 ${dpp?`<div class="box"><span class="lbl">BY POSITION PLAYED · 2026</span><div class="grid6 h"><span></span><span>GAMES</span><span>AVG</span><span>MINS</span><span>RUN M</span><span>KICK M</span></div>
@@ -193,22 +284,30 @@ function legend(){return `<div class="sheetbg" data-close="1"><div class="sheet"
 ${LEG.map((l)=>`<div class="leg">${icon(SYM[l[0]],40)}<div><b style="color:${SYM[l[0]].c};font-size:13px;letter-spacing:.06em">${l[0]}</b><div class="note">${l[1]}</div></div></div>`).join("")}
 <span class="note">Two numbers on every card are the reason for the call. The line under them says it in plain words.</span></div></div>`;}
 function render(){
-const t=st.tab;let head=`<header><div class="brand"><div><b>MONEY<span>BALL</span></b><div class="sub">NRL FANTASY ENGINE</div></div><span class="badge">2026 · FINAL ROUND</span><button class="help" data-legend="1" aria-label="What the symbols mean">?</button></div>`;
+const t=st.tab;let head=`<header><div class="brand"><div><b>MONEY<span>BALL</span></b><div class="sub">NRL FANTASY ENGINE</div></div><span class="badge">2026 · FINAL ROUND</span><button class="help" data-legend="1" aria-label="What the symbols mean">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">NRL FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
 if(t==="engine"){const any=st.pos!=="ALL"||st.max||st.club||st.wOnly||st.q;
 head+=`<div class="tabs"><button class="${st.view==="round"?"on":""}" data-view="round">This round</button><button class="${st.view==="all"?"on":""}" data-view="all">All players</button></div>
 <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6B62" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search first or last name, club, position" value="${E(st.q)}" autocomplete="off"></label>
 <div class="chips"><button class="chip ${st.wOnly?"on":""}" data-wonly="1">Watchlist ${st.watch.length}</button>${any?`<button class="chip clear" data-clear="1">Clear all</button>`:""}
 ${POS.map((p)=>`<button class="chip ${st.pos===p?"on":""}" data-pos="${p}">${p==="ALL"?"All":p}</button>`).join("")}${PRICE.map((x)=>`<button class="chip ${st.max===x[1]?"on":""}" data-max="${x[1]}">${x[0]}</button>`).join("")}</div>`;}
 head+=`</header>`;
-const body=t==="engine"?engine():t==="matchups"?matchups():ask();
-const nav=`<nav>${[["engine","Engine","M4 20V10M10 20V4M16 20v-7M22 20H2"],["matchups","Matchups","M4 6h16M4 12h10M4 18h6"],["ask","Ask","M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"]].map((n)=>`<button class="${t===n[0]?"on":""}" data-tab="${n[0]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${n[2]}"/></svg>${n[1]}</button>`).join("")}</nav>`;
+const body=t==="engine"?(st.game==="supercoach"?`<div class="box" style="background:#FDF1C7;border-color:#F5D77A"><span class="note2" style="color:#6B4E00"><b>SuperCoach numbers aren't loaded yet.</b> Calls below use NRL Fantasy prices and scores. SuperCoach scores differently, so treat them as a guide.</span></div>`:"")+engine():t==="team"?team():t==="matchups"?matchups():ask();
+const nav=`<nav>${[["engine","Engine","M4 20V10M10 20V4M16 20v-7M22 20H2"],["team","My Team","M12 3l8 4v5c0 5-4 8-8 9c-4-1-8-4-8-9V7z"],["matchups","Matchups","M4 6h16M4 12h10M4 18h6"],["ask","Ask","M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"]].map((n)=>`<button class="${t===n[0]?"on":""}" data-tab="${n[0]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${n[2]}"/></svg>${n[1]}</button>`).join("")}</nav>`;
 const askbar=t==="ask"?`<div class="askbar"><input id="askq" placeholder="Ask about players, prices, positions" autocomplete="off"><button data-send="1">Ask</button></div>`:"";
-const hadFocus=document.activeElement&&document.activeElement.id==="q";
-document.getElementById("app").innerHTML=head+`<main style="${t==="ask"?"padding-bottom:150px":""}">${body}</main>`+askbar+nav+(st.sel?sheet():"")+(st.legend?legend():"");
-document.body.style.overflow=st.sel||st.legend?"hidden":"";
-if(hadFocus){const q=document.getElementById("q");q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
-document.addEventListener("click",(e)=>{const b=e.target.closest("[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
-if(d.close!==undefined&&(e.target===b||b.classList.contains("x")))return set({sel:null,legend:false,stats:false});
+const fid=document.activeElement&&document.activeElement.id;const hadFocus=fid==="q";
+document.getElementById("app").innerHTML=head+`<main style="${t==="ask"?"padding-bottom:150px":""}">${body}</main>`+askbar+nav+(st.pick&&!st.sel?picker():"")+(st.sel?sheet():"")+(st.legend?legend():"");
+document.body.style.overflow=st.sel||st.legend||st.pick?"hidden":"";
+if(hadFocus||fid==="pq"){const q=document.getElementById(fid);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}}
+document.addEventListener("click",(e)=>{const b=e.target.closest("[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
+if(d.close!==undefined&&(e.target===b||b.classList.contains("x")))return st.sel&&st.pick?set({sel:null}):set({sel:null,legend:false,stats:false,pick:null,pq:""});
+if(d.game){try{localStorage.setItem("mb-game",d.game);}catch(x){}return set({game:d.game,pick:null});}
+if(d.slot)return set({pick:d.slot,pq:""});
+if(d.put){const T=loadTeam();T.s[st.pick]=+d.put;saveTeam(T);return set({pick:null,pq:""});}
+if(d.setc||d.setv){const T=loadTeam();const id=+(d.setc||d.setv);if(d.setc){T.c=id;if(T.v===id)T.v=null;}else{T.v=id;if(T.c===id)T.c=null;}saveTeam(T);return set({pick:null});}
+if(d.remove){const T=loadTeam();const id=T.s[d.remove];delete T.s[d.remove];if(T.c===id)T.c=null;if(T.v===id)T.v=null;saveTeam(T);return set({pick:null});}
+if(d.clearteam){if(confirmClear()){st.clearArm=false;saveTeam({s:{},c:null,v:null,cap:loadTeam().cap});render();}return;}
+if(d.copyteam){const T=loadTeam();const txt=slots().map((x)=>{const p=byId(T.s[x.id]);return x.lab+": "+(p?(p.full_name||p.name)+(T.c===p.player_id?" (C)":T.v===p.player_id?" (VC)":""):"-");}).join("\n");
+(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="Copied";}).catch(()=>{b.textContent="Copy failed";});return;}
 if(d.close!==undefined)return;
 if(d.open)return set({sel:+d.open,stats:false});if(d.tab)return set({tab:d.tab,sel:null});if(d.view)return set({view:d.view});
 if(d.pos)return set({pos:d.pos});if(d.max)return set({max:st.max===+d.max?0:+d.max});if(d.club!==undefined)return set({club:st.club===d.club?"":d.club});
@@ -216,9 +315,11 @@ if(d.sort)return set({sort:d.sort});if(d.wonly)return set({wOnly:!st.wOnly,view:
 if(d.legend)return set({legend:true});if(d.stats)return set({stats:!st.stats});
 if(d.watch){const id=+d.watch;const w=st.watch.indexOf(id)>-1?st.watch.filter((i)=>i!==id):st.watch.concat([id]);try{localStorage.setItem("mb-watch",JSON.stringify(w));}catch(x){}return set({watch:w});}
 if(d.ask)return runAsk(d.ask);if(d.send){const i=document.getElementById("askq");return runAsk(i&&i.value);}});
-document.addEventListener("input",(e)=>{if(e.target.id==="q"){st.q=e.target.value;if(st.q&&st.view==="round")st.view="all";render();}});
-document.addEventListener("keydown",(e)=>{if(e.target.id==="askq"&&e.key==="Enter")runAsk(e.target.value);if(e.key==="Escape"&&(st.sel||st.legend))set({sel:null,legend:false});});
-fetch("players.json").then((r)=>r.json()).then((d)=>{DATA=d;render();}).catch(()=>{document.getElementById("app").innerHTML="<main><p>Couldn't load players.json.</p></main>";});
+document.addEventListener("input",(e)=>{if(e.target.id==="pq"){st.pq=e.target.value;render();return;}if(e.target.id==="capin"){const T=loadTeam();T.cap=e.target.value.replace(/[^\d]/g,"");saveTeam(T);return;}if(e.target.id==="q"){st.q=e.target.value;if(st.q&&st.view==="round")st.view="all";render();}});
+document.addEventListener("change",(e)=>{if(e.target.id==="capin")render();});
+function confirmClear(){st.clearArm=!st.clearArm;if(st.clearArm){render();return false;}return true;}
+document.addEventListener("keydown",(e)=>{if(e.target.id==="askq"&&e.key==="Enter")runAsk(e.target.value);if(e.key==="Escape"&&(st.sel||st.legend||st.pick))set({sel:null,legend:false,pick:null});});
+fetch("players.json").then((r)=>r.json()).then((d)=>{DATA=d;buildPct();render();}).catch(()=>{document.getElementById("app").innerHTML="<main><p>Couldn't load players.json.</p></main>";});
 fetch("matchups.json").then((r)=>r.json()).then((m)=>{MU=m;render();}).catch(()=>{});
 </script>
 </body>

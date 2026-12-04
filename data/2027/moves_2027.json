@@ -1,7 +1,7 @@
 {
  "source": "https://www.zerotackle.com/nrl-2027-every-clubs-current-full-squad-best-19-ins-and-outs-off-contract-players-232407/",
  "published": "2026-12-04",
- "note": "Manly and Newcastle pages could not be read; their moves come from other clubs' lists. Confirm in preseason.",
+ "note": "Manly and Newcastle pages of the article could not be read. Manly: gains Fatialofa, Mataele, Moale, To'a; loss Garrick (Zero Tackle player movements). Newcastle: gains Niukore, Baker; losses Gagai, Gamble (Catalans), plus De Courcey, Votano, Schiller, Frizell from other clubs' lists. McCarthy (player option) and Manuleleua (club option) not yet confirmed for 2027.",
  "moves": [
   {
    "player": "Grant Anderson",
@@ -905,6 +905,25 @@
    "to": "WTI",
    "destination": "Wests Tigers",
    "leaves_nrl": false
+  },
+  {
+   "player": "Tyson Gamble",
+   "from": "NEW",
+   "to": null,
+   "destination": "Catalans Dragons",
+   "leaves_nrl": true
+  }
+ ],
+ "options": [
+  {
+   "player": "Kyle McCarthy",
+   "club": "NEW",
+   "type": "player option"
+  },
+  {
+   "player": "Francis Manuleleua",
+   "club": "NEW",
+   "type": "club option"
   }
  ]
 }

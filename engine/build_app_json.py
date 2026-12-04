@@ -53,6 +53,8 @@ for p in P:
     d_team=moved or TEAM.get(p['name'])
     d={kk:p[kk] for kk in keep}; d['name']=DISPLAY.get(p['name'],p['name']); d['cap']=p.get('captain_rank'); d['team']=d_team; d['coach_call']=kind
     if mv: d['move']={'from':mv['from'],'to':mv['to'],'dest':mv['destination'],'leaves':mv['leaves_nrl']}
+    _opt=next((o for o in _moves.get('options',[]) if _names.get(str(p['player_id']),{}).get('full_name')==o['player']),None)
+    if _opt: d['option']=_opt['type']
     if mv and mv['leaves_nrl']:
         sym,n1,n2,note=None,'','',f"Leaving the NRL ({mv['destination']}). Not available in 2027."
         d['trade_signal']='LEAVING NRL'; d['cap']=None

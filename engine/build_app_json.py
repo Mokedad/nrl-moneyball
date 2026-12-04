@@ -84,6 +84,9 @@ for i,d in enumerate(_caps,1): d['cap']=i   # re-rank after removing leavers
 for d in out:
     n=_names.get(str(d['player_id']))
     if n: d['full_name'],d['aka']=n['full_name'],n['aka']
+_before=len(out)
+out=[d for d in out if not (d.get('move') or {}).get('leaves')]   # players leaving the NRL are dropped from the app
+print('dropped',_before-len(out),'players leaving the NRL')
 json.dump(out,open('/home/claude/data/players_2027_app.json','w'),separators=(',',':'))
 cards=[MU.game_card(a,b,MT) for a,b in FX[str(NOW_ROUND)]]
 json.dump({'round':NOW_ROUND,'games':cards},open('/home/claude/data/matchups_app.json','w'),separators=(',',':'))

@@ -276,7 +276,7 @@ h+=`<section class="sec">${secH("BEST VALUE","points per $100k")}${reg.slice().s
 h+=`<section class="sec">${secH("BIGGEST DISAPPOINTMENTS","form fell away late")}${reg.filter((p)=>p.avg_score>=45).sort((a,b)=>(a.avg_3g-a.avg_score)-(b.avg_3g-b.avg_score)).slice(0,4).map((p)=>mrow(p,Math.round(p.avg_3g-p.avg_score),"LAST 3 VS AVG")).join("")}</section>`;
 return h;}
 function prep27(P){const A=P.filter((p)=>avail(p)&&p.casualty_status==="FIT");let h="";
-h+=`<div class="box" style="background:#10261C;border:0;color:#fff"><b class="num" style="font-size:24px;color:#F5B700">BUILDING YOUR 2027 TEAM</b><span style="font-size:13px;line-height:1.45;opacity:.9">Start with the must-haves, fill the bench with cash cows, and avoid anyone leaving. Prices are the engine's estimates until official 2027 prices drop.</span>
+h+=`<div class="box" style="background:#10261C;border:0;color:#fff"><b class="num" style="font-size:24px;color:#F5B700">BUILDING YOUR 2027 TEAM</b><span style="font-size:13px;line-height:1.45;opacity:.9">Start with the must-haves and fill the bench with cash cows. Players leaving the NRL are already removed. Prices are the engine's estimates until official 2027 prices drop.</span>
 <button class="btn" data-autofill="1" style="background:#F5B700;color:#10261C;border:0">Fill my empty spots with these picks</button></div>`;
 const must=[];for(const [g,n] of [["HOK",1],["MID",2],["EDG",1],["HLF",1],["CTR",1],["WFB",1]])must.push(...A.filter((p)=>p.positions.indexOf(g)>-1&&p.matches>=8&&must.indexOf(p)<0).sort((a,b)=>b.avg_score-a.avg_score).slice(0,n));
 h+=`<section class="sec">${secH("MUST-HAVES","best average at each position")}${must.map((p)=>mrow(p,k(est27(p)||p.current_price),"EST. 2027")).join("")}</section>`;
@@ -286,7 +286,6 @@ const nc=A.filter((p)=>p.move&&!p.move.leaves&&p.matches>=5).sort((a,b)=>b.avg_s
 if(nc.length)h+=`<section class="sec">${secH("NEW CLUBS","role may change: wait 3 rounds?")}${nc.map((p)=>mrow(p,Math.round(p.avg_score),(CLUB[p.move.from]||[p.move.from])[0]+" →")).join("")}</section>`;
 const dpp=A.filter((p)=>p.positions.length>1&&p.matches>=8).sort((a,b)=>b.avg_score-a.avg_score).slice(0,5);
 h+=`<section class="sec">${secH("DUAL-POSITION FLEX","cover two lines on your bench")}${dpp.map((p)=>mrow(p,Math.round(p.avg_score),p.positions.join("/"))).join("")}</section>`;
-const gone=P.filter((p)=>p.move&&p.move.leaves&&p.matches>=5).sort((a,b)=>b.avg_score-a.avg_score).slice(0,6);
 if(gone.length)h+=`<section class="sec">${secH("LEAVING THE NRL","don't pick · sell if you hold")}${gone.map((p)=>mrow(p,Math.round(p.avg_score),"2026 AVG")).join("")}</section>`;
 const opt=P.filter((p)=>p.option);if(opt.length)h+=`<section class="sec">${secH("CONTRACT NOT CONFIRMED","check before you pick")}${opt.map((p)=>mrow(p,Math.round(p.avg_score),p.option.toUpperCase())).join("")}</section>`;
 return h;}

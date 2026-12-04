@@ -328,6 +328,18 @@ main.swl{animation:swl .22s ease-out}main.swr{animation:swr .22s ease-out}
 
 .opts .saved{grid-column:1/-1;font-size:11px;font-weight:700;color:#9BE3B5;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .opts .saved button{height:auto;background:none;border:0;padding:0;color:#F5B700;font:800 11px Inter,sans-serif;text-decoration:underline}
+
+/* bye-round view: tap R12 / R15 / R18 to fade players who are on the bye that round */
+.strip button.bye{cursor:pointer;font:inherit;font-size:11px;padding:2px 6px;background:transparent;border:1px solid;border-radius:999px;white-space:nowrap}
+.strip button.bye.on{background:#F5B700!important;color:#10261C!important;border-color:#F5B700!important;filter:none}
+.pl.bo .av{opacity:.3;filter:grayscale(1)}
+.pitch .pl.bo .nm,.dugout .pl.bo .nm{background:#F5B700!important;color:#10261C!important}.pl.bo .nm .ck{background:#10261C}
+.dugout .pl.bo .nm::after{content:""}
+.pl.bo .nm::after{content:" BYE";font-size:.75em;font-weight:900;letter-spacing:.04em;color:#10261C}
+.pl.bo .sb{opacity:.45}
+.scc.bo{opacity:.5;filter:grayscale(.8)}
+.scc.bo .h{background:#F5B700!important;color:#10261C}
+.scc.bo .h b::after{content:" · BYE";font-size:.85em}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
  .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
@@ -499,7 +511,7 @@ const card=(x,b)=>{const p=byId(T.s[x.id]);const cls=(b&&R.has(x.id)?" res":"")+
 if(!p)return `<button class="scc empty${cls}" data-slot="${x.id}"><span class="h"><b>+ ${x.lab}</b></span><span class="b"><span class="l">Add player</span></span></button>`;
 const c=CLUB[p.team]||["","#B9C5BC","#8A978E"];const f=flag(p);const up=p.avg_3g>=(p.break_even||0);
 const role=T.c===p.player_id?" cap":T.v===p.player_id?" vc":"";
-return `<button class="scc${cls}${role}" data-slot="${x.id}"><span class="h"><b>${E(ini(p))}</b>${role?`<i class="rl">${role===" cap"?"C":"V"}</i>`:""}${f?`<i class="fg" style="background:${f[1]}">${f[0]}</i>`:""}</span><span class="b"><i class="cl" style="background:linear-gradient(135deg,${c[1]} 52%,${c[2]} 52%)"></i><span class="l"><span>${E(p.team)}${b?` | ${x.lab}`:""}</span><span>${k(p.current_price)}<em class="${up?"u":"d"}">${up?"▲":"▼"}</em></span></span><span class="r"><b>${Math.round(p.avg_3g)}</b><span>${(+p.avg_score||0).toFixed(1)}</span></span></span></button>`;};
+return `<button class="scc${cls}${role}${st.byeRd&&hasBye(p,st.byeRd)?" bo":""}" data-slot="${x.id}"><span class="h"><b>${E(ini(p))}</b>${role?`<i class="rl">${role===" cap"?"C":"V"}</i>`:""}${f?`<i class="fg" style="background:${f[1]}">${f[0]}</i>`:""}</span><span class="b"><i class="cl" style="background:linear-gradient(135deg,${c[1]} 52%,${c[2]} 52%)"></i><span class="l"><span>${E(p.team)}${b?` | ${x.lab}`:""}</span><span>${k(p.current_price)}<em class="${up?"u":"d"}">${up?"▲":"▼"}</em></span></span><span class="r"><b>${Math.round(p.avg_3g)}</b><span>${(+p.avg_score||0).toFixed(1)}</span></span></span></button>`;};
 // one row per position group: field cards on the left, that group's bench cards beside them (like the official app)
 const B=S.filter((x)=>x.bench);const nB=B.filter((x)=>T.s[x.id]).length;
 const rows=SC_GROUPS.map(([nm,lab],gi)=>{const bn=B.filter((x)=>x.lab===lab);
@@ -514,12 +526,12 @@ if(!p)return `<button class="pl empty" data-slot="${x.id}"><span class="av">${av
 const f=flagOf(p);const c=CLUB[p.team]||["","#B9C5BC","#8A978E"];
 const fb=f?(f[0]==="OUT"?`<i class="st" style="background:#fff;color:#C0262D;border-color:#C0262D">✚</i>`:f[0]==="!"?`<i class="st" style="background:#F2D14B;color:#10261C;border-color:#F2D14B">?</i>`:`<i class="st tx" style="background:${f[1]};border-color:${f[1]}">${f[0]}</i>`):"";
 const ring=T.c===p.player_id?" rc":T.v===p.player_id?" rv":o.n?(o.mark==="in"?" ri":" re"):"";
-return `<button class="pl${ring}" data-slot="${x.id}"><span class="av">${avSvg(c)}</span>${T.c===p.player_id?`<i class="cv">C</i>`:T.v===p.player_id?`<i class="cv v">V</i>`:o.n?`<i class="bt ${o.mark}"><b>${o.mark==="in"?"INT":"EMG"}</b><u>${o.n}</u></i>`:""}${fb}<i class="sb">${Math.round(p.avg_3g)}</i>
+return `<button class="pl${ring}${st.byeRd&&hasBye(p,st.byeRd)?" bo":""}" data-slot="${x.id}"><span class="av">${avSvg(c)}</span>${T.c===p.player_id?`<i class="cv">C</i>`:T.v===p.player_id?`<i class="cv v">V</i>`:o.n?`<i class="bt ${o.mark}"><b>${o.mark==="in"?"INT":"EMG"}</b><u>${o.n}</u></i>`:""}${fb}<i class="sb">${Math.round(p.avg_3g)}</i>
 <span class="nm"><i class="ck ${o.mark==="em"?"em":""}">${o.mark==="em"?"–":"✓"}</i>${o.tag?`<em>${x.lab}</em>`:""}${E(ini(p))}</span><span class="pr">${k(p.current_price)}</span></button>`;};
 const tag=!F.openBench;
 const scoreS=S.filter((x)=>x.bench&&R.has(x.id)),restS=S.filter((x)=>x.bench&&!R.has(x.id));const benchN=S.filter((x)=>x.bench&&T.s[x.id]).length;
 const restNames=!restS.some((x)=>T.s[x.id])?`Tap to add ${restS.length}`:restS.map((x)=>{const p=byId(T.s[x.id]);return p?E(sur(p)):`<span style="opacity:.5">${x.lab}</span>`;}).join(", ");
-const byes=MU&&MU.byes2027&&filled?BYE_ROUNDS.map((r)=>{const play=byePlay(T,r);const c=play>=15?"#16803C":play>=13?"#A16207":"#C0262D";return `<span class="bye" style="color:${c};border-color:${c}">R${r} <b>${play}</b></span>`;}).join(""):"";
+const byes=MU&&MU.byes2027&&filled?BYE_ROUNDS.map((r)=>{const play=byePlay(T,r);const c=play>=15?"#16803C":play>=13?"#A16207":"#C0262D";return `<button class="bye${st.byeRd===r?" on":""}" data-byerd="${r}" style="color:${c};border-color:${c}" aria-pressed="${st.byeRd===r}">R${r} <b>${play}</b></button>`;}).join(""):"";
 const tl=tradeLimit(ROUND_NOW);
 const fanField=()=>`<div class="ground"><div class="pitch ${st.game}">${F.lines.map(([lab])=>`<div class="line"><span class="lt">${lab}</span><div class="ln">${S.filter((x)=>x.lab===lab&&!x.bench).map((x)=>spot(x)).join("")}</div></div>`).join("")}</div>
 <div class="dugout"><div class="band">BENCH (${benchN}/${S.length-F.lines.reduce((a,l)=>a+l[2],0)})</div>
@@ -536,6 +548,7 @@ let h=`<section class="sec cockpit"><div class="strip">
 ${st.opt?`<div class="opts"><span class="saved">✓ Saved on this device · <button data-teamlink="1">🔗 Back up as a link</button></span><button data-shareteam="1">↗ Share</button><button data-copyteam="1">⧉ Copy</button><button data-clearteam="1" class="${st.clearArm?"arm":""}">${st.clearArm?"Sure? Clear":"✕ Clear"}</button></div>`:""}</div>
 ${st.tip==="SCW"?`<div class="tipbox">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.</div>`:""}
 ${st.tip==="BYES"?`<div class="tipbox">2027 Origin bye rounds: how many of your ${F.squad} can score (max ${F.scoreN}). Under 13 (red) costs 1 to 1.5 off your rating.</div>`:""}
+${st.byeRd?`<div class="tipbox">R${st.byeRd} byes: faded players with the BYE tag can't score that round. Origin byes are provisional until the draw is locked, so check before you trade.</div>`:""}
 ${st.swOpen&&sug.length?`<div class="sug">${sug.map((g)=>`<button class="card" data-sugslot="${g.slot}" data-sugin="${g.in.player_id}" style="flex-direction:row;align-items:center;padding:8px 10px;gap:8px"><span style="flex:1;min-width:0;font-size:13px;font-weight:700"><span style="color:#C0262D">${E(sur(g.out))}</span> → <span style="color:#16803C">${E(sur(g.in))}</span></span><span class="num" style="font-size:18px;font-weight:800;color:${g.in.avg_3g>=g.out.avg_3g?"#16803C":"#5B6B62"}">${g.in.avg_3g>=g.out.avg_3g?"+":""}${Math.round(g.in.avg_3g-g.out.avg_3g)}</span></button>`).join("")}</div>`:""}
 ${st.game==="supercoach"?scField(T,S,R,flagOf):fanField()}</section>`;
 return h;}
@@ -817,9 +830,10 @@ document.getElementById("app").innerHTML=`<div class="stagewrap${staged}">`+head
 document.body.classList.toggle("wide",st.tab==="team");afterRender(ov);fitField();
 document.body.style.overflow=st.sel||st.legend||st.pick||st.addFor||st.mu||st.filt||st.cmpA?"hidden":"";
 if(hadFocus||fid==="pq"){const q=document.getElementById(fid);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}}
-document.addEventListener("click",(e)=>{const b=e.target.closest("[data-teamlink],[data-capedit],[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
+document.addEventListener("click",(e)=>{const b=e.target.closest("[data-byerd],[data-teamlink],[data-capedit],[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
 if(d.close!==undefined&&(e.target===b||b.classList.contains("x")))return closeOverlay(st.sel&&st.pick?{sel:null}:{sel:null,legend:false,stats:false,pick:null,pq:"",tradeIn:null,pAll:false,addFor:null,mu:false,filt:false,cmpA:null,cmpB:null});
 if(d.capedit){st.capEdit=true;render();const c=document.getElementById("capin");if(c){c.focus();c.select();}return;}
+if(d.byerd){const r=+d.byerd;return set({byeRd:st.byeRd===r?null:r});}
 if(d.emg)return set({emg:!st.emg});
 if(d.opt)return set({opt:!st.opt,clearArm:false});
 if(d.swopen)return set({swOpen:!st.swOpen});

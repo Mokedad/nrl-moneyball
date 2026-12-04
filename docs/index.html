@@ -159,7 +159,7 @@ const clubTag=(t)=>{const c=CLUB[t];return c?`<span class="club"><i style="backg
 const anchors=(p,sz)=>{const a=sp(p.n1),b=sp(p.n2);if(!p.n1)return"";return `<div class="anch"><div><b class="num" style="font-size:${sz||28}px">${E(a.v)}</b><small>${E(a.u)}</small></div>${p.n2?`<div><b class="num" style="font-size:${sz||28}px;color:#3D5247">${E(b.v)}</b><small>${E(b.u)}</small></div>`:""}</div>`;};
 function card(p){const s=SYM[p.sym||"NONE"];const out=p.health&&p.health.status!=="FIT";
 return `<button class="card" data-open="${p.player_id}"><div class="row">${icon(s)}<div style="min-width:0"><div class="name">${E(p.full_name||p.name)}</div>
-<div class="meta">${clubTag(p.team)}${out?`<span class="out">${p.health.status==="RETURNING"?"RETURNING":"OUT"}</span>`:""}<span style="color:${s.c};letter-spacing:.06em">${E(p.sym||"NO EDGE")}</span> · ${E(p.positions.join("/"))} · ${k(p.current_price)}</div></div></div>
+<div class="meta">${clubTag(p.team)}${p.move&&p.move.leaves?`<span class="out" style="background:#5B6B62">LEAVING NRL</span>`:p.move?`<span class="out" style="background:#6B3FB5">NEW CLUB</span>`:""}${out?`<span class="out">${p.health.status==="RETURNING"?"RETURNING":"OUT"}</span>`:""}<span style="color:${s.c};letter-spacing:.06em">${E(p.sym||"NO EDGE")}</span> · ${E(p.positions.join("/"))} · ${k(p.current_price)}</div></div></div>
 ${highlight(p)}${highlight(p)}${anchors(p)}${p.note?`<span class="note">${E(p.note)}</span>`:""}</button>`;}
 function row(p){const s=SYM[p.sym||"NONE"];return `<button class="card" data-open="${p.player_id}">${icon(s,34)}<div style="flex:1;min-width:0"><div class="name" style="font-size:15px">${E(p.full_name||p.name)}</div><div class="meta">${clubTag(p.team)}${E(p.positions.join("/"))} · ${k(p.current_price)}</div></div>
 <div style="text-align:right"><b class="num" style="font-size:24px">${Math.round(p[st.sort==="cash_spread"?"cash_spread":st.sort==="min_5g"?"min_5g":"avg_score"])}</b><div class="meta" style="justify-content:flex-end">${st.sort==="cash_spread"?"VS BE":st.sort==="min_5g"?"FLOOR":"AVG"}</div></div></button>`;}
@@ -194,7 +194,7 @@ const est27=(p)=>p.matches>=3?Math.round(MAGIC*p.avg_score/1000)*1000:null;
 const fits=(p,x)=>!x.el||x.el.some((e)=>p.positions.indexOf(e)>-1);
 function capLeft(T,swapOut,swapIn){if(!T.cap)return null;let tot=0;for(const x of slots()){const p=byId(T.s[x.id]);if(p)tot+=p.current_price;}
 if(swapOut)tot-=swapOut.current_price;if(swapIn)tot+=swapIn.current_price;return T.cap*1000-tot;}
-function flagOf(p){if(p.health&&p.health.status!=="FIT")return ["OUT","#C0262D"];if(p.sym==="SIREN")return ["!","#C0262D"];
+function flagOf(p){if(p.move&&p.move.leaves)return ["GONE","#5B6B62"];if(p.health&&p.health.status!=="FIT")return ["OUT","#C0262D"];if(p.sym==="SIREN")return ["!","#C0262D"];
 if(p.sym==="TICKING CLOCK")return ["SELL","#C2410C"];if(p.sym==="LIVEWIRE")return ["TRAP","#A16207"];return null;}
 function rateTeam(T){const S=slots().filter((x)=>!x.bench);const ps=S.map((x)=>byId(T.s[x.id])).filter(Boolean);
 if(ps.length<S.length)return null;
@@ -203,7 +203,7 @@ const flags=ps.filter(flagOf).length;let r=2+8*q-0.6*flags;if(T.c&&byId(T.c)&&(P
 return Math.max(1,Math.min(10,Math.round(r*10)/10));}
 function suggestions(T){const used=new Set(Object.values(T.s));const out=[];
 for(const x of slots()){if(x.bench)continue;const p=byId(T.s[x.id]);if(!p)continue;const f=flagOf(p);if(!f)continue;
-const alt=DATA.filter((q)=>!used.has(q.player_id)&&q.casualty_status==="FIT"&&q.matches>=3&&!flagOf(q)&&q.current_price<=p.current_price+50000&&
+const alt=DATA.filter((q)=>!used.has(q.player_id)&&!(q.move&&q.move.leaves)&&q.casualty_status==="FIT"&&q.matches>=3&&!flagOf(q)&&q.current_price<=p.current_price+50000&&
 (x.el?x.el.some((e)=>q.positions.indexOf(e)>-1):true)&&q.avg_3g>=p.avg_3g-3).sort((a,b)=>(b.min_5g-a.min_5g)||(b.avg_3g-a.avg_3g))[0];
 if(alt)out.push({out:p,in:alt,why:f[0]==="OUT"?(p.health.line):f[0]==="SELL"?"price about to turn":f[0]==="TRAP"?"relies on tries":"role risk"});}
 return out.slice(0,4);}
@@ -238,9 +238,9 @@ return `<div class="sheetbg" data-close="1"><div class="sheet"><div class="grab"
 ${left==null?`<span class="note2">Add your salary cap to see cash left.</span>`:`<span style="font-weight:800;color:${left<0?"#C0262D":"#16803C"}">${left<0?"Over the cap by "+k(-left):"Cash left after trade: "+k(left)}</span>`}</div>
 ${inn.health&&inn.health.call?`<span class="note"><b>${E(inn.health.line)}</b> · Engine: ${E(inn.health.call)}</span>`:""}
 <div class="row acts"><button class="btn" data-canceltrade="1">Back</button><button class="btn" data-confirmtrade="1" style="background:#0B5D3B;color:#fff;border-color:#0B5D3B"${left!=null&&left<0?" disabled style=\"opacity:.5\"":""}>Confirm trade</button></div></div></div>`;}
-const L=DATA.filter((p)=>!used.has(p.player_id)&&fits(p,x)&&(!q||words(p).indexOf(q)>-1||((CLUB[p.team]||[""])[0]).toLowerCase().indexOf(q)>-1))
+const L=DATA.filter((p)=>!used.has(p.player_id)&&!(p.move&&p.move.leaves)&&fits(p,x)&&(!q||words(p).indexOf(q)>-1||((CLUB[p.team]||[""])[0]).toLowerCase().indexOf(q)>-1))
 .sort((a,b)=>(b.casualty_status==="FIT")-(a.casualty_status==="FIT")||b.avg_3g-a.avg_3g).slice(0,st.pAll||q?40:3);
-const nAll=DATA.filter((p)=>!used.has(p.player_id)&&fits(p,x)).length;
+const nAll=DATA.filter((p)=>!used.has(p.player_id)&&!(p.move&&p.move.leaves)&&fits(p,x)).length;
 const swaps=cur?slots().filter((y)=>y.id!==x.id&&T.s[y.id]&&fits(cur,y)&&fits(byId(T.s[y.id]),x)):[];
 const left=capLeft(T,cur,null);
 return `<div class="sheetbg" data-close="1"><div class="sheet"><div class="grab"></div><div class="row"><b class="num" style="font-size:24px">${cur?"TRADE OR SWAP":"PICK"} ${x.lab}</b><button class="x" data-close="1">×</button></div>
@@ -254,7 +254,7 @@ function words(p){return [p.name,p.full_name||""].concat(p.aka||[]).join(" ").to
 function pool(){const q=st.q.trim().toLowerCase();return DATA.filter((p)=>(st.pos==="ALL"||p.positions.indexOf(st.pos)>-1)&&(!st.max||p.current_price<st.max)&&(!st.club||p.team===st.club)&&(!st.wOnly||st.watch.indexOf(p.player_id)>-1)&&
 (!q||q.split(/\s+/).every((w)=>words(p).indexOf(w)>-1)||((CLUB[p.team]||[""])[0]).toLowerCase().indexOf(q)>-1||p.positions.join(" ").toLowerCase().indexOf(q)>-1||(p.sym||"").toLowerCase().indexOf(q)>-1));}
 function engine(){
-const P=pool(),fit=P.filter((p)=>p.casualty_status==="FIT");
+const P=pool(),fit=P.filter((p)=>p.casualty_status==="FIT"&&!(p.move&&p.move.leaves));
 const pick=(sym,key,n)=>fit.filter((p)=>p.sym===sym&&p.matches>=3).sort((a,b)=>b[key]-a[key]).slice(0,n);
 const any=st.pos!=="ALL"||st.max||st.club||st.wOnly||st.q;
 let h="";
@@ -299,7 +299,7 @@ return `<div class="sheetbg" data-close="1"><div class="sheet" role="dialog" ari
 <div class="row" style="align-items:flex-start"><div><div class="name num" style="font-size:30px">${E(s.full_name||s.name)}</div><div class="meta">${clubTag(s.team)}${E(s.positions.join("/"))} · ${k(s.current_price)} · ${s.matches} games</div></div><button class="x" data-close="1" aria-label="Close">×</button></div>
 <div class="box" style="background:#F3F5F0;border:0;flex-direction:row;align-items:center;gap:12px">${icon(sy,52)}<div><span class="lbl" style="color:${sy.c}">${E(s.sym||"NO EDGE")}</span>${anchors(s,30)}</div></div>
 ${s.note?`<span class="note" style="font-size:14px">${E(s.note)}</span>`:""}
-${est27(s)?`<div class="box" style="flex-direction:row;justify-content:space-between;align-items:center"><span><span class="lbl">EST. 2027 FANTASY START PRICE</span><br><span class="note2">2026 average × price factor. Official prices replace this in preseason.</span></span><b class="num" style="font-size:26px">${k(est27(s))}</b></div>`:""}<div class="row" style="gap:6px;flex-wrap:wrap"><span class="sig">${E(SIG[s.trade_signal]||s.trade_signal)}</span>${s.cap?`<span class="sig" style="background:#F5B700;color:#10261C">CAPTAINCY #${s.cap}</span>`:""}</div>
+${s.move?`<div class="box" style="border-color:${s.move.leaves?"#B9C5BC":"#CDBAF0"};background:${s.move.leaves?"#F1F3F1":"#F5F0FD"}"><span class="lbl">2027 SQUAD</span><b style="font-size:14px">${s.move.leaves?`Leaving the NRL: ${E(s.move.dest)}`:`Joins the ${E((CLUB[s.move.to]||[s.move.to])[0].toLowerCase().replace(/\b\w/g,(c)=>c.toUpperCase()))} from the ${E((CLUB[s.move.from]||[s.move.from])[0].toLowerCase().replace(/\b\w/g,(c)=>c.toUpperCase()))}`}</b><span class="note2">Source: Zero Tackle 2027 squads, 4 Dec 2026.</span></div>`:""}${est27(s)?`<div class="box" style="flex-direction:row;justify-content:space-between;align-items:center"><span><span class="lbl">EST. 2027 FANTASY START PRICE</span><br><span class="note2">2026 average × price factor. Official prices replace this in preseason.</span></span><b class="num" style="font-size:26px">${k(est27(s))}</b></div>`:""}<div class="row" style="gap:6px;flex-wrap:wrap"><span class="sig">${E(SIG[s.trade_signal]||s.trade_signal)}</span>${s.cap?`<span class="sig" style="background:#F5B700;color:#10261C">CAPTAINCY #${s.cap}</span>`:""}</div>
 ${stack(s)}<div class="box"><div class="row" style="gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:${dot}"></span><span class="lbl">HEALTH</span><b style="font-size:14px">${E(h.line||"Fit · no club injury listed")}</b></div>
 ${h.call?`<span class="note"><b style="color:${dot}">Engine: ${E(h.call)}.</b> ${E(h.why)}</span><span class="foot" style="text-align:left">Return date is the club's estimate.</span>`:""}</div>
 ${m?`<div class="box"><div class="row" style="gap:8px"><span class="lbl">MATCHUP R${MU?MU.round:""}</span><span style="font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;background:${mb[0]};color:${mb[1]}">${E(m.word)}</span></div><span class="note">${E(m.text)}</span></div>`:""}

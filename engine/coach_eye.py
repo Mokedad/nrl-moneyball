@@ -25,6 +25,7 @@ RULES = {
 # 2027 club moves confirmed by published sources (NRL.com signings tracker,
 # NRL.com 2027 Round 1 fixture story). Everything else is detected
 # automatically when a player's 2027 feed team differs from his 2026 team.
+# Superseded by data/2027/moves_2027.json (Zero Tackle 2027 squads, 4 Dec 2026), read in build_app_json.py.
 CONFIRMED_2027_MOVES = {
     "S. Drinkwater": "SGI", "P. Sami": "SGI", "K. Koloamatangi": "SGI", "L. Metcalf": "SGI",
     "J. Curran": "PER", "S. Sorensen": "PER", "S. Talakai": "PER",

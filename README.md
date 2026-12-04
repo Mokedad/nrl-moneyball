@@ -31,3 +31,11 @@ captaincy picks, every round, without copy-paste.
 | `engine/matchups.py` | Points each club concedes by position vs the scorer's usual; weekly game cards. A Fantasy edge, not betting odds. | Weak signal: first-half vs second-half r = 0.16. Treat as a tiebreaker. |
 | `engine/news_feed.py` | Reads RSS, keeps only late outs, injuries, returns, suspensions, role and position changes; links to the source. | Unit-tested; feed URLs still to be verified (`FEEDS`). |
 | `data/2026/fixtures_2026.json` | 2026 draw (from Wikipedia), checked against which clubs played each round: 0 contradictions. | |
+
+
+## 2027 squads (Dec 2026)
+`data/2027/moves_2027.json`: every club's 2027 ins and outs from Zero Tackle (published 4 Dec 2026).
+129 moves: 84 to NRL clubs, 45 leaving the NRL (retired, Super League, rugby union, released).
+The app moves each player to his 2027 club, tags NEW CLUB, and hides players leaving the NRL from
+picks, trades and captaincy. The Manly and Newcastle pages couldn't be read, so their moves come
+from the other clubs' lists; confirm those two in preseason.

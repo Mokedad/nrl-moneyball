@@ -1,0 +1,910 @@
+{
+ "source": "https://www.zerotackle.com/nrl-2027-every-clubs-current-full-squad-best-19-ins-and-outs-off-contract-players-232407/",
+ "published": "2026-12-04",
+ "note": "Manly and Newcastle pages could not be read; their moves come from other clubs' lists. Confirm in preseason.",
+ "moves": [
+  {
+   "player": "Grant Anderson",
+   "from": "BRI",
+   "to": "NZL",
+   "destination": "New Zealand Warriors",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jesse Arthars",
+   "from": "BRI",
+   "to": null,
+   "destination": "Catalans Dragons",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Joshua Coric",
+   "from": "BRI",
+   "to": null,
+   "destination": "Hull FC",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Payne Haas",
+   "from": "BRI",
+   "to": "SOU",
+   "destination": "South Sydney Rabbitohs",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jaiyden Hunt",
+   "from": "BRI",
+   "to": "CAN",
+   "destination": "Canberra Raiders",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Corey Jensen",
+   "from": "BRI",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Adam Reynolds",
+   "from": "BRI",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Gehamat Shibasaki",
+   "from": "BRI",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Benjamin Te Kura",
+   "from": "BRI",
+   "to": null,
+   "destination": "released",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Kain Anderson",
+   "from": "CAN",
+   "to": "DOL",
+   "destination": "Dolphins",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jayden Brailey",
+   "from": "CAN",
+   "to": "WTI",
+   "destination": "Wests Tigers",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Corey Horsburgh",
+   "from": "CAN",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Josh Papalii",
+   "from": "CAN",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Morgan Smithies",
+   "from": "CAN",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Tom Starling",
+   "from": "CAN",
+   "to": null,
+   "destination": "St Helens",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Fletcher Baker",
+   "from": "CBY",
+   "to": "NEW",
+   "destination": "Newcastle Knights",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Josh Curran",
+   "from": "CBY",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Lipoi Hopoi",
+   "from": "CBY",
+   "to": "CAN",
+   "destination": "Canberra Raiders",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Kurt Mann",
+   "from": "CBY",
+   "to": "WTI",
+   "destination": "Wests Tigers",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Marcelo Montoya",
+   "from": "CBY",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Sean O'Sullivan",
+   "from": "CBY",
+   "to": null,
+   "destination": "St Helens",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Jope Rauqe",
+   "from": "CBY",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jonathan Sua",
+   "from": "CBY",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Daniel Suluka-Fifita",
+   "from": "CBY",
+   "to": null,
+   "destination": "St Helens",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Jack Todd",
+   "from": "CBY",
+   "to": null,
+   "destination": "Castleford Tigers",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Bronson Xerri",
+   "from": "CBY",
+   "to": "MEL",
+   "destination": "Melbourne Storm",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Mawene Hiroti",
+   "from": "CRO",
+   "to": "GLD",
+   "destination": "Gold Coast Titans",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Sione Katoa",
+   "from": "CRO",
+   "to": "NQL",
+   "destination": "North Queensland Cowboys",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Cameron McInnes",
+   "from": "CRO",
+   "to": null,
+   "destination": "York Knights",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Niwhai Puru",
+   "from": "CRO",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jesse Ramien",
+   "from": "CRO",
+   "to": "NQL",
+   "destination": "North Queensland Cowboys",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Siosifa Talakai",
+   "from": "CRO",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Braden Uele",
+   "from": "CRO",
+   "to": "SYD",
+   "destination": "Sydney Roosters",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Chris Vea'ila",
+   "from": "CRO",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jaimin Jolliffe",
+   "from": "GLD",
+   "to": null,
+   "destination": "Huddersfield Giants",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Phillip Sami",
+   "from": "GLD",
+   "to": "SGI",
+   "destination": "St George Illawarra Dragons",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Sam Verrills",
+   "from": "GLD",
+   "to": "SYD",
+   "destination": "Sydney Roosters",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Shawn Blore",
+   "from": "MEL",
+   "to": "BRI",
+   "destination": "Brisbane Broncos",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Joe Chan",
+   "from": "MEL",
+   "to": "NQL",
+   "destination": "North Queensland Cowboys",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Tui Kamikamica",
+   "from": "MEL",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Nick Meaney",
+   "from": "MEL",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Davvy Moale",
+   "from": "MEL",
+   "to": "MAN",
+   "destination": "Manly Sea Eagles",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Josiah Pahulu",
+   "from": "MEL",
+   "to": "CAN",
+   "destination": "Canberra Raiders",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Marion Seve",
+   "from": "MEL",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Will Warbrick",
+   "from": "MEL",
+   "to": "NZL",
+   "destination": "New Zealand Warriors",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Tyran Wishart",
+   "from": "MEL",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Mitch Barnett",
+   "from": "NZL",
+   "to": "BRI",
+   "destination": "Brisbane Broncos",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jett Cleary",
+   "from": "NZL",
+   "to": "PEN",
+   "destination": "Penrith Panthers",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Kayliss Fatialofa",
+   "from": "NZL",
+   "to": "MAN",
+   "destination": "Manly Sea Eagles",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Morgan Gannon",
+   "from": "NZL",
+   "to": null,
+   "destination": "Leeds Rhinos",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Luke Hanson",
+   "from": "NZL",
+   "to": "GLD",
+   "destination": "Gold Coast Titans",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Luke Laulilii",
+   "from": "NZL",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Luke Metcalf",
+   "from": "NZL",
+   "to": "SGI",
+   "destination": "St George Illawarra Dragons",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Marata Niukore",
+   "from": "NZL",
+   "to": "NEW",
+   "destination": "Newcastle Knights",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Adam Pompey",
+   "from": "NZL",
+   "to": "MEL",
+   "destination": "Melbourne Storm",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Roger Tuivasa-Sheck",
+   "from": "NZL",
+   "to": null,
+   "destination": "Wakefield Trinity",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Mason Barber",
+   "from": "NQL",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "John Bateman",
+   "from": "NQL",
+   "to": null,
+   "destination": "Bradford Bulls",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Scott Drinkwater",
+   "from": "NQL",
+   "to": "SGI",
+   "destination": "St George Illawarra Dragons",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Harrison Edwards",
+   "from": "NQL",
+   "to": "PAR",
+   "destination": "Parramatta Eels",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Zac Herdegen",
+   "from": "NQL",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Sam McIntyre",
+   "from": "NQL",
+   "to": "NZL",
+   "destination": "New Zealand Warriors",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Kai O'Donnell",
+   "from": "NQL",
+   "to": null,
+   "destination": "Leigh Leopards",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Murray Taulagi",
+   "from": "NQL",
+   "to": null,
+   "destination": "rugby union",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Viliami Vailea",
+   "from": "NQL",
+   "to": null,
+   "destination": "rugby union",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Josh Addo-Carr",
+   "from": "PAR",
+   "to": "WTI",
+   "destination": "Wests Tigers",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Toni Mataele",
+   "from": "PAR",
+   "to": "MAN",
+   "destination": "Manly Sea Eagles",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Ryan Matterson",
+   "from": "PAR",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Richard Penisini",
+   "from": "PAR",
+   "to": "BRI",
+   "destination": "Brisbane Broncos",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jonah Pezet",
+   "from": "PAR",
+   "to": "BRI",
+   "destination": "Brisbane Broncos",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Sean Russell",
+   "from": "PAR",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Kelma Tuilagi",
+   "from": "PAR",
+   "to": "MEL",
+   "destination": "Melbourne Storm",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Te Hurinui Twidle",
+   "from": "PAR",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Dylan Walker",
+   "from": "PAR",
+   "to": null,
+   "destination": "Leeds Rhinos",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Jack Cole",
+   "from": "PEN",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Toby Crosby",
+   "from": "PEN",
+   "to": null,
+   "destination": "Warrington Wolves",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Liam Henry",
+   "from": "PEN",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Freddy Lussick",
+   "from": "PEN",
+   "to": "CBY",
+   "destination": "Canterbury-Bankstown Bulldogs",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jesse McLean",
+   "from": "PEN",
+   "to": "CBY",
+   "destination": "Canterbury-Bankstown Bulldogs",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Scott Sorensen",
+   "from": "PEN",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jai Arrow",
+   "from": "SOU",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Salesi Ataata",
+   "from": "SOU",
+   "to": null,
+   "destination": "Hull Kingston Rovers",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Adam Elliott",
+   "from": "SOU",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Thomas Fletcher",
+   "from": "SOU",
+   "to": "NZL",
+   "destination": "New Zealand Warriors",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Moala Graham-Taufa",
+   "from": "SOU",
+   "to": null,
+   "destination": "Hull Kingston Rovers",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Keaon Koloamatangi",
+   "from": "SOU",
+   "to": "SGI",
+   "destination": "St George Illawarra Dragons",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Liam Le Blanc",
+   "from": "SOU",
+   "to": "PEN",
+   "destination": "Penrith Panthers",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jasais Ah Kee",
+   "from": "SGI",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Asher Chapman",
+   "from": "SGI",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Damien Cook",
+   "from": "SGI",
+   "to": null,
+   "destination": "Castleford Tigers",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Mathew Feagai",
+   "from": "SGI",
+   "to": null,
+   "destination": "Castleford Tigers",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Emre Guler",
+   "from": "SGI",
+   "to": null,
+   "destination": "Wakefield Trinity",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Josh Kerr",
+   "from": "SGI",
+   "to": null,
+   "destination": "Hull FC",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Blake Lawrie",
+   "from": "SGI",
+   "to": null,
+   "destination": "York Knights",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Nathan Lawson",
+   "from": "SGI",
+   "to": null,
+   "destination": "released",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Luciano Leilua",
+   "from": "SGI",
+   "to": null,
+   "destination": "Catalans Dragons",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Hame Sele",
+   "from": "SGI",
+   "to": null,
+   "destination": "Catalans Dragons",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Tyrell Sloan",
+   "from": "SGI",
+   "to": null,
+   "destination": "Castleford Tigers",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Jaydn Su'A",
+   "from": "SGI",
+   "to": "PAR",
+   "destination": "Parramatta Eels",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Christian Tuipulotu",
+   "from": "SGI",
+   "to": null,
+   "destination": "St Helens",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Leeroy Weatherall",
+   "from": "SGI",
+   "to": "NQL",
+   "destination": "North Queensland Cowboys",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jaxson Allen",
+   "from": "SYD",
+   "to": "CBY",
+   "destination": "Canterbury-Bankstown Bulldogs",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Daly Cherry-Evans",
+   "from": "SYD",
+   "to": null,
+   "destination": "Hull FC",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Angus Crichton",
+   "from": "SYD",
+   "to": null,
+   "destination": "rugby union",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Jake Elliott",
+   "from": "SYD",
+   "to": "NQL",
+   "destination": "North Queensland Cowboys",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Spencer Leniu",
+   "from": "SYD",
+   "to": "PAR",
+   "destination": "Parramatta Eels",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Mark Nawaqanitawase",
+   "from": "SYD",
+   "to": null,
+   "destination": "rugby union",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Junior Pauga",
+   "from": "SYD",
+   "to": null,
+   "destination": "Hull FC",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Daniel Tupou",
+   "from": "SYD",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Junior Tupou",
+   "from": "SYD",
+   "to": "WTI",
+   "destination": "Wests Tigers",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Connor Watson",
+   "from": "SYD",
+   "to": "SGI",
+   "destination": "St George Illawarra Dragons",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jake Averillo",
+   "from": "DOL",
+   "to": "WTI",
+   "destination": "Wests Tigers",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jamayne Isaako",
+   "from": "DOL",
+   "to": "MEL",
+   "destination": "Melbourne Storm",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Oryn Keeley",
+   "from": "DOL",
+   "to": "MEL",
+   "destination": "Melbourne Storm",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Kodi Nikorima",
+   "from": "DOL",
+   "to": "SGI",
+   "destination": "St George Illawarra Dragons",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Daniel Saifiti",
+   "from": "DOL",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Ray Stone",
+   "from": "DOL",
+   "to": null,
+   "destination": "retired",
+   "leaves_nrl": true
+  },
+  {
+   "player": "Mavrik Geyer",
+   "from": "WTI",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Kit Laulilii",
+   "from": "WTI",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jarome Luai",
+   "from": "WTI",
+   "to": "PAR",
+   "destination": "Parramatta Eels",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Heath Mason",
+   "from": "WTI",
+   "to": "PER",
+   "destination": "Perth Bears",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Jeral Skelton",
+   "from": "WTI",
+   "to": "CBY",
+   "destination": "Canterbury-Bankstown Bulldogs",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Starford To'a",
+   "from": "WTI",
+   "to": "MAN",
+   "destination": "Manly Sea Eagles",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Reuben Garrick",
+   "from": "MAN",
+   "to": "SYD",
+   "destination": "Sydney Roosters",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Wilson De Courcey",
+   "from": "NEW",
+   "to": "BRI",
+   "destination": "Brisbane Broncos",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Dane Gagai",
+   "from": "NEW",
+   "to": "BRI",
+   "destination": "Brisbane Broncos",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Connor Votano",
+   "from": "NEW",
+   "to": "CBY",
+   "destination": "Canterbury-Bankstown Bulldogs",
+   "leaves_nrl": false
+  },
+  {
+   "player": "James Schiller",
+   "from": "NEW",
+   "to": "PAR",
+   "destination": "Parramatta Eels",
+   "leaves_nrl": false
+  },
+  {
+   "player": "Tyson Frizell",
+   "from": "NEW",
+   "to": "WTI",
+   "destination": "Wests Tigers",
+   "leaves_nrl": false
+  }
+ ]
+}

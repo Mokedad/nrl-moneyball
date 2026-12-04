@@ -13,11 +13,33 @@ keep=['player_id','positions','tier_group','current_price','price_change','match
 SPLIT=json.load(open('data/2026/position_split_2026.json'))
 NOW_ROUND=27   # the mock shows the 2026 final round; 2027 uses the live round
 _g,FX,_team,POS_OF,OPP=MU.load(); MT=MU.conceded(_g,_team,POS_OF,OPP)
+import os, re, unicodedata
+_names=json.load(open(os.path.join(os.path.dirname(__file__),'..','data','2026','full_names.json')))
+_moves=json.load(open(os.path.join(os.path.dirname(__file__),'..','data','2027','moves_2027.json')))
+_norm=lambda x: re.sub(r"[^a-z]","",unicodedata.normalize('NFKD',x).lower())
+_mv={_norm(m['player']):m for m in _moves['moves']}
+from collections import Counter as _C
+_shortcount=_C(q['name'] for q in P)
+_mv_short={}
+for m in _moves['moves']:
+    parts=m['player'].split()
+    _mv_short.setdefault(_norm(parts[0][0]+parts[-1]),[]).append(m)
+def move_for(p):
+    n=_names.get(str(p['player_id']))
+    if n and n.get('full_name'):
+        return _mv.get(_norm(n['full_name']))
+    if n and len(n.get('aka') or [])>1: return None   # two real players share this name (e.g. Joash/Josh Papalii)
+    # no full name on file: fall back to "J. Smith" only when that short name is unique on both sides
+    if _shortcount[p['name']]==1:
+        c=_mv_short.get(_norm(p['name'].replace('.','')))
+        if c and len(c)==1: return c[0]
+    return None
 out=[]
 for p in P:
     a=(tl.get(p['name']) or [None])[-1]
     sym,n1,n2,note=ar.classify(p,a,av.get(p['name'],{}))
-    moved=ce.CONFIRMED_2027_MOVES.get(p['name'])
+    mv=move_for(p)
+    moved=mv['to'] if mv and not mv['leaves_nrl'] else None
     e=ce.player_eye(p['name'],byp.get(p['name'],[]),p['positions'],share,
                     team_now=moved,team_before=TEAM.get(p['name']) if moved else None)
     call=ce.coach_call(e) if p['casualty_status']=='FIT' else None
@@ -30,6 +52,10 @@ for p in P:
             sym,n1,n2,note=call[:4]
     d_team=moved or TEAM.get(p['name'])
     d={kk:p[kk] for kk in keep}; d['name']=DISPLAY.get(p['name'],p['name']); d['cap']=p.get('captain_rank'); d['team']=d_team; d['coach_call']=kind
+    if mv: d['move']={'from':mv['from'],'to':mv['to'],'dest':mv['destination'],'leaves':mv['leaves_nrl']}
+    if mv and mv['leaves_nrl']:
+        sym,n1,n2,note=None,'','',f"Leaving the NRL ({mv['destination']}). Not available in 2027."
+        d['trade_signal']='LEAVING NRL'; d['cap']=None
     sp=SPLIT.get(p['name'])
     if sp:
         a,b=sp['positions']
@@ -47,12 +73,12 @@ for p in P:
              'mt':round(a.get('MT',0),1),'err':round(a.get('ER',0)+a.get('PC',0),1),'lb':round(a.get('LB',0),2),'t':round(a.get('T',0),2)} if a else None
     d.update(sym=sym,n1=n1,n2=n2,note=note)
     # split the spec's AVOID / TRAP into what it actually means
-    if p['trade_signal']=='AVOID / TRAP':
+    if p['trade_signal']=='AVOID / TRAP' and d['trade_signal']!='LEAVING NRL':
         d['trade_signal']='OVERPRICED · WAIT' if p['cash_spread']<-8 and p['base_pct']>=0.65 else 'TRAP'
     d['h']=[[r['round'],r['pts'],int(r['mp']),r['base_score'],1 if r.get('stats_trusted') else 0] for r in p['round_history']]
     out.append(d)
-import os
-_names=json.load(open(os.path.join(os.path.dirname(__file__),'..','data','2026','full_names.json')))
+_caps=sorted([d for d in out if d.get('cap')],key=lambda d:d['cap'])
+for i,d in enumerate(_caps,1): d['cap']=i   # re-rank after removing leavers
 for d in out:
     n=_names.get(str(d['player_id']))
     if n: d['full_name'],d['aka']=n['full_name'],n['aka']

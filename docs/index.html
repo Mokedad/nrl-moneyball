@@ -66,6 +66,17 @@ nav button.on{color:#0B5D3B}nav button.on::before{content:"";width:28px;height:3
 .askbar button{height:44px;border-radius:22px;border:0;background:#0B5D3B;color:#fff;font-weight:800;padding:0 18px}
 .foot{font-size:11px;color:#5B6B62;text-align:center}
 .leg{display:flex;gap:10px;align-items:flex-start}
+/* compact sheets: ~20% tighter */
+.sheet.compact,.sheet{gap:9px;padding:12px 14px 22px}
+.sheet .x{width:38px;height:38px;flex:none}
+.sheet .card{padding:9px 11px;gap:6px}.sheet .name{font-size:15px}.sheet .note{font-size:13px}
+.sheet .btn{min-height:42px;font-size:13px}.sheet .box{padding:8px 11px}
+.iconrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.iconrow button{min-height:52px;border:1px solid #DCE3DC;border-radius:10px;background:#fff;font:inherit;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#10261C}
+.iconrow button b{font:800 17px "Barlow Condensed",Inter,sans-serif}.iconrow button span{font-size:10px;font-weight:800;letter-spacing:.04em;color:#5B6B62}
+.iconrow button.on{background:#F5B700;border-color:#F5B700}
+.swaprow{display:flex;gap:6px;overflow-x:auto;align-items:center;margin:0 -14px;padding:0 14px;scrollbar-width:none}.swaprow::-webkit-scrollbar{display:none}
+.swaprow .lbl{flex:none}.chip.mini{min-height:34px;padding:0 11px;font-size:12px;border-color:#DCE3DC;flex:none}
 .byes{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.bye{font-size:12px;font-weight:700;border:1.5px solid;border-radius:999px;padding:4px 10px;background:#fff}.bye b{font-weight:800}
 .facts{display:flex;flex-wrap:wrap;gap:6px}.fact{font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:#F3F5F0;color:#3D5247;white-space:nowrap}
 .info{width:24px;height:24px;min-height:0;border-radius:50%;border:1.5px solid #9AA89F;background:none;color:#5B6B62;font:italic 800 13px Georgia,serif;display:grid;place-items:center;padding:0;margin-left:auto}
@@ -124,6 +135,18 @@ button:active{transform:scale(.97);transition:transform 80ms}
 .skel{background:linear-gradient(90deg,#E6EAE5 0,#F3F5F0 40%,#E6EAE5 80%);background-size:300% 100%;animation:sk 1.1s linear infinite;border-radius:12px}
 @keyframes sk{to{background-position:-150% 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* global trim ~20% */
+main{gap:14px;padding:12px 14px 90px}
+.card{padding:10px 11px;gap:6px}.name{font-size:15px}.meta{font-size:10.5px}
+.ic{width:34px;height:34px}.anch b{font-size:24px!important}
+h2{font-size:20px}.sechead h2{font-size:20px!important}.sec{gap:7px}
+.rate{padding:11px 12px;gap:10px}.rate b.big{font-size:38px}
+.pitch{padding:9px 6px;gap:5px}.slot{min-height:68px;padding:5px 3px}.slot .nm{font-size:11.5px}.slot .pr{font-size:9.5px}
+.bench{padding:8px 6px;gap:5px}
+.btn{min-height:44px}
+header{padding:9px 14px 8px}.game button{min-height:30px}
+.seg button{min-height:40px;font-size:13px}.sbar .search,.fbtn{height:42px}
+.box{padding:9px 11px}
 .cap-in{width:92px;height:34px;border-radius:8px;border:1px solid #DCE3DC;padding:0 8px;font:inherit;font-weight:700}
 </style>
 </head>
@@ -280,18 +303,18 @@ return `<div class="sheetbg" data-close="1"><div class="sheet"><div class="grab"
 ${left==null?"":`<span style="font-weight:800;color:${left<0?"#C0262D":"#16803C"}">${left<0?k(-left)+" over cap":k(left)+" left"}</span>`}</div>
 ${inn.health&&inn.health.call?`<span class="note"><b>${E(inn.health.line)}</b> · Engine: ${E(inn.health.call)}</span>`:""}
 <div class="row acts"><button class="btn" data-canceltrade="1">Back</button><button class="btn" data-confirmtrade="1" style="background:#0B5D3B;color:#fff;border-color:#0B5D3B"${left!=null&&left<0?" disabled style=\"opacity:.5\"":""}>Confirm trade</button></div></div></div>`;}
-const L=DATA.filter((p)=>!used.has(p.player_id)&&!(p.move&&p.move.leaves)&&fits(p,x)&&(!q||words(p).indexOf(q)>-1||((CLUB[p.team]||[""])[0]).toLowerCase().indexOf(q)>-1))
-.sort((a,b)=>(b.casualty_status==="FIT")-(a.casualty_status==="FIT")||b.avg_3g-a.avg_3g).slice(0,st.pAll||q?40:3);
+const L=DATA.filter((p)=>!used.has(p.player_id)&&!(p.move&&p.move.leaves)&&fits(p,x)&&(q||p.matches>=3)&&(!q||words(p).indexOf(q)>-1||((CLUB[p.team]||[""])[0]).toLowerCase().indexOf(q)>-1))
+.sort((a,b)=>{const lf=cur?capLeft(T,cur,null):null;const lim=lf!=null?lf:Infinity;return ((a.current_price<=lim)?0:1)-((b.current_price<=lim)?0:1)||(b.casualty_status==="FIT")-(a.casualty_status==="FIT")||b.avg_3g-a.avg_3g;}).slice(0,st.pAll||q?40:3);
 const nAll=DATA.filter((p)=>!used.has(p.player_id)&&!(p.move&&p.move.leaves)&&fits(p,x)).length;
 const swaps=cur?slots().filter((y)=>y.id!==x.id&&T.s[y.id]&&fits(cur,y)&&fits(byId(T.s[y.id]),x)):[];
 const left=capLeft(T,cur,null);
-return `<div class="sheetbg" data-close="1"><div class="sheet"><div class="grab"></div><div class="row"><b class="num" style="font-size:24px">${cur?"TRADE OR SWAP":"PICK"} ${x.lab}</b><button class="x" data-close="1">×</button></div>
-${cur?`<div class="box"><b>${E(cur.full_name||cur.name)} · ${k(cur.current_price)}</b><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn" data-open="${cur.player_id}">Profile</button><button class="btn" data-setc="${cur.player_id}">Captain</button><button class="btn" data-setv="${cur.player_id}">Vice</button><button class="btn" data-remove="${x.id}" style="color:#C0262D">Remove</button></div>
-${swaps.length?`<span class="lbl" style="margin-top:4px">⇄ SWAP (FREE)</span><div class="row" style="flex-wrap:wrap;gap:6px">${swaps.map((y)=>`<button class="chip" style="border-color:#DCE3DC" data-swap="${y.id}">${y.lab} · ${E((byId(T.s[y.id]).full_name||"").split(" ").slice(-1)[0])}</button>`).join("")}</div>`:""}</div>
-<span class="lbl">TRADE IN${left==null?"":" · "+k(Math.max(0,left))+" to spend"}</span>`:""}
-<label class="search" style="border:1px solid #DCE3DC"><input id="pq" type="search" placeholder="Search players" value="${E(st.pq||"")}" autocomplete="off"></label>
+return `<div class="sheetbg" data-close="1"><div class="sheet compact"><div class="grab"></div>
+<div class="row" style="gap:8px"><span class="fact" style="background:#10261C;color:#fff">${x.lab}</span><b class="num" style="font-size:20px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${cur?E(cur.full_name||cur.name):"PICK A PLAYER"}</b>${cur?`<span class="num" style="font-size:16px;font-weight:800;color:#5B6B62">${k(cur.current_price)}</span>`:""}<button class="x" data-close="1" aria-label="Close">×</button></div>
+${cur?`<div class="iconrow"><button data-open="${cur.player_id}" aria-label="Profile">👤<span>Profile</span></button><button data-setc="${cur.player_id}" aria-label="Make captain" class="${T.c===cur.player_id?"on":""}"><b>C</b><span>Captain</span></button><button data-setv="${cur.player_id}" aria-label="Make vice-captain" class="${T.v===cur.player_id?"on":""}"><b>V</b><span>Vice</span></button><button data-remove="${x.id}" aria-label="Remove" style="color:#C0262D">✕<span>Remove</span></button></div>
+${swaps.length?`<div class="swaprow"><span class="lbl">⇄ SWAP</span>${swaps.map((y)=>{const q2=byId(T.s[y.id]);return `<button class="chip mini" data-swap="${y.id}">${y.lab} · ${E((q2.full_name||q2.name).split(" ").slice(-1)[0])}</button>`;}).join("")}</div>`:""}`:""}
+<div class="row" style="gap:8px"><label class="search" style="border:1px solid #DCE3DC;flex:1;height:40px"><input id="pq" type="search" placeholder="${cur?"Trade in…":"Search players"}" value="${E(st.pq||"")}" autocomplete="off"></label>${cur&&left!=null?`<span class="fact" style="background:#E6F2EA;color:#0B5D3B">💰 ${k(Math.max(0,left))}</span>`:""}</div>
 <span class="lbl">${st.pAll||q?"ALL · BY LAST 3":"⭐ TOP 3"}</span>
-${L.map((p)=>{const f=flagOf(p);const over=cur&&left!=null&&p.current_price>left;return `<button class="card" data-put="${p.player_id}" style="flex-direction:row;align-items:center;padding:10px 12px;${over?"opacity:.45":""}">${icon(SYM[p.sym||"NONE"],34)}<div style="flex:1;min-width:0"><div class="name" style="font-size:15px">${E(p.full_name||p.name)}</div><div class="meta">${clubTag(p.team)}${E(p.positions.join("/"))} · ${k(p.current_price)}${f?` · <b style="color:${f[1]}">${f[0]}</b>`:""}${over?` · <b style="color:#C0262D">can't afford</b>`:""}</div>${highlight(p)}</div><div style="text-align:right"><b class="num" style="font-size:22px">${Math.round(p.avg_3g)}</b><div class="meta">LAST 3</div></div></button>`;}).join("")}${!st.pAll&&!q?`<button class="btn" data-pall="1">Show all ${nAll}</button>`:""}</div></div>`;}
+${L.map((p)=>{const f=flagOf(p);const over=cur&&left!=null&&p.current_price>left;return `<button class="card" data-put="${p.player_id}" style="flex-direction:row;align-items:center;padding:8px 10px;gap:8px;${over?"opacity:.45":""}">${icon(SYM[p.sym||"NONE"],30)}<div style="flex:1;min-width:0"><div class="name" style="font-size:15px">${E(p.full_name||p.name)}</div><div class="meta">${clubTag(p.team)}${E(p.positions.join("/"))} · ${k(p.current_price)}${f?` · <b style="color:${f[1]}">${f[0]}</b>`:""}${over?` · <b style="color:#C0262D">can't afford</b>`:""}</div></div><div style="text-align:right"><b class="num" style="font-size:20px">${Math.round(p.avg_3g)}</b><div class="meta">LAST 3</div></div></button>`;}).join("")}${!st.pAll&&!q?`<button class="btn" data-pall="1" style="min-height:40px">Show all ${nAll}</button>`:""}</div></div>`;}
 function teamText(){const T=loadTeam();const F=FORMATS[st.game];const S=slots();let tot=0;const lines=[`MY ${F.name.toUpperCase()} TEAM · built with Moneyball`,""];
 let cur="";for(const x of S){const p=byId(T.s[x.id]);if(p)tot+=p.current_price;
   const grp=x.bench?"BENCH":x.lab;if(grp!==cur){cur=grp;lines.push(grp);}
@@ -337,7 +360,7 @@ h+=`<section class="sec">${secH("FADED LATE","📉","Last-3 average well below t
 return h;}
 function prep27(P){const A=P.filter((p)=>avail(p)&&p.casualty_status==="FIT");let h="";
 
-const ok=(p)=>p.sym!=="SIREN";const pr=(p)=>est27(p)||p.current_price;
+const ok=(p)=>p.sym!=="SIREN";const pr=(p)=>Math.max(est27(p)||0,p.current_price);
 const must=[];for(const [g,n] of [["HOK",1],["MID",2],["EDG",1],["HLF",1],["CTR",1],["WFB",1]])must.push(...A.filter((p)=>ok(p)&&p.positions.indexOf(g)>-1&&p.matches>=8&&must.indexOf(p)<0).sort((a,b)=>b.avg_score-a.avg_score).slice(0,n));
 h+=`<section class="sec">${secH("MUST-HAVES","⭐","Best average at each position. Price is the engine's 2027 estimate.")}${must.map((p)=>mrow(p,k(est27(p)||p.current_price),"EST. 2027")).join("")}</section>`;
 const cows=A.filter((p)=>ok(p)&&pr(p)<=400000&&p.mins_3g>=45&&p.matches>=3).sort((a,b)=>(b.coach_call==="rising")-(a.coach_call==="rising")||b.avg_3g-a.avg_3g).slice(0,6);
@@ -353,7 +376,7 @@ return h;}
 function autofill(){const T=loadTeam();const used=new Set(Object.values(T.s));const A=DATA.filter((p)=>avail(p)&&p.casualty_status==="FIT"&&p.matches>=3&&!used.has(p.player_id));let n=0;
 for(const x of slots()){if(T.s[x.id])continue;
   const pool=A.filter((p)=>!used.has(p.player_id)&&fits(p,x));
-  const p=x.bench?pool.filter((q)=>q.sym!=="SIREN"&&(est27(q)||q.current_price)<=400000&&q.mins_3g>=45).sort((a,b)=>b.avg_3g-a.avg_3g)[0]:pool.filter((q)=>q.sym!=="SIREN"&&q.matches>=8).sort((a,b)=>b.avg_score-a.avg_score)[0];
+  const p=x.bench?pool.filter((q)=>q.sym!=="SIREN"&&Math.max(est27(q)||0,q.current_price)<=400000&&q.mins_3g>=45).sort((a,b)=>b.avg_3g-a.avg_3g)[0]:pool.filter((q)=>q.sym!=="SIREN"&&q.matches>=8).sort((a,b)=>b.avg_score-a.avg_score)[0];
   if(p){T.s[x.id]=p.player_id;used.add(p.player_id);n++;}}
 // stay under the cap if one is set: make the cheapest downgrade (fewest points lost per $ saved) until it fits
 if(T.cap){const cap=T.cap*1000;const tot=()=>slots().reduce((a,x)=>a+((byId(T.s[x.id])||{}).current_price||0),0);

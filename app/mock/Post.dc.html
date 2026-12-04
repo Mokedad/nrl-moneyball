@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moneyball — weekly post</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F5F0}
+a{color:#0B5D3B}a:hover{color:#FFDD7A}
+.mb-num{font-family:'Barlow Condensed',sans-serif}
+</style>
+</helmet>
+<div style="width:1080px;height:1350px;box-sizing:border-box;padding:60px;background:#F3F5F0;color:#10261C;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;margin:-60px -60px 0;padding:50px 60px 28px;color:#FFFFFF;background:repeating-linear-gradient(90deg,#0B5D3B 0 90px,#0D6642 90px 180px);border-bottom:10px solid #F5B700">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span class="mb-num" style="font-size:44px;font-weight:800;font-style:italic;line-height:1">MONEY<span style="color:#F5B700">BALL</span></span>
+<h1 class="mb-num" style="margin:0;font-size:84px;font-weight:800;line-height:.95;white-space:nowrap">3 BUYS. 1 WAIT.<br>1 TRAP. 1 STAT.</h1>
+</div>
+<span style="font-size:22px;font-weight:800;color:#10261C;background:#F5B700;border-radius:10px;padding:10px 16px">2026 · FINAL ROUND</span>
+</div>
+
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:28px;color:#5B6B62">Building this week's post from the engine…</p></sc-if>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<sc-for list="{{ buys }}" as="p" hint-placeholder-count="3">
+<div style="background:#FFFFFF;box-shadow:0 2px 8px rgba(16,38,28,.10);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;border-top:8px solid {{p.c}}">
+<div style="display:flex;align-items:center;gap:12px"><div style="width:56px;height:56px;border-radius:50%;background:{{p.t}};color:{{p.c}};display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d1}}"></path><path d="{{p.d2}}"></path></svg></div><span style="font-size:20px;font-weight:800;color:{{p.c}}">{{ p.sym }}</span></div>
+<span class="mb-num" style="font-size:{{p.fs}}px;font-weight:800;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+<div style="display:flex;align-items:center;gap:10px"><span style="display:inline-flex;align-items:stretch;height:28px;border-radius:6px;overflow:hidden;font-size:15px;font-weight:800"><span style="width:8px;background:{{p.clubStripe}}"></span><span style="padding:0 10px;display:flex;align-items:center;background:{{p.clubBg}};color:{{p.clubFg}}">{{ p.club }}</span></span><span style="font-size:20px;font-weight:700;color:#5B6B62">{{ p.pos }} · {{ p.price }}</span></div>
+<div style="display:flex;gap:22px"><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="mb-num" style="font-size:46px;font-weight:800;line-height:1;white-space:nowrap">{{ p.v1 }}</span><span style="font-size:16px;font-weight:700;color:#5B6B62;text-transform:uppercase;letter-spacing:.04em">{{ p.u1 }}</span></div><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="mb-num" style="font-size:46px;font-weight:800;line-height:1;white-space:nowrap;color:#3D5247">{{ p.v2 }}</span><span style="font-size:16px;font-weight:700;color:#5B6B62;text-transform:uppercase;letter-spacing:.04em">{{ p.u2 }}</span></div></div>
+<span style="font-size:19px;line-height:1.4">{{ p.note }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<div style="background:#FFFFFF;box-shadow:0 2px 8px rgba(16,38,28,.10);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;border:3px solid #5B6B62">
+<span style="font-size:20px;font-weight:800;color:#5B6B62">WAIT · OVERPRICED</span>
+<span class="mb-num" style="font-size:{{wait.fs}}px;font-weight:800;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ wait.name }}</span>
+<div style="display:flex;gap:22px"><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="mb-num" style="font-size:44px;font-weight:800;line-height:1;white-space:nowrap">{{ wait.be }}</span><span style="font-size:16px;font-weight:700;color:#5B6B62;text-transform:uppercase;letter-spacing:.04em">{{ wait.beU }}</span></div><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="mb-num" style="font-size:44px;font-weight:800;line-height:1;white-space:nowrap;color:#5B6B62">{{ wait.a3 }}</span><span style="font-size:16px;font-weight:700;color:#5B6B62;text-transform:uppercase;letter-spacing:.04em">{{ wait.a3U }}</span></div></div>
+<span style="font-size:19px;line-height:1.4">{{ wait.pct }}% base, but his last-3 average ({{ wait.a3 }}) is under his break-even. Buy after the price drops.</span>
+</div>
+<div style="background:#FFFFFF;box-shadow:0 2px 8px rgba(16,38,28,.10);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;border:3px solid #A16207">
+<div style="display:flex;align-items:center;gap:10px"><div style="width:44px;height:44px;border-radius:50%;background:#FDF1C7;color:#A16207;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></div><span style="font-size:20px;font-weight:800;color:#A16207">TRAP · LIVEWIRE</span></div>
+<span class="mb-num" style="font-size:{{trap.fs}}px;font-weight:800;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ trap.name }}</span>
+<div style="display:flex;gap:22px"><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="mb-num" style="font-size:44px;font-weight:800;line-height:1;white-space:nowrap">{{ trap.v1 }}</span><span style="font-size:16px;font-weight:700;color:#5B6B62;text-transform:uppercase;letter-spacing:.04em">{{ trap.u1 }}</span></div><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="mb-num" style="font-size:44px;font-weight:800;line-height:1;white-space:nowrap;color:#5B6B62">{{ trap.be }}</span><span style="font-size:16px;font-weight:700;color:#5B6B62;text-transform:uppercase;letter-spacing:.04em">{{ trap.beU }}</span></div></div>
+<span style="font-size:19px;line-height:1.4">Needs tries to hit his number. {{ trap.price }} with a break-even of {{ trap.be }}. Don't chase it.</span>
+</div>
+<div style="background:#F5B700;color:#10261C;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:20px;font-weight:800">STAT OF THE WEEK</span>
+<span class="mb-num" style="font-size:96px;font-weight:800;line-height:.9">{{ stat.ppm }}</span>
+<span style="font-size:19px;line-height:1.4;font-weight:600">Points a minute from {{ stat.name }}, in {{ stat.mins }} minutes a game. More minutes, more points.</span>
+</div>
+</div>
+
+<div style="flex:1"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700">
+<span>@yourhandle</span>
+<span style="color:#0B5D3B">Free engine: link in bio</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dataUrl":{"editor":null,"default":"/_blob/3bc5af4edc6731aaa8a3766e995c7dbf"},"$preview":{"width":1080,"height":1350}}'>
+const SYM={"BRICK WALL":{c:"#1D64C8",t:"#E3EEFC",d1:"M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z",d2:"M8 12h8M12 8v8"},
+"ROCKET":{c:"#16803C",t:"#DFF4E5",d1:"M12 15l-3-3c1-4 5-9 12-9c0 7-5 11-9 12z",d2:"M9 12l-4 1-2 4 4-1M12 15l-1 4-4 2 1-4"}};
+const CLUB={BRI:["BRONCOS","#6A0F3B","#FBBF15","#FFFFFF"],CAN:["RAIDERS","#78BE20","#0B3D91","#10261C"],CBY:["BULLDOGS","#005BAC","#FFFFFF","#FFFFFF"],CRO:["SHARKS","#00A9D8","#111111","#10261C"],
+DOL:["DOLPHINS","#D7191C","#F6B700","#FFFFFF"],GLD:["TITANS","#009FDF","#FDB913","#10261C"],MAN:["SEA EAGLES","#6E0F2F","#FFFFFF","#FFFFFF"],MEL:["STORM","#632390","#FFC425","#FFFFFF"],
+NEW:["KNIGHTS","#0054A6","#EE3524","#FFFFFF"],NQL:["COWBOYS","#002B5C","#FFDD00","#FFFFFF"],PAR:["EELS","#0072CE","#FFD100","#FFFFFF"],PEN:["PANTHERS","#2E2A2B","#00B2A9","#FFFFFF"],
+SGI:["DRAGONS","#FFFFFF","#E2231A","#B0101C"],SOU:["RABBITOHS","#00704A","#E2231A","#FFFFFF"],SYD:["ROOSTERS","#0B2D58","#E2231A","#FFFFFF"],NZL:["WARRIORS","#0A2240","#77BC1F","#FFFFFF"],
+WTI:["TIGERS","#F68B1F","#111111","#10261C"],PER:["BEARS","#1B365D","#C8102E","#FFFFFF"]};
+class Component extends DCLogic {
+componentDidMount(){fetch(this.props.dataUrl||"/_blob/3bc5af4edc6731aaa8a3766e995c7dbf").then((r)=>r.json()).then((d)=>this.setState({data:d})).catch(()=>this.setState({data:[]}));}
+renderVals(){
+const data=(this.state||{}).data||[];
+const sp=(x)=>{x=String(x==null?"":x).trim();let m=x.match(/^([A-Za-z]+)\s+([+\-−]?[\d.,]+.*)$/);if(m)return {v:m[2],u:m[1]};m=x.match(/^([+\-−]?\$?[\d.,]+[a-z%]*)\s*(.*)$/i);return m?{v:m[1],u:m[2]}:{v:x,u:""};};
+const fit=(n)=>Math.max(24,Math.min(40,Math.floor(272/(String(n||"").length*0.64))));
+const k=(n)=>"$"+Math.round(n/1000)+"k",nm=(p)=>p?(p.full_name||p.name):"";
+const pool=data.filter((p)=>p.casualty_status==="FIT"&&p.matches>=5);
+const top=(arr,key)=>arr.slice().sort((a,b)=>b[key]-a[key]);
+const wall=top(pool.filter((p)=>p.sym==="BRICK WALL"&&p.trade_signal!=="OVERPRICED · WAIT"),"avg_score")[0];
+const rockets=top(pool.filter((p)=>p.sym==="ROCKET"&&p.break_even>=0),"cash_spread").slice(0,wall?2:3);
+const buys=(wall?[wall]:[]).concat(rockets).map((p)=>{const s=SYM[p.sym];const c=CLUB[p.team]||["","#DCE3DC","#DCE3DC","#10261C"];
+return {name:nm(p),fs:fit(nm(p)),sym:p.sym,c:s.c,t:s.t,d1:s.d1,d2:s.d2,v1:sp(p.n1).v,u1:sp(p.n1).u,v2:sp(p.n2).v,u2:sp(p.n2).u,note:p.note,pos:p.positions.join("/"),price:k(p.current_price),club:c[0],clubBg:c[1],clubStripe:c[2],clubFg:c[3]};});
+const w=top(pool.filter((p)=>p.trade_signal==="OVERPRICED · WAIT"),"avg_score")[0];
+const t=top(pool.filter((p)=>p.sym==="LIVEWIRE"),"avg_score")[0];
+const used=[w,t,wall].concat(rockets).filter(Boolean).map((p)=>p.player_id);
+const st=top(pool.filter((p)=>p.avg_mins>=40&&used.indexOf(p.player_id)<0),"ppm")[0];
+return {loading:!data.length,buys,
+wait:w?{name:nm(w),fs:fit(nm(w)),be:w.break_even,beU:"break-even",a3:Math.round(w.avg_3g),a3U:"last-3 avg",pct:Math.round(w.base_pct*100)}:{name:"",fs:40,be:"",beU:"",a3:"",a3U:"",pct:""},
+trap:t?{name:nm(t),fs:fit(nm(t)),v1:sp(t.n1).v,u1:sp(t.n1).u,be:t.break_even,beU:"break-even",price:k(t.current_price)}:{name:"",fs:40,v1:"",u1:"",be:"",beU:"",price:""},
+stat:st?{ppm:st.ppm.toFixed(2),name:nm(st),mins:Math.round(st.avg_mins)}:{ppm:"",name:"",mins:""}};
+}
+}
+</script>
+</body>
+</html>

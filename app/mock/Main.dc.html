@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moneyball — this round</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F5F0}
+a{color:#0B5D3B}a:hover{color:#0B5D3B}
+button{font-family:inherit;cursor:pointer}
+.mb-ns{scrollbar-width:none}.mb-ns::-webkit-scrollbar{display:none}
+.mb-turf{background:repeating-linear-gradient(90deg,#0B5D3B 0 28px,#0D6642 28px 56px)}
+.mb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input[type=search]::-webkit-search-cancel-button{display:none}
+input::placeholder{color:#7F9A8C}
+.mb-num{font-family:'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F5F0;color:#10261C;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative">
+
+<div class="mb-turf" style="color:#FFFFFF;padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px;border-bottom:3px solid #F5B700">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;flex-direction:column">
+<span class="mb-num" style="font-size:30px;font-weight:800;font-style:italic;line-height:1">MONEY<span style="color:#F5B700">BALL</span></span>
+<span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#CFE8DA">NRL FANTASY ENGINE</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:800;color:#10261C;background:#F5B700;border-radius:6px;padding:6px 9px">2026 · FINAL ROUND</span>
+<button onClick="{{ openLegend }}" aria-label="What the symbols mean" style="width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:transparent;color:#FFFFFF;font-size:18px;font-weight:800">?</button></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:rgba(0,0,0,.22);border-radius:12px;padding:4px;gap:4px">
+<button onClick="{{ showRound }}" style="min-height:44px;border:0;border-radius:9px;font-size:14px;font-weight:800;background:{{tabA.bg}};color:{{tabA.fg}}">This round</button>
+<button onClick="{{ showAll }}" style="min-height:44px;border:0;border-radius:9px;font-size:14px;font-weight:800;background:{{tabB.bg}};color:{{tabB.fg}}">All players</button>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #FFFFFF;border-radius:12px;padding:0 4px 0 12px;box-shadow:0 2px 6px rgba(0,0,0,.15)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6B62" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<label for="mb-q" class="mb-sr">Search players, clubs or positions</label>
+<input id="mb-q" type="search" value="{{ q }}" onChange="{{ onSearch }}" placeholder="Search first or last name, club, position" style="flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:#10261C;font-size:15px;outline:none">
+<sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearQ }}" aria-label="Clear search" style="width:40px;height:40px;border:0;border-radius:8px;background:rgba(255,255,255,.35);color:#10261C;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if>
+</div>
+<div class="mb-ns" style="display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="9">
+<button onClick="{{ c.pick }}" style="box-shadow:0 1px 2px rgba(0,0,0,.12);flex:0 0 auto;min-height:44px;min-width:46px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<div class="mb-ns" style="flex:1;min-height:0;overflow-y:auto">
+<sc-if value="{{ picking }}" hint-placeholder-val="{{ false }}">
+<div style="position:sticky;top:0;z-index:3;margin:10px 16px 0;padding:10px 12px;border-radius:12px;background:#F5B700;color:#10261C;display:flex;align-items:center;justify-content:space-between;gap:10px">
+<span style="font-size:13px;font-weight:700">Tap a player to compare with <b>{{ cmpName }}</b></span>
+<button onClick="{{ cancelCmp }}" style="min-height:36px;padding:0 10px;border-radius:8px;border:0;background:#10261C;color:#F5B700;font-size:12px;font-weight:800">Cancel</button>
+</div>
+</sc-if>
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;padding:40px 16px;text-align:center;color:#5B6B62;font-size:14px">Loading the engine…</p>
+</sc-if>
+
+<sc-if value="{{ isRound }}" hint-placeholder-val="{{ true }}">
+<div style="padding:14px 16px 20px;display:flex;flex-direction:column;gap:18px">
+<sc-if value="{{ hasCap }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ cap.open }}" style="text-align:left;border:0;border-radius:16px;padding:14px;background:linear-gradient(135deg,#F5B700,#E09B00);color:#10261C;display:flex;align-items:center;gap:14px">
+<div class="mb-num" style="width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:#10261C;color:#F5B700;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800">C</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+<span style="font-size:11px;font-weight:800;letter-spacing:.12em">CAPTAIN PICK</span>
+<span class="mb-num" style="font-size:26px;font-weight:800;line-height:1">{{ cap.name }}</span>
+<span style="font-size:12px;font-weight:600">Never below {{ cap.min5 }} in his last 5 · VC {{ vc }}</span>
+</div>
+</button>
+</sc-if>
+<sc-for list="{{ sections }}" as="sec" hint-placeholder-count="3">
+<section style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="mb-num" style="margin:0;font-size:22px;font-weight:800">{{ sec.title }}</h2><span style="font-size:12px;color:#5B6B62">{{ sec.sub }}</span></div>
+<sc-for list="{{ sec.cards }}" as="p" hint-placeholder-count="3">
+<button onClick="{{ p.open }}" style="text-align:left;border:1px solid #E3E8E2;border-radius:14px;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,28,.08);color:#10261C;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:{{p.t}};color:{{p.c}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d1}}"></path><path d="{{p.d2}}"></path></svg></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+<span style="font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><sc-if value="{{ p.hasClub }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:stretch;height:20px;border-radius:5px;overflow:hidden;font-size:10px;font-weight:800;letter-spacing:.04em;vertical-align:middle"><span style="width:6px;background:{{p.clubStripe}}"></span><span style="padding:0 7px;display:flex;align-items:center;background:{{p.clubBg}};color:{{p.clubFg}}">{{ p.club }}</span></span></sc-if><sc-if value="{{ p.isOut }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#C0262D;color:#FFFFFF">{{ p.outTxt }}</span></sc-if><span style="font-size:11px;font-weight:800;letter-spacing:.06em;color:{{p.c}}">{{ p.sym }} · <span style="color:#5B6B62">{{ p.pos }} · {{ p.price }}</span></span></div>
+</div>
+</div>
+<div style="display:flex;gap:20px;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="mb-num" style="font-size:28px;font-weight:800;line-height:1;white-space:nowrap">{{ p.v1 }}</span><span style="font-size:10px;font-weight:800;letter-spacing:.06em;color:#5B6B62;text-transform:uppercase;white-space:nowrap">{{ p.u1 }}</span></div><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="mb-num" style="font-size:28px;font-weight:800;line-height:1;white-space:nowrap;color:#3D5247">{{ p.v2 }}</span><span style="font-size:10px;font-weight:800;letter-spacing:.06em;color:#5B6B62;text-transform:uppercase;white-space:nowrap">{{ p.u2 }}</span></div></div>
+<span style="font-size:13px;line-height:1.45;color:#33453B">{{ p.note }}</span>
+</button>
+</sc-for>
+</section>
+</sc-for>
+<section style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="mb-num" style="margin:0;font-size:22px;font-weight:800">MATCHUPS · R{{ mRound }}</h2><span style="font-size:12px;color:#5B6B62">Fantasy edge, not odds</span></div>
+<sc-for list="{{ games }}" as="gm" hint-placeholder-count="4">
+<div style="background:#FFFFFF;border:1px solid #DCE3DC;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="display:inline-flex;align-items:stretch;height:20px;border-radius:5px;overflow:hidden;font-size:10px;font-weight:800;letter-spacing:.04em"><span style="width:6px;background:{{gm.hS}}"></span><span style="padding:0 7px;display:flex;align-items:center;background:{{gm.hBg}};color:{{gm.hFg}}">{{ gm.hName }}</span></span><span style="font-size:11px;font-weight:800;color:#5B6B62">v</span><span style="display:inline-flex;align-items:stretch;height:20px;border-radius:5px;overflow:hidden;font-size:10px;font-weight:800;letter-spacing:.04em"><span style="width:6px;background:{{gm.aS}}"></span><span style="padding:0 7px;display:flex;align-items:center;background:{{gm.aBg}};color:{{gm.aFg}}">{{ gm.aName }}</span></span></div>
+<sc-for list="{{ gm.edges }}" as="e" hint-placeholder-count="2"><span style="font-size:13px;font-weight:700;color:{{e.c}}">{{ e.t }}</span></sc-for>
+<sc-if value="{{ gm.none }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#5B6B62">No big edge either way.</span></sc-if>
+</div>
+</sc-for>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}">
+<div style="padding:12px 16px 20px;display:flex;flex-direction:column;gap:8px">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">
+<sc-for list="{{ sorts }}" as="s" hint-placeholder-count="3">
+<button onClick="{{ s.pick }}" style="min-height:40px;border-radius:8px;font-size:12px;font-weight:800;border:1px solid {{s.border}};background:{{s.bg}};color:{{s.fg}}">{{ s.label }}</button>
+</sc-for>
+</div>
+<div class="mb-ns" style="display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px">
+<sc-for list="{{ clubs }}" as="cl" hint-placeholder-count="8">
+<button onClick="{{ cl.pick }}" aria-label="{{ cl.aria }}" style="flex:0 0 auto;min-height:44px;padding:0 10px 0 0;border-radius:8px;border:2px solid {{cl.ring}};background:{{cl.bg}};color:{{cl.fg}};font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px;overflow:hidden"><span style="width:6px;align-self:stretch;background:{{cl.stripe}}"></span>{{ cl.label }}</button>
+</sc-for>
+</div>
+<span style="font-size:12px;color:#5B6B62">{{ countLabel }}</span>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0;padding:24px 12px;text-align:center;border-radius:12px;background:#FFFFFF;color:#5B6B62;font-size:14px">{{ emptyMsg }}</p></sc-if>
+<sc-for list="{{ rows }}" as="p" hint-placeholder-count="8">
+<button onClick="{{ p.open }}" style="text-align:left;border:1px solid #E3E8E2;border-radius:12px;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,28,.06);color:#10261C;display:flex;flex-direction:column;gap:6px;padding:10px 12px">
+<div style="display:flex;align-items:center;gap:10px;width:100%">
+<div style="width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:{{p.t}};color:{{p.c}};display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d1}}"></path><path d="{{p.d2}}"></path></svg></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column">
+<span style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><sc-if value="{{ p.hasClub }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:stretch;height:18px;border-radius:5px;overflow:hidden;font-size:10px;font-weight:800;letter-spacing:.04em;vertical-align:middle"><span style="width:6px;background:{{p.clubStripe}}"></span><span style="padding:0 7px;display:flex;align-items:center;background:{{p.clubBg}};color:{{p.clubFg}}">{{ p.club }}</span></span></sc-if><span style="font-size:11px;font-weight:700;color:#5B6B62">{{ p.pos }} · {{ p.price }} · <span style="color:{{p.c}}">{{ p.sym }}</span></span></div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end">
+<span class="mb-num" style="font-size:20px;font-weight:800;line-height:1.05">{{ p.n1 }}</span>
+<span class="mb-num" style="font-size:16px;font-weight:700;color:#3D5247">{{ p.n2 }}</span>
+</div>
+</div>
+<sc-if value="{{ p.hasNote }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;line-height:1.4;color:#33453B">{{ p.note }}</span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<nav aria-label="Main" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #E3E8E2;background:#FFFFFF;padding:6px 8px 20px">
+<a href="Main.dc.html" style="min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#0B5D3B;font-size:11px;font-weight:800"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M6 17v-6"></path><path d="M11 17V5"></path><path d="M16 17V9"></path></svg>Engine</a>
+<a href="Ask.dc.html" style="min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B62;font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Ask</a>
+<a href="Post.dc.html" style="min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B62;font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path></svg>Content</a>
+</nav>
+
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(16,38,28,.45);display:flex;flex-direction:column;justify-content:flex-end;z-index:5">
+<div class="mb-ns" style="background:#FFFFFF;border-top:4px solid {{sel.c}};border-radius:18px 18px 0 0;max-height:90%;overflow-y:auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+<h2 class="mb-num" style="margin:0;font-size:30px;font-weight:800;line-height:1">{{ sel.name }}</h2>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ sel.hasClub }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:stretch;height:24px;border-radius:5px;overflow:hidden;font-size:12px;font-weight:800;letter-spacing:.04em;vertical-align:middle"><span style="width:6px;background:{{sel.clubStripe}}"></span><span style="padding:0 7px;display:flex;align-items:center;background:{{sel.clubBg}};color:{{sel.clubFg}}">{{ sel.club }}</span></span></sc-if><span style="font-size:12px;color:#5B6B62;font-weight:600">{{ sel.pos }} · {{ sel.price }} · {{ sel.matches }} games</span></div>
+</div>
+<button onClick="{{ close }}" aria-label="Close player" style="width:44px;height:44px;flex:0 0 44px;border-radius:12px;border:1px solid #DCE3DC;background:transparent;color:#10261C;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display:flex;align-items:center;gap:14px;background:#F3F5F0;border-radius:14px;padding:14px">
+<div style="width:64px;height:64px;flex:0 0 64px;border-radius:50%;background:{{sel.t}};color:{{sel.c}};display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sel.d1}}"></path><path d="{{sel.d2}}"></path></svg></div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:{{sel.c}}">{{ sel.sym }}</span>
+<div style="display:flex;gap:20px;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="mb-num" style="font-size:30px;font-weight:800;line-height:1;white-space:nowrap">{{ sel.v1 }}</span><span style="font-size:10px;font-weight:800;letter-spacing:.06em;color:#5B6B62;text-transform:uppercase;white-space:nowrap">{{ sel.u1 }}</span></div><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="mb-num" style="font-size:30px;font-weight:800;line-height:1;white-space:nowrap;color:#3D5247">{{ sel.v2 }}</span><span style="font-size:10px;font-weight:800;letter-spacing:.06em;color:#5B6B62;text-transform:uppercase;white-space:nowrap">{{ sel.u2 }}</span></div></div>
+</div>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.5">{{ sel.note }}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<span style="font-size:12px;font-weight:800;padding:5px 9px;border-radius:6px;background:#E6F1EA;color:#0B5D3B">{{ sel.signal }}</span>
+<sc-if value="{{ sel.hasCap }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:800;padding:5px 9px;border-radius:6px;background:#F5B700;color:#10261C">CAPTAINCY #{{ sel.cap }}</span></sc-if>
+</div>
+<div style="border:1px solid #DCE3DC;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:{{sel.hDot}}"></span><span style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#5B6B62">HEALTH</span><span style="font-size:14px;font-weight:700">{{ sel.hLine }}</span></div>
+<sc-if value="{{ sel.hasCall }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;line-height:1.45"><b style="color:{{sel.hDot}}">Engine: {{ sel.hCall }}.</b> {{ sel.hWhy }}</span></sc-if>
+<sc-if value="{{ sel.hasCall }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;color:#5B6B62">Return date is the club's estimate.</span></sc-if>
+</div>
+<sc-if value="{{ sel.hasM }}" hint-placeholder-val="{{ true }}">
+<div style="border:1px solid #DCE3DC;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#5B6B62">MATCHUP R{{ mRound }}</span><span style="font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;background:{{sel.mBg}};color:{{sel.mFg}}">{{ sel.mWord }}</span></div>
+<span style="font-size:13px;line-height:1.45">{{ sel.mTxt }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ sel.hasDpp }}" hint-placeholder-val="{{ false }}">
+<div style="border:1px solid #DCE3DC;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#5B6B62">BY POSITION PLAYED · 2026</span>
+<div style="display:grid;grid-template-columns:1.1fr repeat(5,minmax(0,1fr));gap:4px;font-size:11px;font-weight:800;color:#5B6B62"><span></span><span>GAMES</span><span>AVG</span><span>MINS</span><span>RUN M</span><span>KICK M</span></div>
+<sc-for list="{{ sel.dppRows }}" as="d" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:1.1fr repeat(5,minmax(0,1fr));gap:4px;font-size:14px;font-weight:700"><span style="font-weight:800">{{ d.pos }}</span><span>{{ d.games }}</span><span>{{ d.avg }}</span><span>{{ d.mins }}</span><span>{{ d.run }}</span><span>{{ d.kick }}</span></div></sc-for>
+<span style="font-size:13px;line-height:1.45">{{ sel.dppNote }}</span>
+</div>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<button onClick="{{ sel.toggleWatch }}" aria-pressed="{{ sel.watched }}" style="min-height:44px;border-radius:10px;border:1px solid {{sel.wBorder}};background:{{sel.wBg}};color:{{sel.wFg}};font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{sel.wFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>{{ sel.wLabel }}</button>
+<button onClick="{{ sel.startCmp }}" style="min-height:44px;border-radius:10px;border:1px solid #DCE3DC;background:transparent;color:#10261C;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8l4-4 4 4M12 16l4 4 4-4"></path></svg>Compare</button>
+</div>
+<button onClick="{{ toggleStats }}" aria-expanded="{{ sel.open }}" style="min-height:44px;border-radius:10px;border:1px solid #DCE3DC;background:transparent;color:#0B5D3B;font-size:13px;font-weight:800">{{ sel.statsLabel }}</button>
+<sc-if value="{{ sel.open }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+<sc-for list="{{ sel.tiles }}" as="k" hint-placeholder-count="8">
+<div style="background:#F3F5F0;border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center"><span class="mb-num" style="font-size:20px;font-weight:800">{{ k.v }}</span><span style="font-size:9px;font-weight:800;letter-spacing:.06em;color:#5B6B62">{{ k.l }}</span></div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px;border-radius:10px;overflow:hidden;background:#F3F5F0">
+<span style="padding:7px 10px;font-weight:800;color:#5B6B62">ROUND</span><span style="padding:7px 10px;font-weight:800;color:#5B6B62;text-align:right">PTS</span><span style="padding:7px 10px;font-weight:800;color:#5B6B62;text-align:right">MINS</span><span style="padding:7px 10px;font-weight:800;color:#5B6B62;text-align:right">BASE</span>
+<sc-for list="{{ sel.log }}" as="r" hint-placeholder-count="6">
+<span style="padding:6px 10px;border-top:1px solid #EDF1EC">R{{ r.r }}</span><span style="padding:6px 10px;border-top:1px solid #EDF1EC;text-align:right;font-weight:700">{{ r.p }}</span><span style="padding:6px 10px;border-top:1px solid #EDF1EC;text-align:right">{{ r.m }}</span><span style="padding:6px 10px;border-top:1px solid #EDF1EC;text-align:right;color:#5B6B62">{{ r.b }}</span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ hasPair }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(16,38,28,.5);display:flex;flex-direction:column;justify-content:flex-end;z-index:6">
+<div class="mb-ns" style="background:#FFFFFF;border-top:4px solid #F5B700;border-radius:18px 18px 0 0;max-height:90%;overflow-y:auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="mb-num" style="margin:0;font-size:26px;font-weight:800">HEAD TO HEAD</h2>
+<button onClick="{{ closePair }}" aria-label="Close comparison" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCE3DC;background:transparent;color:#10261C;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{ pair }}" as="x" hint-placeholder-count="2">
+<div style="background:#F3F5F0;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+<div style="width:44px;height:44px;border-radius:50%;background:{{x.t}};color:{{x.c}};display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.d1}}"></path><path d="{{x.d2}}"></path></svg></div>
+<span class="mb-num" style="font-size:22px;font-weight:800;line-height:1">{{ x.name }}</span>
+<span style="font-size:11px;font-weight:700;color:#5B6B62">{{ x.pos }} · {{ x.price }}</span>
+<span style="font-size:11px;font-weight:800;color:{{x.c}}">{{ x.sym }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#F3F5F0">
+<sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="8">
+<div style="display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;border-top:1px solid #EDF1EC;min-height:40px">
+<span class="mb-num" style="text-align:center;font-size:20px;font-weight:800;color:{{r.ca}}">{{ r.a }}</span>
+<span style="text-align:center;font-size:10px;font-weight:800;letter-spacing:.06em;color:#5B6B62">{{ r.l }}</span>
+<span class="mb-num" style="text-align:center;font-size:20px;font-weight:800;color:{{r.cb}}">{{ r.b }}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin:0;font-size:12px;color:#5B6B62">Green = the better number for that row.</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showLegend }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(16,38,28,.5);display:flex;flex-direction:column;justify-content:flex-end;z-index:7">
+<div class="mb-ns" style="background:#FFFFFF;border-top:4px solid #F5B700;border-radius:18px 18px 0 0;max-height:90%;overflow-y:auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="mb-num" style="margin:0;font-size:26px;font-weight:800">READING THE SYMBOLS</h2>
+<button onClick="{{ closeLegend }}" aria-label="Close" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCE3DC;background:transparent;color:#10261C;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<sc-for list="{{ legend }}" as="g" hint-placeholder-count="6">
+<div style="display:flex;gap:12px;align-items:flex-start">
+<div style="width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:{{g.t}};color:{{g.c}};display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.d1}}"></path><path d="{{g.d2}}"></path></svg></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:800;color:{{g.c}}">{{ g.name }}</span><span style="font-size:13px;line-height:1.45;color:#33453B">{{ g.what }}</span></div>
+</div>
+</sc-for>
+<p style="margin:0;font-size:12px;line-height:1.5;color:#5B6B62">Every card shows one symbol, two numbers that prove it, and one line on what to do. Tap any player for the full stats.</p>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dataUrl":{"editor":null,"default":"/_blob/3bc5af4edc6731aaa8a3766e995c7dbf"},"$preview":{"width":390,"height":844}}'>
+const SYM={
+"BRICK WALL":{c:"#1D64C8",t:"#E3EEFC",d1:"M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z",d2:"M8 12h8M12 8v8"},
+"ROCKET":{c:"#16803C",t:"#DFF4E5",d1:"M12 15l-3-3c1-4 5-9 12-9c0 7-5 11-9 12z",d2:"M9 12l-4 1-2 4 4-1M12 15l-1 4-4 2 1-4"},
+"LIVEWIRE":{c:"#A16207",t:"#FDF1C7",d1:"M13 2L4 14h7l-1 8 9-12h-7z",d2:""},
+"TICKING CLOCK":{c:"#C2410C",t:"#FFE8D6",d1:"M21 13a9 9 0 1 1-18 0a9 9 0 1 1 18 0",d2:"M12 8v5l3 2M10 2h4"},
+"SIREN":{c:"#C0262D",t:"#FCE3E3",d1:"M7 18v-6a5 5 0 0 1 10 0v6",d2:"M4 21h16M12 3v1M4.5 7l.8.8M19.5 7l-.8.8"},
+"NEW CLUB":{c:"#6B3FB5",t:"#EEE6FB",d1:"M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5",d2:"M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"},
+"NONE":{c:"#6B7A72",t:"#ECEFEC",d1:"M7 12h10",d2:""}};
+const SIG={"ELITE BUY":"BUY","VALUE / CASH COW BUY":"CASH COW BUY","R1 CHEAPIE BUY":"ROOKIE BUY","FALLEN KEEPER BUY":"BUY LOW","HOLD (KEEPER)":"KEEPER",
+"HOLD":"HOLD","PEAK CASH-OUT":"SELL AT PEAK","SELL / CASH OUT":"SELL","TRAP":"TRAP","OVERPRICED · WAIT":"OVERPRICED · WAIT"};
+const CLUB={BRI:["BRONCOS","#6A0F3B","#FBBF15","#FFFFFF"],CAN:["RAIDERS","#78BE20","#0B3D91","#10261C"],CBY:["BULLDOGS","#005BAC","#FFFFFF","#FFFFFF"],
+CRO:["SHARKS","#00A9D8","#111111","#10261C"],DOL:["DOLPHINS","#D7191C","#F6B700","#FFFFFF"],GLD:["TITANS","#009FDF","#FDB913","#10261C"],
+MAN:["SEA EAGLES","#6E0F2F","#FFFFFF","#FFFFFF"],MEL:["STORM","#632390","#FFC425","#FFFFFF"],NEW:["KNIGHTS","#0054A6","#EE3524","#FFFFFF"],
+NQL:["COWBOYS","#002B5C","#FFDD00","#FFFFFF"],PAR:["EELS","#0072CE","#FFD100","#FFFFFF"],PEN:["PANTHERS","#2E2A2B","#00B2A9","#FFFFFF"],
+SGI:["DRAGONS","#FFFFFF","#E2231A","#B0101C"],SOU:["RABBITOHS","#00704A","#E2231A","#FFFFFF"],SYD:["ROOSTERS","#0B2D58","#E2231A","#FFFFFF"],
+NZL:["WARRIORS","#0A2240","#77BC1F","#FFFFFF"],WTI:["TIGERS","#F68B1F","#111111","#10261C"],PER:["BEARS","#1B365D","#C8102E","#FFFFFF"]};
+const POS=["ALL","HOK","MID","EDG","HLF","CTR","WFB"],PRICE=[["<$400k",400000],["<$600k",600000]];
+const sp=(x)=>{x=String(x==null?"":x).trim();let m=x.match(/^([A-Za-z]+)\s+([+\-−]?[\d.,]+.*)$/);if(m)return {v:m[2],u:m[1]};m=x.match(/^([+\-−]?\$?[\d.,]+[a-z%]*)\s*(.*)$/i);return m?{v:m[1],u:m[2]}:{v:x,u:""};};
+class Component extends DCLogic {
+tap(id){const st=this.state||{};if(st.cmp&&st.cmp!==id){this.setState({pair:[st.cmp,id],cmp:null,sel:null});}else{this.setState({sel:id,stats:false});}}
+saveWatch(w){try{localStorage.setItem("mb-watch",JSON.stringify(w));}catch(e){}}
+componentDidMount(){try{const w=JSON.parse(localStorage.getItem("mb-watch")||"[]");if(Array.isArray(w))this.setState({watch:w});}catch(e){}fetch(this.props.dataUrl||"/_blob/3bc5af4edc6731aaa8a3766e995c7dbf").then((r)=>r.json()).then((d)=>this.setState({data:d})).catch(()=>this.setState({data:[]}));fetch(this.props.muUrl||"/_blob/8c84bfe8f5664f316a917d614ea4d365").then((r)=>r.json()).then((m)=>this.setState({mu:m})).catch(()=>{});}
+renderVals(){
+const st=this.state||{},data=st.data||[],view=st.view||"round",pos=st.pos||"ALL",max=st.max||0,sort=st.sort||"avg_score";
+const set=(o)=>()=>this.setState(o);
+const on=(a)=>a?{bg:"#0B5D3B",fg:"#FFFFFF",border:"#0B5D3B"}:{bg:"#FFFFFF",fg:"#3D5247",border:"#DCE3DC"};
+const onH=(a)=>a?{bg:"#F5B700",fg:"#10261C",border:"#F5B700"}:{bg:"#FFFFFF",fg:"#10261C",border:"#FFFFFF"};
+const k=(n)=>"$"+Math.round(n/1000)+"k";
+const card=(p)=>{const s=SYM[p.sym||"NONE"];return {name:p.full_name||p.name,pos:p.positions.join("/"),price:k(p.current_price),sym:p.sym||"NO EDGE",
+c:s.c,t:s.t,d1:s.d1,d2:s.d2,n1:p.n1,n2:p.n2,v1:sp(p.n1).v,u1:sp(p.n1).u,v2:sp(p.n2).v,u2:sp(p.n2).u,note:p.note,hasNote:!!p.note,open:()=>this.tap(p.player_id),
+isOut:!!(p.health&&p.health.status!=="FIT"),outTxt:p.health&&p.health.status==="RETURNING"?"RETURNING":"OUT",hasClub:!!CLUB[p.team],club:(CLUB[p.team]||[""])[0],clubBg:(CLUB[p.team]||[])[1],clubStripe:(CLUB[p.team]||[])[2],clubFg:(CLUB[p.team]||[])[3]};};
+const club=st.club||"";
+const watch=st.watch||[],wOnly=!!st.wOnly,q=(st.q||"").trim().toLowerCase();
+const clubName=(p)=>((CLUB[p.team]||[""])[0]).toLowerCase();
+const words=(p)=>[p.name,p.full_name||""].concat(p.aka||[]).join(" ").toLowerCase();
+const match=(p)=>!q||q.split(/\s+/).every((w)=>words(p).indexOf(w)>-1)||clubName(p).indexOf(q)>-1||p.positions.join(" ").toLowerCase().indexOf(q)>-1||(p.sym||"").toLowerCase().indexOf(q)>-1;
+let pool=data.filter((p)=>(pos==="ALL"||p.positions.indexOf(pos)>-1)&&(!max||p.current_price<max)&&(!club||p.team===club)&&(!wOnly||watch.indexOf(p.player_id)>-1)&&match(p));
+const clubs=[["","ALL CLUBS","#FFFFFF","#0B5D3B","#10261C"]].concat(Object.keys(CLUB).filter((c)=>c!=="PER").map((c)=>[c,CLUB[c][0],CLUB[c][1],CLUB[c][2],CLUB[c][3]]))
+.map((c)=>({label:c[1],bg:c[2],stripe:c[3],fg:c[4],ring:club===c[0]?"#0B5D3B":"#E3E8E2",aria:"Show "+c[1],pick:set({club:club===c[0]?"":c[0]})}));
+const fit=pool.filter((p)=>p.casualty_status==="FIT");
+const pick=(sym,sortKey,n)=>fit.filter((p)=>p.sym===sym&&p.matches>=3).sort((a,b)=>b[sortKey]-a[sortKey]).slice(0,n).map(card);
+const sections=[
+{title:"BUY NOW",sub:"rockets & brick walls",cards:pick("ROCKET","cash_spread",3).concat(pick("BRICK WALL","avg_score",2))},
+{title:"SELL AT THE PEAK",sub:"before the price turns",cards:pick("TICKING CLOCK","price_change",3)},
+{title:"TRAPS",sub:"don't chase the tries",cards:pick("LIVEWIRE","avg_score",2)},
+{title:"NEW FOR 2027",sub:"confirmed club moves",cards:fit.filter((p)=>p.sym==="NEW CLUB").sort((a,b)=>b.avg_score-a.avg_score).slice(0,3).map(card)},
+{title:"COACH WATCH",sub:"minutes & role risk",cards:fit.filter((p)=>p.sym==="SIREN"&&p.avg_score>=40).sort((a,b)=>b.avg_score-a.avg_score).slice(0,4).map(card)}
+].filter((s)=>s.cards.length);
+const caps=data.filter((p)=>p.cap).sort((a,b)=>a.cap-b.cap),c0=caps[0];
+const anyFilter=pos!=="ALL"||max||club||wOnly||q;
+const chips=[Object.assign({label:"Watchlist "+watch.length,pick:set({wOnly:!wOnly,view:"all"})},onH(wOnly))].concat(anyFilter?[{label:"Clear all",pick:set({pos:"ALL",max:0,club:"",wOnly:false,q:""}),bg:"#FCE3E3",fg:"#C0262D",border:"#FCE3E3"}]:[]).concat(POS.map((l)=>Object.assign({label:l==="ALL"?"All":l,pick:set({pos:l})},onH(pos===l)))
+.concat(PRICE.map((x)=>Object.assign({label:x[0],pick:set({max:max===x[1]?0:x[1]})},onH(max===x[1])))));
+const sorts=[["avg_score","Average"],["cash_spread","Cash gain"],["min_5g","Floor"]].map((s)=>Object.assign({label:s[1],pick:set({sort:s[0]})},on(sort===s[0])));
+const sorted=pool.slice().sort((a,b)=>(b[sort]-a[sort])||(b.avg_score-a.avg_score));
+const s=data.find((p)=>p.player_id===st.sel);let sel=null;
+if(s){const c=card(s);sel=Object.assign(c,{matches:s.matches,signal:SIG[s.trade_signal]||s.trade_signal,hasCap:!!s.cap,cap:s.cap,open:!!st.stats,
+statsLabel:st.stats?"Hide full stats":"View full stats",
+tiles:[{v:Math.round(s.avg_score),l:"AVG"},{v:Math.round(s.avg_3g),l:"LAST 3"},{v:Math.round(s.mins_3g),l:"LAST-3 MINS"},{v:Math.round(s.base_pct*100)+"%",l:"BASE %"},
+{v:s.min_5g,l:"5G FLOOR"},{v:s.break_even,l:"BREAKEVEN"},{v:Math.round(s.avg_mins),l:"MINS"},{v:s.ppm,l:"PTS/MIN"}],
+watched:watch.indexOf(s.player_id)>-1,
+hLine:(s.health||{}).line||"Fit · no club injury listed",hasCall:!!(s.health&&s.health.call),hCall:(s.health||{}).call,hWhy:(s.health||{}).why,
+hDot:({OUT:"#C0262D",RETURNING:"#C98A00"})[(s.health||{}).status]||"#16803C",
+hasM:!!s.matchup,mTxt:(s.matchup||{}).text,mWord:(s.matchup||{}).word,mBg:({GOOD:"#DFF4E5",TOUGH:"#FCE3E3"})[(s.matchup||{}).word]||"#EEF1EE",mFg:({GOOD:"#16803C",TOUGH:"#C0262D"})[(s.matchup||{}).word]||"#3D5247",
+hasDpp:!!(s.dpp&&s.dpp.shown),dppNote:(s.dpp&&s.note&&s.note.indexOf(s.dpp.note)<0)?s.dpp.note:"",dppRows:((s.dpp||{}).rows||[]).map((r)=>({pos:r.pos,games:r.games||0,avg:r.avg==null?"–":Math.round(r.avg),mins:r.mins==null?"–":r.mins,run:r.run_m==null?"–":r.run_m,kick:r.kick_m==null?"–":r.kick_m})),
+toggleWatch:()=>{const w=watch.indexOf(s.player_id)>-1?watch.filter((i)=>i!==s.player_id):watch.concat([s.player_id]);this.saveWatch(w);this.setState({watch:w});},
+startCmp:set({cmp:s.player_id,sel:null}),
+log:s.h.slice().reverse().map((r)=>({r:r[0],p:r[1],m:r[2],b:r[4]?Math.round(r[3]):"–"}))});}
+if(sel){const w=sel.watched;Object.assign(sel,{wLabel:w?"On watchlist":"Watchlist",wBg:w?"#F5B700":"#FFFFFF",wFg:"#10261C",wBorder:w?"#F5B700":"#DCE3DC",wFill:w?"currentColor":"none"});}
+const pa=(st.pair||[]).map((id)=>data.find((p)=>p.player_id===id)).filter(Boolean);
+const ROWS=[["AVERAGE","avg_score",1,(v)=>Math.round(v)],["LAST 3","avg_3g",1,(v)=>Math.round(v)],["BASE %","base_pct",1,(v)=>Math.round(v*100)+"%"],
+["5-GAME FLOOR","min_5g",1,(v)=>v],["BREAKEVEN","break_even",-1,(v)=>v],["CASH VS BE","cash_spread",1,(v)=>(v>0?"+":"")+Math.round(v)],
+["MINUTES","mins_3g",1,(v)=>Math.round(v)],["PRICE","current_price",-1,(v)=>"$"+Math.round(v/1000)+"k"]];
+const cmpRows=pa.length===2?ROWS.map((r)=>{const a=pa[0][r[1]],b=pa[1][r[1]];const aw=r[2]*(a-b)>0,bw=r[2]*(b-a)>0;
+return {l:r[0],a:r[3](a),b:r[3](b),ca:aw?"#0B8A4C":"#10261C",cb:bw?"#0B8A4C":"#10261C"};}):[];
+const cmpP=data.find((p)=>p.player_id===st.cmp);
+const forceAll=!!q||wOnly;
+const LEG=[["BRICK WALL","Safe floor. Scores from tackles, metres or kicks, not tries. A keeper."],["ROCKET","Price riser. Scoring well above his break-even, or the coach is giving him more minutes."],
+["LIVEWIRE","Boom or bust. Relies on tries and line breaks. Don't chase the hype."],["TICKING CLOCK","Sell at the peak. His break-even has caught his form, so the price is about to turn."],
+["SIREN","Role risk. Minutes falling, missing tackles or making errors. Check the team list."],["NEW CLUB","Changed clubs for 2027. Give him a few rounds before trusting old numbers."]]
+.map((x)=>Object.assign({name:x[0],what:x[1]},SYM[x[0]]));
+const A={bg:"#FFFFFF",fg:"#0B5D3B"},B={bg:"transparent",fg:"#FFFFFF"};
+return {loading:!st.data,isRound:view==="round"&&!forceAll,isAll:view==="all"||forceAll,tabA:view==="round"&&!forceAll?A:B,tabB:view==="all"||forceAll?A:B,
+q:st.q||"",hasQ:!!q,onSearch:(e)=>this.setState({q:e.target.value}),clearQ:set({q:""}),
+picking:!!cmpP,cmpName:cmpP?(cmpP.full_name||cmpP.name):"",cancelCmp:set({cmp:null}),hasPair:pa.length===2,pair:pa.map(card),cmpRows,closePair:set({pair:null}),
+empty:!st.loading&&!!st.data&&sorted.length===0,emptyMsg:wOnly&&!watch.length?"Your watchlist is empty. Open any player and tap Watchlist.":"No players match. Try a different name or clear the filters.",
+countLabel:sorted.length+(sorted.length===1?" player":" players")+(sorted.length>80?" · showing top 80":""),
+mRound:(st.mu||{}).round||"",games:((st.mu||{}).games||[]).map((g)=>{const h=CLUB[g.home]||["","#DCE3DC","#DCE3DC","#10261C"],a=CLUB[g.away]||["","#DCE3DC","#DCE3DC","#10261C"];
+return {hName:h[0],hBg:h[1],hS:h[2],hFg:h[3],aName:a[0],aBg:a[1],aS:a[2],aFg:a[3],none:!g.edges.length,edges:g.edges.map((t)=>({t:t,c:/ -\d/.test(t)?"#C0262D":"#16803C"}))};}),
+showRound:set({view:"round"}),showAll:set({view:"all"}),chips,sorts,sections,
+hasCap:!!c0,cap:c0?{name:c0.full_name||c0.name,min5:c0.min_5g,open:()=>this.tap(c0.player_id)}:{name:""},vc:caps[1]?(caps[1].full_name||caps[1].name):"–",
+rows:sorted.slice(0,80).map(card),clubs,count:sorted.length,hasSel:!!sel,sel:sel||{tiles:[],log:[]},
+close:set({sel:null}),legend:LEG,showLegend:!!st.legend,openLegend:set({legend:true}),closeLegend:set({legend:false}),toggleStats:set({stats:!st.stats})};
+}
+}
+</script>
+</body>
+</html>

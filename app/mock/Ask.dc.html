@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moneyball — Ask the Engine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F5F0}
+a{color:#0B5D3B}a:hover{color:#0D6642}
+button,input{font-family:inherit}
+input::placeholder{color:#7A8A80}
+.mb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mb-ns{scrollbar-width:none}.mb-ns::-webkit-scrollbar{display:none}
+.mb-num{font-family:'Barlow Condensed',sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F5F0;color:#10261C;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div style="color:#FFFFFF;padding:16px 16px 12px;background:repeating-linear-gradient(90deg,#0B5D3B 0 28px,#0D6642 28px 56px);border-bottom:3px solid #F5B700;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h1 class="mb-num" style="margin:0;font-size:30px;font-weight:800;font-style:italic">ASK THE ENGINE</h1>
+<span style="font-size:11px;font-weight:800;color:#10261C;background:#F5B700;border-radius:6px;padding:5px 8px">FREE PREVIEW</span>
+</div>
+<span style="font-size:12px;color:#CFE8DA">Type like a footy fan. The engine reads it as a filter; every number comes from the data, not AI.</span>
+</div>
+
+<div class="mb-ns" style="flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><p style="margin:0;color:#5B6B62;font-size:14px">Loading the engine…</p></sc-if>
+<sc-if value="{{ fresh }}" hint-placeholder-val="{{ true }}">
+<div style="background:#FFFFFF;border:1px solid #E3E8E2;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:14px;font-weight:800">Try asking</span>
+<span style="font-size:13px;line-height:1.5;color:#33453B">"cheap edge under 450k" · "safe floor hooker" · "who should I sell" · "storm middles" · "captain" · "Nathan Cleary"</span>
+</div>
+</sc-if>
+<sc-for list="{{ convo }}" as="m" hint-placeholder-count="1">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="align-self:flex-end;max-width:80%;background:#0B5D3B;color:#FFFFFF;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:14px">{{ m.q }}</div>
+<span style="font-size:11px;font-weight:700;color:#5B6B62">Filter used: {{ m.filter }}</span>
+<sc-if value="{{ m.none }}" hint-placeholder-val="{{ false }}"><div style="background:#FFFFFF;border:1px solid #E3E8E2;border-radius:14px;padding:12px;font-size:13px;color:#33453B">No players match that. Try a higher price or another position.</div></sc-if>
+<sc-for list="{{ m.cards }}" as="p" hint-placeholder-count="3">
+<div style="border:1px solid #E3E8E2;border-radius:14px;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,28,.08);padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:{{p.t}};color:{{p.c}};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d1}}"></path><path d="{{p.d2}}"></path></svg></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+<sc-if value="{{ p.hasClub }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:stretch;height:18px;border-radius:5px;overflow:hidden;font-size:10px;font-weight:800"><span style="width:5px;background:{{p.clubStripe}}"></span><span style="padding:0 6px;display:flex;align-items:center;background:{{p.clubBg}};color:{{p.clubFg}}">{{ p.club }}</span></span></sc-if>
+<span style="font-size:11px;font-weight:800;color:{{p.c}}">{{ p.sym }} · <span style="color:#5B6B62">{{ p.pos }} · {{ p.price }}</span></span>
+</div>
+</div>
+</div>
+<div style="display:flex;gap:14px"><span class="mb-num" style="font-size:26px;font-weight:800;line-height:1">{{ p.n1 }}</span><span class="mb-num" style="font-size:26px;font-weight:800;line-height:1;color:#3D5247">{{ p.n2 }}</span></div>
+<sc-if value="{{ p.hasNote }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;line-height:1.45;color:#33453B">{{ p.note }}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+
+<div class="mb-ns" style="display:flex;gap:8px;overflow-x:auto;padding:8px 16px">
+<sc-for list="{{ quick }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.go }}" style="flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #DCE3DC;background:#FFFFFF;color:#10261C;font-size:13px;font-weight:700">{{ c.label }}</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px;align-items:center;padding:4px 16px 8px">
+<label for="ask-in" class="mb-sr">Ask the engine</label>
+<input id="ask-in" type="text" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" placeholder="e.g. safe floor middle under 600k" style="flex:1;min-width:0;min-height:48px;box-sizing:border-box;border-radius:12px;border:1px solid #DCE3DC;background:#FFFFFF;color:#10261C;font-size:14px;padding:0 14px">
+<button onClick="{{ send }}" aria-label="Ask" style="width:48px;height:48px;flex:0 0 48px;border-radius:12px;border:0;background:#0B5D3B;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
+</div>
+<span style="font-size:11px;color:#5B6B62;text-align:center;padding:0 16px 8px">Free: reads your words as filters, no AI. Answers come from the engine.</span>
+<nav aria-label="Main" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #E3E8E2;background:#FFFFFF;padding:6px 8px 20px">
+<a href="Main.dc.html" style="min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B62;font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M6 17v-6"></path><path d="M11 17V5"></path><path d="M16 17V9"></path></svg>Engine</a>
+<a href="Ask.dc.html" style="min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#0B5D3B;font-size:11px;font-weight:800"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Ask</a>
+<a href="Post.dc.html" style="min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B62;font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path></svg>Content</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dataUrl":{"editor":null,"default":"/_blob/3bc5af4edc6731aaa8a3766e995c7dbf"},"$preview":{"width":390,"height":844}}'>
+const SYM={"BRICK WALL":{c:"#1D64C8",t:"#E3EEFC",d1:"M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z",d2:"M8 12h8M12 8v8"},
+"ROCKET":{c:"#16803C",t:"#DFF4E5",d1:"M12 15l-3-3c1-4 5-9 12-9c0 7-5 11-9 12z",d2:"M9 12l-4 1-2 4 4-1M12 15l-1 4-4 2 1-4"},
+"LIVEWIRE":{c:"#A16207",t:"#FDF1C7",d1:"M13 2L4 14h7l-1 8 9-12h-7z",d2:""},
+"TICKING CLOCK":{c:"#C2410C",t:"#FFE8D6",d1:"M21 13a9 9 0 1 1-18 0a9 9 0 1 1 18 0",d2:"M12 8v5l3 2M10 2h4"},
+"SIREN":{c:"#C0262D",t:"#FCE3E3",d1:"M7 18v-6a5 5 0 0 1 10 0v6",d2:"M4 21h16M12 3v1M4.5 7l.8.8M19.5 7l-.8.8"},
+"NEW CLUB":{c:"#6B3FB5",t:"#EEE6FB",d1:"M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5",d2:"M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"},
+"NONE":{c:"#6B7A72",t:"#ECEFEC",d1:"M7 12h10",d2:""}};
+const CLUB={BRI:["BRONCOS","#6A0F3B","#FBBF15","#FFFFFF"],CAN:["RAIDERS","#78BE20","#0B3D91","#10261C"],CBY:["BULLDOGS","#005BAC","#FFFFFF","#FFFFFF"],CRO:["SHARKS","#00A9D8","#111111","#10261C"],
+DOL:["DOLPHINS","#D7191C","#F6B700","#FFFFFF"],GLD:["TITANS","#009FDF","#FDB913","#10261C"],MAN:["SEA EAGLES","#6E0F2F","#FFFFFF","#FFFFFF"],MEL:["STORM","#632390","#FFC425","#FFFFFF"],
+NEW:["KNIGHTS","#0054A6","#EE3524","#FFFFFF"],NQL:["COWBOYS","#002B5C","#FFDD00","#FFFFFF"],PAR:["EELS","#0072CE","#FFD100","#FFFFFF"],PEN:["PANTHERS","#2E2A2B","#00B2A9","#FFFFFF"],
+SGI:["DRAGONS","#FFFFFF","#E2231A","#B0101C"],SOU:["RABBITOHS","#00704A","#E2231A","#FFFFFF"],SYD:["ROOSTERS","#0B2D58","#E2231A","#FFFFFF"],NZL:["WARRIORS","#0A2240","#77BC1F","#FFFFFF"],
+WTI:["TIGERS","#F68B1F","#111111","#10261C"],PER:["BEARS","#1B365D","#C8102E","#FFFFFF"]};
+const POSW=[[/\b(hok|hooker|dummy half|rake)\b/,"HOK"],[/\b(mid|middle|middles|prop|props|front row|lock)\b/,"MID"],[/\b(edg|edge|edges|second row|back row)\b/,"EDG"],
+[/\b(hlf|half|halves|halfback|five eighth|five-eighth|playmaker)\b/,"HLF"],[/\b(ctr|centre|center|centres|centers)\b/,"CTR"],[/\b(wfb|wing|winger|wingers|fullback)\b/,"WFB"]];
+const CLUBW={broncos:"BRI",brisbane:"BRI",raiders:"CAN",canberra:"CAN",bulldogs:"CBY",doggies:"CBY",dogs:"CBY",sharks:"CRO",cronulla:"CRO",dolphins:"DOL",phins:"DOL",titans:"GLD",
+"sea eagles":"MAN",manly:"MAN",storm:"MEL",melbourne:"MEL",knights:"NEW",newcastle:"NEW",cowboys:"NQL",eels:"PAR",parramatta:"PAR",panthers:"PEN",penrith:"PEN",dragons:"SGI",
+rabbitohs:"SOU",souths:"SOU",bunnies:"SOU",roosters:"SYD",chooks:"SYD",warriors:"NZL",tigers:"WTI",bears:"PER",perth:"PER"};
+const STOP=["best","king","young","may","cook","walker","hunt","stone","burns","grant","ford","mann","gray","martin","brown","smith","hope","large","luke","cash","safe","value","rising","sell","price","edge","hooker","half","wing","centre","lock","captain","roberts","edwards","williams","fletcher","jones","scott","phillips","mason","savage","strange","sharpe","talau"];
+function parse(q,data){
+const s=" "+q.toLowerCase()+" ";const f={sort:"avg_score",label:[]};
+const named=data.filter((p)=>{const w=[p.full_name||"",p.name].join(" ").toLowerCase();const sur=p.name.toLowerCase().split(". ").pop();return (p.full_name&&s.indexOf(" "+p.full_name.toLowerCase()+" ")>-1)||(sur.length>3&&STOP.indexOf(sur)<0&&s.indexOf(" "+sur+" ")>-1);});
+if(named.length&&named.length<=3){f.ids=named.map((p)=>p.player_id);f.label.push("player name");return f;}
+for(const [re,pos] of POSW){if(re.test(s)){f.pos=pos;f.label.push(pos);break;}}
+for(const k in CLUBW){if(s.indexOf(" "+k+" ")>-1){f.team=CLUBW[k];f.label.push(CLUB[f.team][0].toLowerCase());break;}}
+const m=s.match(/(under|below|less than|<|max|cheaper than|up to)\s*\$?\s*(\d{3}|\d(?:\.\d+)?\s*m)\s*k?/);
+if(m){let v=m[2].replace(/\s/g,"");v=v.indexOf("m")>-1?parseFloat(v)*1e6:parseFloat(v)*1000;f.max=v;f.label.push("under $"+Math.round(v/1000)+"k");}
+else if(/\b(cheap|cheapie|cheapies|rookie|rookies|budget)\b/.test(s)){f.max=450000;f.label.push("under $450k");}
+if(/\b(sell|peak|cash out|cash-out|offload)\b/.test(s)){f.sym="TICKING CLOCK";f.sort="price_change";f.label.push("sell at the peak");}
+else if(/\b(trap|avoid|livewire|overrated)\b/.test(s)){f.sym="LIVEWIRE";f.label.push("traps");}
+else if(/\b(captain|captains|vc|vice)\b/.test(s)){f.cap=true;f.label.push("captain floor");}
+else if(/\b(cash cow|cash cows|rocket|value|riser|risers|money|bargain)\b/.test(s)){f.sort="cash_spread";f.label.push("cash gain");}
+else if(/\b(rising|minutes|promoted|backing)\b/.test(s)){f.rising=true;f.sort="mins_3g";f.label.push("rising minutes");}
+else if(/\b(safe|floor|brick|consistent|reliable|base)\b/.test(s)){f.sort="min_5g";f.label.push("safest floor");}
+else if(/\b(risk|dropped|siren|bench|benched)\b/.test(s)){f.sym="SIREN";f.label.push("role risk");}
+f.label.push("fit, 3+ games");
+return f;}
+class Component extends DCLogic {
+componentDidMount(){fetch(this.props.dataUrl||"/_blob/3bc5af4edc6731aaa8a3766e995c7dbf").then((r)=>r.json()).then((d)=>this.setState({data:d})).catch(()=>this.setState({data:[]}));}
+ask(q){const st=this.state||{};const data=st.data||[];q=(q||"").trim();if(!q)return;
+const f=parse(q,data);
+let L=f.ids?data.filter((p)=>f.ids.indexOf(p.player_id)>-1):data.filter((p)=>p.casualty_status==="FIT"&&p.matches>=3);
+if(f.pos)L=L.filter((p)=>p.positions.indexOf(f.pos)>-1);
+if(f.team)L=L.filter((p)=>p.team===f.team);
+if(f.max)L=L.filter((p)=>p.current_price<=f.max);
+if(f.sym)L=L.filter((p)=>p.sym===f.sym);
+if(f.rising)L=L.filter((p)=>p.coach_call==="rising");
+if(f.cap)L=L.filter((p)=>p.cap).sort((a,b)=>a.cap-b.cap);else L=L.slice().sort((a,b)=>(b[f.sort]-a[f.sort])||(b.avg_score-a.avg_score));
+const convo=(st.convo||[]).concat([{q:q,filter:f.label.join(" · "),ids:L.slice(0,3).map((p)=>p.player_id)}]).slice(-6);
+this.setState({convo:convo,draft:""});}
+renderVals(){
+const st=this.state||{},data=st.data||[];
+const k=(n)=>"$"+Math.round(n/1000)+"k";
+const card=(p)=>{const s=SYM[p.sym||"NONE"];const c=CLUB[p.team];return {name:p.full_name||p.name,pos:p.positions.join("/"),price:k(p.current_price),sym:p.sym||"NO EDGE",
+c:s.c,t:s.t,d1:s.d1,d2:s.d2,n1:p.n1,n2:p.n2,note:p.note,hasNote:!!p.note,hasClub:!!c,club:c?c[0]:"",clubBg:c?c[1]:"",clubStripe:c?c[2]:"",clubFg:c?c[3]:""};};
+const convo=(st.convo||[]).map((m)=>{const cards=m.ids.map((id)=>data.find((p)=>p.player_id===id)).filter(Boolean).map(card);return {q:m.q,filter:m.filter,cards:cards,none:cards.length===0};});
+const quick=["Cash cows under $450k","Safest floor middles","Who should I sell?","Captain picks","Rising minutes"].map((l)=>({label:l,go:()=>this.ask(l)}));
+return {loading:!st.data,fresh:!(st.convo||[]).length,convo:convo,quick:quick,draft:st.draft||"",
+onDraft:(e)=>this.setState({draft:e.target.value}),onKey:(e)=>{if(e.key==="Enter")this.ask(st.draft);},send:()=>this.ask(st.draft)};
+}
+}
+</script>
+</body>
+</html>

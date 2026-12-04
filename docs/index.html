@@ -245,6 +245,24 @@ header{padding:9px 14px 8px}.game button{min-height:30px}
 .sck{margin-top:auto;font-size:calc(var(--h)*.17);font-weight:700;color:#24443A;display:flex;align-items:center;gap:3px;padding:0 2px}.sck .kr{width:9px;height:9px;border-radius:2px;background:#7B2CBF}
 .scb .scc .l{font-size:calc(var(--h)*.18);justify-content:center}
 @media (min-width:768px){.scg{grid-template-columns:1fr 26%}.scf{padding:8px 40px}.scc{max-width:240px}.scb .scc{max-width:none}}
+
+/* sizing pass: one-row header on My Team, more room for the field */
+@media (max-width:767px){
+ body.wide header{display:flex;align-items:center;gap:6px;padding:6px 10px 6px}
+ body.wide header .brand{display:contents}
+ body.wide header .brand>div:first-child{order:1;min-width:0}
+ body.wide header .game{order:2;margin:0 0 0 auto;width:148px;flex:none;padding:2px}
+ body.wide header .game{width:150px}body.wide header .game button{min-height:28px;font-size:9px;letter-spacing:0;padding:0 2px;white-space:nowrap}body.wide .sub{font-size:0!important}body.wide .sub .badge{font-size:8px}
+ body.wide header .help{order:3;margin-left:0!important;width:30px;height:30px;flex:none}
+ body.wide .brand b{font-size:20px}body.wide .sub{font-size:7.5px;letter-spacing:.06em;gap:4px!important}body.wide .badge{font-size:7.5px;padding:2px 4px}
+ body.wide main{padding:6px 8px 68px;gap:5px}
+ .cockpit .pitch{padding:4px 0 5px}
+ .cockpit .ln{padding:0 8px}
+ .emgbar{width:62%;align-self:center;height:32px;border-radius:999px}
+ .dugout{gap:3px}
+ .scf{padding:3px 4px 5px}
+}
+.setcap{font-size:11px;font-weight:800;color:#F5B700;cursor:pointer;letter-spacing:.04em}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
  .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
@@ -431,9 +449,9 @@ const fanField=()=>`<div class="ground"><div class="pitch ${st.game}">${F.lines.
 let h=`<section class="sec cockpit"><div class="strip">
 <div class="s1"><span class="rt"><b class="num big">${rate==null?"–":rate}</b><span class="of">/10</span><span class="wd">${rate==null?"":rate>=8?"💪":rate>=6?"👍":"🔧"}</span></span>
 <span class="stt"><small>TRADES</small><b>${tl==null?"UNL":`${tradesLeft(nT,ROUND_NOW)}`}${nT?`<button data-undo="1" class="undo" aria-label="Undo last trade">↶</button>`:""}</b></span>
-<span class="stt"><small>SALARY</small><b ${left!=null&&left<0?`style="color:#FF8A80"`:""}>${left==null?"–":(left<0?"−":"")+k(Math.abs(left))}</b></span>
+<span class="stt"><small>SALARY</small><b ${left!=null&&left<0?`style="color:#FF8A80"`:""}>${left==null?`<label for="capin" class="setcap">SET CAP</label>`:(left<0?"−":"")+k(Math.abs(left))}</b></span>
 <span class="stt"><small>VALUE</small><b>${k(total)}</b></span></div>
-<div class="s2"><div class="sc"><label class="capl">CAP<input class="cap-in" id="capin" inputmode="numeric" placeholder="$k" value="${E(T.cap)}" aria-label="Salary cap in thousands"></label>${byes}${byes?`<button class="info" data-tip="BYES" aria-label="What are bye rounds?">i</button>`:""}${filled<S.length?`<button class="mini go" data-autofill="1">🚀 ${S.length-filled}</button>`:""}${sug.length?`<button class="mini sw${st.swOpen?" on":""}" data-swopen="1">🔁 ${sug.length}</button>`:""}${st.game==="supercoach"?`<button class="mini warn" data-tip="SCW" aria-label="SuperCoach data note">⚠️</button>`:""}</div>
+<div class="s2"><div class="sc"><label class="capl">CAP<input class="cap-in" id="capin" inputmode="numeric" placeholder="cap" value="${E(T.cap)}" aria-label="Salary cap in thousands"></label>${byes}${byes?`<button class="info" data-tip="BYES" aria-label="What are bye rounds?">i</button>`:""}${filled<S.length?`<button class="mini go" data-autofill="1">🚀 ${S.length-filled}</button>`:""}${sug.length?`<button class="mini sw${st.swOpen?" on":""}" data-swopen="1">🔁 ${sug.length}</button>`:""}${st.game==="supercoach"?`<button class="mini warn" data-tip="SCW" aria-label="SuperCoach data note">⚠️</button>`:""}</div>
 <button class="optb${st.opt?" on":""}" data-opt="1" aria-expanded="${!!st.opt}">OPTIONS <i>▾</i></button></div>
 ${st.opt?`<div class="opts"><button data-shareteam="1">↗ Share</button><button data-copyteam="1">⧉ Copy</button><button data-clearteam="1" class="${st.clearArm?"arm":""}">${st.clearArm?"Sure? Clear":"✕ Clear"}</button></div>`:""}</div>
 ${st.tip==="SCW"?`<div class="tipbox">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.</div>`:""}
@@ -679,16 +697,16 @@ sh.addEventListener("touchend",end,{passive:true});sh.addEventListener("touchcan
 if(bg)bg.addEventListener("touchmove",(e)=>{if(e.target===bg)e.preventDefault();},{passive:false});}
 
 // grow the field to fill the screen: biggest avatars that still leave no scroll (bench drawer ignored)
-function fitField(){const g=document.querySelector(".scg");if(g){let h=innerWidth>=768?64:60;g.style.setProperty("--h",h+"px");while(h>26&&document.documentElement.scrollHeight>innerHeight+1){h-=1;g.style.setProperty("--h",h+"px");}return;}
+function fitField(){const g=document.querySelector(".scg");if(g){let h=innerWidth>=768?72:72;g.style.setProperty("--h",h+"px");while(h>26&&document.documentElement.scrollHeight>innerHeight+1){h-=1;g.style.setProperty("--h",h+"px");}return;}
 const pt=document.querySelector(".cockpit .pitch");if(!pt)return;const dg=document.querySelector(".dugout");const wide=innerWidth>=768;const sc=st.game==="supercoach";
 const em=document.querySelector(".emgs.open");if(em)em.style.display="none";
-let a=wide?(sc?52:64):(sc?46:58);const min=sc?24:28;
-const put=(v)=>{pt.style.setProperty("--av",v+"px");if(dg)dg.style.setProperty("--av",Math.round(v*(wide?.75:.82))+"px");};
+let a=wide?(sc?52:66):(sc?46:66);const min=sc?24:28;
+const put=(v)=>{pt.style.setProperty("--av",v+"px");if(dg)dg.style.setProperty("--av",Math.round(v*(wide?.75:.9))+"px");};
 put(a);while(a>min&&document.documentElement.scrollHeight>innerHeight+1){a-=2;put(a);}
 if(em)em.style.display="";}
 let fitT;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitField,120);});
 function render(){
-const t=st.tab;let head=`<header><div class="brand"><div><b>MONEY<span>BALL</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:auto;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">NRL FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
+const t=st.tab;let head=`<header><div class="brand"><div><b>MONEY<span>BALL</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:auto;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
 let ctrl="";if(t==="engine")ctrl=engineCtrl();
 head+=`</header>`;
 if(t==="matchups")st.tab="team";

@@ -1,0 +1,197 @@
+// Moneyball Ask: Cloudflare Worker, Gemini version.
+// Turns a plain-English question into a filter for the app, using Google Search grounding for current NRL news.
+// The app runs the filter itself; this worker only translates and returns news links.
+// Secret: GEMINI_API_KEY (`wrangler secret put GEMINI_API_KEY`), from aistudio.google.com.
+// Vars: ALLOWED_ORIGIN (https://mokedad.github.io), GEMINI_MODEL (default below; check it is still free-tier and supports search).
+
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+
+const SYSTEM = `You translate NRL Fantasy / SuperCoach questions into a filter for an app.
+You get the user's question, the list of players (compact arrays), the allowed position codes and club codes.
+Use Google Search ONLY when the question needs current news (injuries, suspensions, dropped, rested, new halves, team changes, byes). Prefer NRL.com and major NRL news sites. Use at most 3 searches.
+Return ONLY one JSON object, no prose, no code fence, in this shape:
+{"filter":{"pos":null|"CODE","team":null|"CODE","max":null|number_in_dollars,"min":null|number_in_dollars,"sort":"avg_score"|"avg_3g"|"mins_3g"|"current_price","role":true|false,"minMatches":number,"players":["Full Name"],"exclude":["Full Name"]},"answer":"one plain sentence answering the question","news":[{"player":"Full Name or empty","note":"one short line"}]}
+Rules:
+- pos must be one of the allowed position codes; team must be one of the allowed club codes; otherwise null.
+- "role": true when the user asks who plays a role (replacement, new half, takes over, who gets the game time). Sort by mins_3g then.
+- "cheap"/"cheapie" means max about 450000 unless the user gives a number. "$450k" = 450000.
+- players must be exact names from the list. exclude = players the question says to leave out (e.g. the one being replaced).
+- If news says a player is out, unavailable or dropped, mention it in news and leave that player out of filter.players.
+- Never invent players, scores or prices. If you cannot answer, say so in answer and leave filter empty.`;
+
+export default {
+  // cron trigger: news watch (see runWatch)
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runWatch(event, env));
+  },
+  async fetch(request, env) {
+    const cors = {
+      "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "content-type",
+    };
+    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+    if (request.method === "GET" && new URL(request.url).pathname === "/status") return statusResponse(env, cors);
+    if (request.method !== "POST") return json({ error: "POST only" }, 405, cors);
+
+    let body;
+    try { body = await request.json(); } catch { return json({ error: "bad json" }, 400, cors); }
+    const q = String(body.q || "").slice(0, 300);
+    if (!q) return json({ error: "no question" }, 400, cors);
+
+    const prompt = SYSTEM + "\n\n" + JSON.stringify({
+      question: q,
+      positions: body.positions || [],
+      clubs: body.clubs || [],
+      columns: ["name", "club", "positions", "price", "avg_3g", "avg_score", "mins_3g", "matches", "status"],
+      players: (body.players || []).slice(0, 800),
+    });
+
+    const model = env.GEMINI_MODEL || DEFAULT_MODEL;
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-goog-api-key": env.GEMINI_API_KEY,
+        "Api-Revision": "2026-05-20",
+      },
+      body: JSON.stringify({ model, input: prompt, tools: [{ type: "google_search" }] }),
+    });
+    if (!r.ok) return json({ error: "model error", status: r.status }, 502, cors);
+
+    const data = await r.json();
+    const { text, sources } = readOutput(data);
+    const start = text.indexOf("{"), end = text.lastIndexOf("}");
+    let out;
+    try { out = JSON.parse(text.slice(start, end + 1)); } catch { return json({ error: "unparsed" }, 502, cors); }
+    // add the search sources the model cited, so every news line has a link
+    out.sources = sources;
+    return json(out, 200, cors);
+  },
+};
+
+// Pull the model's text and any url citations from the Interactions response.
+function readOutput(data) {
+  let text = "";
+  const sources = [];
+  for (const step of data.steps || []) {
+    if (step.type !== "model_output") continue;
+    for (const block of step.content || []) {
+      if (block.type === "text" && block.text) text += block.text;
+      for (const a of block.annotations || []) {
+        if (a.type === "url_citation" && a.url && !sources.some((s) => s.url === a.url))
+          sources.push({ url: a.url, title: a.title || a.url });
+      }
+    }
+  }
+  return { text, sources };
+}
+
+function json(obj, status, headers) {
+  return new Response(JSON.stringify(obj), { status, headers: { ...headers, "content-type": "application/json" } });
+}
+
+// ---- news watch (scheduled) ----
+//   fixtures  -> JSON [{"kickoff":"2027-03-11T08:00:00Z","teams":["WTI","PAR"]}, ...]  (UTC ISO times; edit by hand until a feed is found)
+//   status    -> JSON {player: {status, source, checked}}  (written here, read by the app)
+//   hash:<url>-> last fingerprint of that page
+//   changes   -> JSON array of the last 50 changes
+// Vars: WATCH_URLS (comma-separated page URLs), GEMINI_API_KEY (secret), GEMINI_MODEL (optional).
+
+const STATUSES = ["fit", "doubtful", "out", "suspended", "dropped", "rested", "returning"];
+const OFFICIAL = ["nrl.com", "nrl.com.au"];   // "out" or "dropped" only counts from these hosts
+
+async function runWatch(event, env) {
+  const now = new Date(event.scheduledTime || Date.now());
+  const mins = now.getUTCMinutes();
+  const sydney = sydneyParts(now);
+  const fixtures = JSON.parse((await env.STATUS.get("fixtures")) || "[]");
+
+  const inTuesdayWindow = sydney.dow === "Tue" && sydney.h >= 16 && sydney.h < 19;      // 4pm to 7pm, every run
+  const inGameWindow = fixtures.some((f) => {                                             // 20 min before to 150 min after
+    const t = Date.parse(f.kickoff);
+    return now.getTime() >= t - 20 * 60e3 && now.getTime() <= t + 150 * 60e3;
+  }) && (now.getTime() - Number(await env.STATUS.get("lastGameRun") || 0)) >= 20 * 60e3;  // at least 20 min apart
+  if (inGameWindow) await env.STATUS.put("lastGameRun", String(now.getTime()));
+  const baseline = mins === 0;                                                             // hourly otherwise
+
+  if (!inTuesdayWindow && !inGameWindow && !baseline) return { ran: false };
+
+  const urls = (env.WATCH_URLS || "").split(",").map((u) => u.trim()).filter(Boolean);
+  const report = [];
+  for (const url of urls) {
+    const text = await pageText(url);
+    if (!text) { report.push({ url, error: "fetch failed" }); continue; }
+    const fp = await sha256(text);
+    if ((await env.STATUS.get("hash:" + url)) === fp) { report.push({ url, changed: false }); continue; }
+    await env.STATUS.put("hash:" + url, fp);
+    const found = await askGemini(text.slice(0, 30000), url, env);   // the only place Gemini is called
+    if (found) await applyChanges(found, url, now, env);
+    report.push({ url, changed: true, found: found ? found.length : 0 });
+  }
+  return { ran: true, report };
+}
+
+// Gemini reads one changed page and returns status changes only.
+async function askGemini(pageText, url, env) {
+  const prompt = `Read this NRL page text (${url}). Return ONLY a JSON array, no prose, of player status changes:
+[{"player":"Full Name","status":"one of ${STATUSES.join(", ")}","reason":"short line","source":"${url}"}]
+Only include players named on the page. If nothing relevant, return [].
+
+PAGE TEXT:
+${pageText}`;
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY, "Api-Revision": "2026-05-20" },
+    body: JSON.stringify({ model: env.GEMINI_MODEL || "gemini-3.5-flash-lite", input: prompt }),
+  });
+  if (!r.ok) return null;
+  const data = await r.json();
+  const text = (data.steps || []).filter((s) => s.type === "model_output")
+    .flatMap((s) => s.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
+  const a = text.indexOf("["), z = text.lastIndexOf("]");
+  try { return JSON.parse(text.slice(a, z + 1)); } catch { return null; }
+}
+
+// Only accept valid statuses. "out" or "dropped" needs an official host, otherwise it is kept as unconfirmed.
+async function applyChanges(found, url, now, env) {
+  const status = JSON.parse((await env.STATUS.get("status")) || "{}");
+  const changes = JSON.parse((await env.STATUS.get("changes")) || "[]");
+  const host = new URL(url).hostname;
+  for (const c of found) {
+    if (!c || !c.player || !STATUSES.includes(c.status)) continue;
+    const official = OFFICIAL.some((o) => host === o || host.endsWith("." + o));
+    const confirmed = !(c.status === "out" || c.status === "dropped") || official;
+    const entry = { status: c.status, source: url, reason: c.reason || "", checked: now.toISOString(), confirmed };
+    status[c.player] = entry;
+    changes.unshift({ player: c.player, ...entry });
+  }
+  await env.STATUS.put("status", JSON.stringify(status));
+  await env.STATUS.put("changes", JSON.stringify(changes.slice(0, 50)));
+}
+
+async function pageText(url) {
+  try {
+    const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 Moneyball" } });
+    if (!r.ok) return null;
+    return (await r.text())
+      .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, " ")
+      .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  } catch { return null; }
+}
+
+async function sha256(s) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function sydneyParts(d) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(d).map((x) => [x.type, x.value]));
+  return { dow: p.weekday, h: Number(p.hour) % 24, m: Number(p.minute) };
+}
+
+// The app reads the status file here (GET /status). Call from the existing fetch handler.
+async function statusResponse(env, cors) {
+  const body = (await env.STATUS.get("status")) || "{}";
+  return new Response(body, { headers: { ...cors, "content-type": "application/json", "cache-control": "no-store" } });
+}

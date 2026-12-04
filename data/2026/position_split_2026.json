@@ -1,0 +1,1766 @@
+{
+ "K. Capewell": {
+  "positions": [
+   "EDG",
+   "CTR"
+  ],
+  "pair_accuracy": 0.83,
+  "shown": true,
+  "split": {
+   "EDG": {
+    "games": 5,
+    "rounds": [
+     8,
+     9,
+     20,
+     21,
+     23
+    ],
+    "avg": 42.8,
+    "mins": 79,
+    "base": 40.6,
+    "ppm": 0.54,
+    "tck": 34.8,
+    "run_m": 87,
+    "kick_m": 11,
+    "att": 0.6
+   },
+   "CTR": {
+    "games": 0
+   }
+  },
+  "note": "Played on an edge in 5 of 5 games in 2026; the CTR tag is cover. Score him as an edge player."
+ },
+ "E. Aitken": {
+  "positions": [
+   "EDG",
+   "CTR"
+  ],
+  "pair_accuracy": 0.83,
+  "shown": true,
+  "split": {
+   "EDG": {
+    "games": 8,
+    "rounds": [
+     9,
+     11,
+     14,
+     15,
+     18,
+     20,
+     21,
+     24
+    ],
+    "avg": 48.9,
+    "mins": 66,
+    "base": 46.8,
+    "ppm": 0.75,
+    "tck": 32.1,
+    "run_m": 108,
+    "kick_m": 4,
+    "att": 0.38
+   },
+   "CTR": {
+    "games": 1,
+    "rounds": [
+     8
+    ],
+    "avg": 53.0,
+    "mins": 51,
+    "base": 41.0,
+    "ppm": 1.04,
+    "tck": 18.0,
+    "run_m": 113,
+    "kick_m": 0,
+    "att": 2.0
+   }
+  },
+  "note": "Played on an edge in 8 of 9 games in 2026; the CTR tag is cover. Score him as an edge player."
+ },
+ "F. Pauga": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 0
+   },
+   "WFB": {
+    "games": 1,
+    "rounds": [
+     11
+    ],
+    "avg": 13.0,
+    "mins": 48,
+    "base": 13.0,
+    "ppm": 0.27,
+    "tck": 0.0,
+    "run_m": 160,
+    "kick_m": 0,
+    "att": 0.0
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "J. Curran": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 3,
+    "rounds": [
+     13,
+     21,
+     24
+    ],
+    "avg": 27.0,
+    "mins": 38,
+    "base": 27.0,
+    "ppm": 0.72,
+    "tck": 23.3,
+    "run_m": 65,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 3,
+    "rounds": [
+     7,
+     9,
+     10
+    ],
+    "avg": 25.3,
+    "mins": 76,
+    "base": 22.7,
+    "ppm": 0.33,
+    "tck": 18.7,
+    "run_m": 61,
+    "kick_m": 0,
+    "att": 0.33
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "A. Verhoeven": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 3,
+    "rounds": [
+     5,
+     10,
+     15
+    ],
+    "avg": 19.0,
+    "mins": 67,
+    "base": 16.7,
+    "ppm": 0.28,
+    "tck": 11.0,
+    "run_m": 56,
+    "kick_m": 41,
+    "att": 0.67
+   },
+   "WFB": {
+    "games": 0
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "K. Haas": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 11,
+    "rounds": [
+     4,
+     5,
+     7,
+     9,
+     11,
+     12,
+     14,
+     17,
+     20,
+     23,
+     26
+    ],
+    "avg": 32.9,
+    "mins": 33,
+    "base": 34.4,
+    "ppm": 0.99,
+    "tck": 19.3,
+    "run_m": 63,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 1,
+    "rounds": [
+     10
+    ],
+    "avg": 31.0,
+    "mins": 80,
+    "base": 31.0,
+    "ppm": 0.39,
+    "tck": 24.0,
+    "run_m": 60,
+    "kick_m": 0,
+    "att": 0.0
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "K. Donoghoe": {
+  "positions": [
+   "HOK",
+   "MID"
+  ],
+  "pair_accuracy": 0.81,
+  "shown": true,
+  "split": {
+   "HOK": {
+    "games": 3,
+    "rounds": [
+     5,
+     11,
+     19
+    ],
+    "avg": 22.7,
+    "mins": 42,
+    "base": 22.7,
+    "ppm": 0.54,
+    "tck": 26.7,
+    "run_m": 25,
+    "kick_m": 6,
+    "att": 0.0
+   },
+   "MID": {
+    "games": 7,
+    "rounds": [
+     9,
+     12,
+     14,
+     15,
+     17,
+     20,
+     23
+    ],
+    "avg": 40.6,
+    "mins": 39,
+    "base": 35.3,
+    "ppm": 1.04,
+    "tck": 24.9,
+    "run_m": 77,
+    "kick_m": 4,
+    "att": 1.29
+   }
+  },
+  "note": "Averages 41 through the middle but 23 at hooker (77 run metres vs 25). Check Tuesday's team list for his jersey before you buy."
+ },
+ "S. Russell": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 7,
+    "rounds": [
+     4,
+     5,
+     8,
+     9,
+     11,
+     13,
+     17
+    ],
+    "avg": 25.1,
+    "mins": 73,
+    "base": 19.7,
+    "ppm": 0.35,
+    "tck": 15.0,
+    "run_m": 100,
+    "kick_m": 0,
+    "att": 0.29
+   },
+   "WFB": {
+    "games": 1,
+    "rounds": [
+     15
+    ],
+    "avg": 39.0,
+    "mins": 80,
+    "base": 35.0,
+    "ppm": 0.49,
+    "tck": 9.0,
+    "run_m": 131,
+    "kick_m": 0,
+    "att": 1.0
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "S. McIntyre": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 2,
+    "rounds": [
+     5,
+     20
+    ],
+    "avg": 13.0,
+    "mins": 26,
+    "base": 13.0,
+    "ppm": 0.5,
+    "tck": 13.0,
+    "run_m": 44,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 5,
+    "rounds": [
+     4,
+     10,
+     11,
+     13,
+     14
+    ],
+    "avg": 39.4,
+    "mins": 75,
+    "base": 37.0,
+    "ppm": 0.52,
+    "tck": 36.8,
+    "run_m": 63,
+    "kick_m": 0,
+    "att": 0.0
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "M. Hiroti": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 6,
+    "rounds": [
+     6,
+     13,
+     14,
+     15,
+     20,
+     24
+    ],
+    "avg": 26.5,
+    "mins": 73,
+    "base": 21.7,
+    "ppm": 0.36,
+    "tck": 15.3,
+    "run_m": 101,
+    "kick_m": 0,
+    "att": 0.33
+   },
+   "WFB": {
+    "games": 2,
+    "rounds": [
+     8,
+     9
+    ],
+    "avg": 25.0,
+    "mins": 80,
+    "base": 21.0,
+    "ppm": 0.31,
+    "tck": 4.5,
+    "run_m": 144,
+    "kick_m": 0,
+    "att": 1.0
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "H. Makasini": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 7,
+    "rounds": [
+     4,
+     6,
+     13,
+     17,
+     19,
+     20,
+     22
+    ],
+    "avg": 24.7,
+    "mins": 68,
+    "base": 22.3,
+    "ppm": 0.36,
+    "tck": 12.6,
+    "run_m": 105,
+    "kick_m": 0,
+    "att": 0.43
+   },
+   "WFB": {
+    "games": 2,
+    "rounds": [
+     5,
+     7
+    ],
+    "avg": 19.5,
+    "mins": 82,
+    "base": 19.5,
+    "ppm": 0.24,
+    "tck": 6.0,
+    "run_m": 196,
+    "kick_m": 0,
+    "att": 0.0
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "C. Graham": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 4,
+    "rounds": [
+     5,
+     9,
+     11,
+     14
+    ],
+    "avg": 31.5,
+    "mins": 80,
+    "base": 31.0,
+    "ppm": 0.39,
+    "tck": 11.5,
+    "run_m": 141,
+    "kick_m": 0,
+    "att": 0.25
+   },
+   "WFB": {
+    "games": 4,
+    "rounds": [
+     6,
+     7,
+     8,
+     24
+    ],
+    "avg": 41.0,
+    "mins": 80,
+    "base": 29.8,
+    "ppm": 0.51,
+    "tck": 4.8,
+    "run_m": 179,
+    "kick_m": 0,
+    "att": 1.25
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "L. Mitchell": {
+  "positions": [
+   "WFB",
+   "CTR"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "WFB": {
+    "games": 4,
+    "rounds": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "avg": 87.8,
+    "mins": 80,
+    "base": 49.0,
+    "ppm": 1.1,
+    "tck": 9.0,
+    "run_m": 159,
+    "kick_m": 104,
+    "att": 5.75
+   },
+   "CTR": {
+    "games": 2,
+    "rounds": [
+     5,
+     11
+    ],
+    "avg": 52.0,
+    "mins": 76,
+    "base": 31.5,
+    "ppm": 0.68,
+    "tck": 10.5,
+    "run_m": 76,
+    "kick_m": 130,
+    "att": 1.5
+   }
+  },
+  "note": "Back three and centres games look the same in the stats, so there's no split to read here."
+ },
+ "N. Meaney": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 7,
+    "rounds": [
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     23
+    ],
+    "avg": 30.7,
+    "mins": 80,
+    "base": 23.9,
+    "ppm": 0.38,
+    "tck": 15.3,
+    "run_m": 97,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "WFB": {
+    "games": 2,
+    "rounds": [
+     7,
+     10
+    ],
+    "avg": 39.0,
+    "mins": 80,
+    "base": 20.0,
+    "ppm": 0.49,
+    "tck": 5.5,
+    "run_m": 138,
+    "kick_m": 0,
+    "att": 1.5
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "J. Wighton": {
+  "positions": [
+   "HLF",
+   "CTR"
+  ],
+  "pair_accuracy": 0.85,
+  "shown": true,
+  "split": {
+   "HLF": {
+    "games": 0
+   },
+   "CTR": {
+    "games": 6,
+    "rounds": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     22
+    ],
+    "avg": 20.3,
+    "mins": 65,
+    "base": 16.8,
+    "ppm": 0.31,
+    "tck": 11.0,
+    "run_m": 89,
+    "kick_m": 0,
+    "att": 0.5
+   }
+  },
+  "note": "Played in the centres in 6 of 6 games in 2026; the HLF tag is cover. Score him as a centres player."
+ },
+ "T. Chester": {
+  "positions": [
+   "WFB",
+   "CTR"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "WFB": {
+    "games": 4,
+    "rounds": [
+     5,
+     6,
+     8,
+     17
+    ],
+    "avg": 52.8,
+    "mins": 80,
+    "base": 44.5,
+    "ppm": 0.66,
+    "tck": 13.5,
+    "run_m": 206,
+    "kick_m": 2,
+    "att": 0.75
+   },
+   "CTR": {
+    "games": 6,
+    "rounds": [
+     9,
+     11,
+     13,
+     14,
+     20,
+     23
+    ],
+    "avg": 36.7,
+    "mins": 80,
+    "base": 27.7,
+    "ppm": 0.46,
+    "tck": 16.8,
+    "run_m": 156,
+    "kick_m": 0,
+    "att": 1.83
+   }
+  },
+  "note": "Back three and centres games look the same in the stats, so there's no split to read here."
+ },
+ "R. Garrick": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 13,
+    "rounds": [
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     18,
+     20,
+     23,
+     24
+    ],
+    "avg": 41.5,
+    "mins": 79,
+    "base": 30.8,
+    "ppm": 0.53,
+    "tck": 12.7,
+    "run_m": 132,
+    "kick_m": 3,
+    "att": 1.08
+   },
+   "WFB": {
+    "games": 1,
+    "rounds": [
+     14
+    ],
+    "avg": 54.0,
+    "mins": 80,
+    "base": 39.0,
+    "ppm": 0.68,
+    "tck": 11.0,
+    "run_m": 234,
+    "kick_m": 40,
+    "att": 2.0
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "J. Kiraz": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 2,
+    "rounds": [
+     4,
+     17
+    ],
+    "avg": 41.0,
+    "mins": 62,
+    "base": 33.5,
+    "ppm": 0.66,
+    "tck": 5.0,
+    "run_m": 142,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "WFB": {
+    "games": 8,
+    "rounds": [
+     5,
+     6,
+     7,
+     13,
+     20,
+     21,
+     23,
+     24
+    ],
+    "avg": 45.0,
+    "mins": 75,
+    "base": 35.8,
+    "ppm": 0.6,
+    "tck": 3.8,
+    "run_m": 175,
+    "kick_m": 5,
+    "att": 1.5
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "P. Alamoti": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 9,
+    "rounds": [
+     4,
+     5,
+     6,
+     9,
+     10,
+     17,
+     20,
+     21,
+     23
+    ],
+    "avg": 30.0,
+    "mins": 77,
+    "base": 28.8,
+    "ppm": 0.39,
+    "tck": 14.6,
+    "run_m": 102,
+    "kick_m": 5,
+    "att": 0.11
+   },
+   "WFB": {
+    "games": 2,
+    "rounds": [
+     8,
+     13
+    ],
+    "avg": 66.0,
+    "mins": 80,
+    "base": 49.0,
+    "ppm": 0.82,
+    "tck": 9.0,
+    "run_m": 197,
+    "kick_m": 0,
+    "att": 3.0
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "J. Purdue": {
+  "positions": [
+   "HLF",
+   "CTR"
+  ],
+  "pair_accuracy": 0.85,
+  "shown": true,
+  "split": {
+   "HLF": {
+    "games": 1,
+    "rounds": [
+     20
+    ],
+    "avg": 29.0,
+    "mins": 80,
+    "base": 29.0,
+    "ppm": 0.36,
+    "tck": 27.0,
+    "run_m": 58,
+    "kick_m": 120,
+    "att": 0.0
+   },
+   "CTR": {
+    "games": 10,
+    "rounds": [
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14,
+     21
+    ],
+    "avg": 38.3,
+    "mins": 80,
+    "base": 28.3,
+    "ppm": 0.48,
+    "tck": 14.8,
+    "run_m": 137,
+    "kick_m": 5,
+    "att": 1.0
+   }
+  },
+  "note": "Played in the centres in 10 of 11 games in 2026; the HLF tag is cover. Score him as a centres player."
+ },
+ "A. Brimson": {
+  "positions": [
+   "HLF",
+   "WFB"
+  ],
+  "pair_accuracy": 0.92,
+  "shown": true,
+  "split": {
+   "HLF": {
+    "games": 3,
+    "rounds": [
+     5,
+     6,
+     17
+    ],
+    "avg": 20.3,
+    "mins": 80,
+    "base": 14.0,
+    "ppm": 0.25,
+    "tck": 13.7,
+    "run_m": 83,
+    "kick_m": 3,
+    "att": 1.0
+   },
+   "WFB": {
+    "games": 7,
+    "rounds": [
+     4,
+     9,
+     10,
+     11,
+     12,
+     14,
+     23
+    ],
+    "avg": 33.3,
+    "mins": 80,
+    "base": 28.3,
+    "ppm": 0.42,
+    "tck": 16.1,
+    "run_m": 102,
+    "kick_m": 12,
+    "att": 1.14
+   }
+  },
+  "note": "Averages 33 in the back three but 20 in the halves. Check Tuesday's team list for his jersey before you buy."
+ },
+ "J. Fifita": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 9,
+    "rounds": [
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     14,
+     20
+    ],
+    "avg": 47.7,
+    "mins": 80,
+    "base": 36.1,
+    "ppm": 0.6,
+    "tck": 19.7,
+    "run_m": 121,
+    "kick_m": 0,
+    "att": 1.33
+   },
+   "WFB": {
+    "games": 0
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "P. Sami": {
+  "positions": [
+   "CTR",
+   "WFB"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "CTR": {
+    "games": 0
+   },
+   "WFB": {
+    "games": 8,
+    "rounds": [
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     12,
+     14
+    ],
+    "avg": 40.1,
+    "mins": 80,
+    "base": 31.4,
+    "ppm": 0.5,
+    "tck": 3.6,
+    "run_m": 224,
+    "kick_m": 2,
+    "att": 0.88
+   }
+  },
+  "note": "Centres and back three games look the same in the stats, so there's no split to read here."
+ },
+ "J. Williams": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 2,
+    "rounds": [
+     11,
+     17
+    ],
+    "avg": 44.0,
+    "mins": 64,
+    "base": 44.0,
+    "ppm": 0.69,
+    "tck": 36.5,
+    "run_m": 102,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 12,
+    "rounds": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     13,
+     15,
+     19,
+     22,
+     24
+    ],
+    "avg": 52.9,
+    "mins": 76,
+    "base": 50.9,
+    "ppm": 0.7,
+    "tck": 40.8,
+    "run_m": 118,
+    "kick_m": 0,
+    "att": 0.33
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "I. Papali'i": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 0
+   },
+   "EDG": {
+    "games": 13,
+    "rounds": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     13,
+     17,
+     20,
+     21,
+     23,
+     24
+    ],
+    "avg": 50.4,
+    "mins": 75,
+    "base": 48.5,
+    "ppm": 0.67,
+    "tck": 35.4,
+    "run_m": 117,
+    "kick_m": 1,
+    "att": 0.46
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "M. Leo": {
+  "positions": [
+   "WFB",
+   "CTR"
+  ],
+  "pair_accuracy": 0.74,
+  "shown": false,
+  "split": {
+   "WFB": {
+    "games": 4,
+    "rounds": [
+     11,
+     12,
+     13,
+     23
+    ],
+    "avg": 50.2,
+    "mins": 73,
+    "base": 32.0,
+    "ppm": 0.69,
+    "tck": 4.2,
+    "run_m": 185,
+    "kick_m": 4,
+    "att": 3.25
+   },
+   "CTR": {
+    "games": 4,
+    "rounds": [
+     4,
+     6,
+     14,
+     21
+    ],
+    "avg": 24.5,
+    "mins": 75,
+    "base": 21.5,
+    "ppm": 0.33,
+    "tck": 7.8,
+    "run_m": 95,
+    "kick_m": 4,
+    "att": 0.5
+   }
+  },
+  "note": "Back three and centres games look the same in the stats, so there's no split to read here."
+ },
+ "C. Randall": {
+  "positions": [
+   "HOK",
+   "MID"
+  ],
+  "pair_accuracy": 0.81,
+  "shown": true,
+  "split": {
+   "HOK": {
+    "games": 4,
+    "rounds": [
+     9,
+     10,
+     12,
+     20
+    ],
+    "avg": 40.2,
+    "mins": 56,
+    "base": 36.8,
+    "ppm": 0.72,
+    "tck": 32.5,
+    "run_m": 52,
+    "kick_m": 0,
+    "att": 0.75
+   },
+   "MID": {
+    "games": 6,
+    "rounds": [
+     4,
+     5,
+     6,
+     11,
+     17,
+     23
+    ],
+    "avg": 36.0,
+    "mins": 45,
+    "base": 36.0,
+    "ppm": 0.79,
+    "tck": 27.8,
+    "run_m": 81,
+    "kick_m": 0,
+    "att": 0.0
+   }
+  },
+  "note": "Scores about the same at hooker (40) and through the middle (36), so the move doesn't cost you."
+ },
+ "B. Hayward": {
+  "positions": [
+   "HOK",
+   "MID"
+  ],
+  "pair_accuracy": 0.81,
+  "shown": true,
+  "split": {
+   "HOK": {
+    "games": 15,
+    "rounds": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     16,
+     20,
+     21,
+     23,
+     24
+    ],
+    "avg": 34.5,
+    "mins": 70,
+    "base": 33.3,
+    "ppm": 0.49,
+    "tck": 39.0,
+    "run_m": 16,
+    "kick_m": 21,
+    "att": 0.33
+   },
+   "MID": {
+    "games": 0
+   }
+  },
+  "note": "Played at hooker in 15 of 15 games in 2026; the MID tag is cover. Score him as a hooker player."
+ },
+ "T. Couchman": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 1,
+    "rounds": [
+     18
+    ],
+    "avg": 70.0,
+    "mins": 64,
+    "base": 70.0,
+    "ppm": 1.09,
+    "tck": 52.0,
+    "run_m": 130,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 9,
+    "rounds": [
+     5,
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     20
+    ],
+    "avg": 68.2,
+    "mins": 67,
+    "base": 67.4,
+    "ppm": 1.02,
+    "tck": 45.3,
+    "run_m": 148,
+    "kick_m": 0,
+    "att": 0.22
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "C. Waddell": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 3,
+    "rounds": [
+     4,
+     5,
+     6
+    ],
+    "avg": 35.0,
+    "mins": 52,
+    "base": 32.3,
+    "ppm": 0.67,
+    "tck": 27.0,
+    "run_m": 125,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 3,
+    "rounds": [
+     18,
+     23,
+     24
+    ],
+    "avg": 27.3,
+    "mins": 80,
+    "base": 27.3,
+    "ppm": 0.34,
+    "tck": 29.3,
+    "run_m": 81,
+    "kick_m": 0,
+    "att": 0.0
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "S. Sorensen": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 11,
+    "rounds": [
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     13,
+     17,
+     21,
+     23,
+     24
+    ],
+    "avg": 27.6,
+    "mins": 38,
+    "base": 27.6,
+    "ppm": 0.73,
+    "tck": 22.7,
+    "run_m": 77,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 2,
+    "rounds": [
+     10,
+     18
+    ],
+    "avg": 37.0,
+    "mins": 76,
+    "base": 37.0,
+    "ppm": 0.49,
+    "tck": 29.5,
+    "run_m": 90,
+    "kick_m": 0,
+    "att": 0.0
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "N. Butcher": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 11,
+    "rounds": [
+     4,
+     6,
+     7,
+     8,
+     9,
+     11,
+     13,
+     14,
+     15,
+     23,
+     24
+    ],
+    "avg": 42.5,
+    "mins": 45,
+    "base": 41.4,
+    "ppm": 0.95,
+    "tck": 26.9,
+    "run_m": 143,
+    "kick_m": 0,
+    "att": 0.18
+   },
+   "EDG": {
+    "games": 2,
+    "rounds": [
+     10,
+     17
+    ],
+    "avg": 42.5,
+    "mins": 80,
+    "base": 42.5,
+    "ppm": 0.53,
+    "tck": 32.5,
+    "run_m": 142,
+    "kick_m": 2,
+    "att": 0.0
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "V. Radley": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 6,
+    "rounds": [
+     6,
+     7,
+     8,
+     9,
+     13,
+     24
+    ],
+    "avg": 31.7,
+    "mins": 52,
+    "base": 30.3,
+    "ppm": 0.61,
+    "tck": 30.0,
+    "run_m": 72,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 4,
+    "rounds": [
+     10,
+     14,
+     17,
+     23
+    ],
+    "avg": 30.0,
+    "mins": 65,
+    "base": 30.0,
+    "ppm": 0.46,
+    "tck": 30.8,
+    "run_m": 82,
+    "kick_m": 0,
+    "att": 0.0
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "S. Tupouniua": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 3,
+    "rounds": [
+     5,
+     6,
+     8
+    ],
+    "avg": 43.3,
+    "mins": 45,
+    "base": 36.7,
+    "ppm": 0.96,
+    "tck": 26.3,
+    "run_m": 100,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 7,
+    "rounds": [
+     4,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "avg": 49.9,
+    "mins": 68,
+    "base": 45.6,
+    "ppm": 0.73,
+    "tck": 35.4,
+    "run_m": 118,
+    "kick_m": 0,
+    "att": 1.14
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "X. Willison": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 3,
+    "rounds": [
+     4,
+     5,
+     6
+    ],
+    "avg": 42.3,
+    "mins": 46,
+    "base": 39.7,
+    "ppm": 0.93,
+    "tck": 29.3,
+    "run_m": 106,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 9,
+    "rounds": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14,
+     20,
+     21
+    ],
+    "avg": 61.0,
+    "mins": 74,
+    "base": 55.6,
+    "ppm": 0.83,
+    "tck": 37.6,
+    "run_m": 171,
+    "kick_m": 0,
+    "att": 0.89
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "C. Watson": {
+  "positions": [
+   "HOK",
+   "MID"
+  ],
+  "pair_accuracy": 0.81,
+  "shown": true,
+  "split": {
+   "HOK": {
+    "games": 5,
+    "rounds": [
+     9,
+     10,
+     11,
+     14,
+     15
+    ],
+    "avg": 45.2,
+    "mins": 61,
+    "base": 41.4,
+    "ppm": 0.74,
+    "tck": 36.6,
+    "run_m": 74,
+    "kick_m": 3,
+    "att": 1.0
+   },
+   "MID": {
+    "games": 8,
+    "rounds": [
+     4,
+     6,
+     7,
+     8,
+     19,
+     20,
+     23,
+     24
+    ],
+    "avg": 33.1,
+    "mins": 40,
+    "base": 31.9,
+    "ppm": 0.83,
+    "tck": 22.9,
+    "run_m": 72,
+    "kick_m": 3,
+    "att": 0.0
+   }
+  },
+  "note": "Averages 45 at hooker but 33 through the middle (37 tackles vs 23; 61 minutes vs 40). Check Tuesday's team list for his jersey before you buy."
+ },
+ "M. Niukore": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 6,
+    "rounds": [
+     4,
+     5,
+     6,
+     13,
+     15,
+     19
+    ],
+    "avg": 19.7,
+    "mins": 38,
+    "base": 16.5,
+    "ppm": 0.52,
+    "tck": 17.2,
+    "run_m": 37,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 0
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "S. Talakai": {
+  "positions": [
+   "EDG",
+   "CTR"
+  ],
+  "pair_accuracy": 0.83,
+  "shown": true,
+  "split": {
+   "EDG": {
+    "games": 6,
+    "rounds": [
+     4,
+     5,
+     6,
+     13,
+     18,
+     19
+    ],
+    "avg": 23.8,
+    "mins": 30,
+    "base": 21.8,
+    "ppm": 0.78,
+    "tck": 13.8,
+    "run_m": 70,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "CTR": {
+    "games": 4,
+    "rounds": [
+     8,
+     9,
+     15,
+     22
+    ],
+    "avg": 34.0,
+    "mins": 50,
+    "base": 26.0,
+    "ppm": 0.68,
+    "tck": 8.0,
+    "run_m": 118,
+    "kick_m": 8,
+    "att": 1.5
+   }
+  },
+  "note": "Averages 34 in the centres but 24 on an edge (118 run metres vs 70; 50 minutes vs 30). Check Tuesday's team list for his jersey before you buy."
+ },
+ "A. Seyfarth": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 8,
+    "rounds": [
+     6,
+     8,
+     9,
+     18,
+     19,
+     20,
+     21,
+     22
+    ],
+    "avg": 21.1,
+    "mins": 34,
+    "base": 21.1,
+    "ppm": 0.63,
+    "tck": 18.6,
+    "run_m": 44,
+    "kick_m": 1,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 4,
+    "rounds": [
+     10,
+     11,
+     13,
+     17
+    ],
+    "avg": 31.8,
+    "mins": 59,
+    "base": 31.8,
+    "ppm": 0.54,
+    "tck": 29.0,
+    "run_m": 68,
+    "kick_m": 0,
+    "att": 0.0
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ },
+ "S. Foketi": {
+  "positions": [
+   "MID",
+   "EDG"
+  ],
+  "pair_accuracy": 0.7,
+  "shown": false,
+  "split": {
+   "MID": {
+    "games": 7,
+    "rounds": [
+     4,
+     13,
+     14,
+     15,
+     17,
+     20,
+     21
+    ],
+    "avg": 21.1,
+    "mins": 32,
+    "base": 21.1,
+    "ppm": 0.66,
+    "tck": 16.3,
+    "run_m": 56,
+    "kick_m": 0,
+    "att": 0.0
+   },
+   "EDG": {
+    "games": 2,
+    "rounds": [
+     10,
+     23
+    ],
+    "avg": 39.0,
+    "mins": 80,
+    "base": 35.0,
+    "ppm": 0.49,
+    "tck": 26.0,
+    "run_m": 62,
+    "kick_m": 0,
+    "att": 0.5
+   }
+  },
+  "note": "Middle and edge games look the same in the stats, so there's no split to read here."
+ }
+}

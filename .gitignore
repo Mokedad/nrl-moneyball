@@ -2,5 +2,3 @@ __pycache__/
 *.pyc
 .env
 
-# 2026 feed data is NRL Fantasy data: kept local, never published
-data/2026/

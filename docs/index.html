@@ -312,6 +312,11 @@ header [data-mu].help{font-size:12px!important;letter-spacing:0!important}
 /* SuperCoach: space between position groups +40% */
 .scfc{padding:calc(var(--h)*.24) 4px calc(var(--h)*.2)}
 .scbc{padding:calc(var(--h)*.24) 0 calc(var(--h)*.2)}
+
+/* swipe feedback */
+@keyframes swl{from{transform:translateX(28px);opacity:.35}to{transform:none;opacity:1}}
+@keyframes swr{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}
+main.swl{animation:swl .22s ease-out}main.swr{animation:swr .22s ease-out}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
  .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
@@ -762,6 +767,18 @@ const put=(v)=>{pt.style.setProperty("--av",v+"px");if(dg)dg.style.setProperty("
 put(a);while(a>min&&bottom(ck)>room()){a-=2;put(a);}
 if(em)em.style.display="";}
 let fitT;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitField,120);});
+
+// Swipes: left/right on the header or stats bar flips Fantasy <-> SuperCoach;
+// left/right anywhere else (field, lists, nav bar) moves between My Team / Engine / Ask.
+(function(){let sx=0,sy=0,t0=0,zone=null;const TABS=["team","engine","ask"];
+document.addEventListener("touchstart",(e)=>{zone=null;if(e.touches.length!==1||overlayKey())return;const el=e.target;
+if(el.closest("input,textarea,.chips,.sc,.swaprow,.sheetbg,.tabs,[data-noswipe]"))return;
+zone=el.closest("header,.strip")?"game":el.closest("main,nav")?"tab":null;const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();},{passive:true});
+document.addEventListener("touchend",(e)=>{if(!zone)return;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;const z=zone;zone=null;
+if(Date.now()-t0>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6)return;const dir=dx<0?1:-1;
+if(z==="game"){const g=dir>0?"supercoach":"fantasy";if(g===st.game)return;const b=document.querySelector(`[data-game="${g}"]`);if(b)b.click();}
+else{const i=TABS.indexOf(st.tab)+dir;if(i<0||i>=TABS.length)return;set({tab:TABS[i],sel:null});}
+const m=document.querySelector("main");if(m){m.classList.remove("swl","swr");void m.offsetWidth;m.classList.add(dir>0?"swl":"swr");}},{passive:true});})();
 function render(){
 const t=st.tab;let head=`<header><div class="brand"><div><b>MONEY<span>BALL</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:auto;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
 let ctrl="";if(t==="engine")ctrl=engineCtrl();

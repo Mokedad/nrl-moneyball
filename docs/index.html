@@ -255,7 +255,7 @@ header{padding:9px 14px 8px}.game button{min-height:30px}
  header .game{width:150px}header .game button{min-height:28px;font-size:9px;letter-spacing:0;padding:0 2px;white-space:nowrap}header .sub{font-size:0!important}header .sub .badge{font-size:8px}
  header .help{order:3;margin-left:0!important;width:30px;height:30px;flex:none}
  header .brand b{font-size:20px}header .sub{font-size:7.5px;letter-spacing:.06em;gap:4px!important}header .badge{font-size:7.5px;padding:2px 4px}
- body.wide main{padding:6px 8px 68px;gap:5px}
+ body.wide main{padding:6px 8px calc(78px + env(safe-area-inset-bottom));gap:5px}
  .cockpit .pitch{padding:4px 0 5px}
  .cockpit .ln{padding:0 8px}
  .emgbar{width:62%;align-self:center;height:32px;border-radius:999px}
@@ -466,7 +466,7 @@ return `<button class="pl${ring}" data-slot="${x.id}"><span class="av">${avSvg(c
 <span class="nm"><i class="ck ${o.mark==="em"?"em":""}">${o.mark==="em"?"–":"✓"}</i>${o.tag?`<em>${x.lab}</em>`:""}${E(ini(p))}</span><span class="pr">${k(p.current_price)}</span></button>`;};
 const tag=!F.openBench;
 const scoreS=S.filter((x)=>x.bench&&R.has(x.id)),restS=S.filter((x)=>x.bench&&!R.has(x.id));const benchN=S.filter((x)=>x.bench&&T.s[x.id]).length;
-const restNames=restS.map((x)=>{const p=byId(T.s[x.id]);return p?E(sur(p)):`<span style="opacity:.5">${x.lab}</span>`;}).join(", ");
+const restNames=!restS.some((x)=>T.s[x.id])?`Tap to add ${restS.length}`:restS.map((x)=>{const p=byId(T.s[x.id]);return p?E(sur(p)):`<span style="opacity:.5">${x.lab}</span>`;}).join(", ");
 const byes=MU&&MU.byes2027&&filled?BYE_ROUNDS.map((r)=>{const play=byePlay(T,r);const c=play>=15?"#16803C":play>=13?"#A16207":"#C0262D";return `<span class="bye" style="color:${c};border-color:${c}">R${r} <b>${play}</b></span>`;}).join(""):"";
 const tl=tradeLimit(ROUND_NOW);
 const fanField=()=>`<div class="ground"><div class="pitch ${st.game}">${F.lines.map(([lab])=>`<div class="line"><span class="lt">${lab}</span><div class="ln">${S.filter((x)=>x.lab===lab&&!x.bench).map((x)=>spot(x)).join("")}</div></div>`).join("")}</div>

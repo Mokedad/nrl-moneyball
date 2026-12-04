@@ -71,7 +71,7 @@ nav button.on{color:#0B5D3B}nav button.on::before{content:"";width:28px;height:3
 .sheet .x{width:38px;height:38px;flex:none}
 .sheet .card{padding:9px 11px;gap:6px}.sheet .name{font-size:15px}.sheet .note{font-size:13px}
 .sheet .btn{min-height:42px;font-size:13px}.sheet .box{padding:8px 11px}
-.iconrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.iconrow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .iconrow button{min-height:52px;border:1px solid #DCE3DC;border-radius:10px;background:#fff;font:inherit;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#10261C}
 .iconrow button b{font:800 17px "Barlow Condensed",Inter,sans-serif}.iconrow button span{font-size:10px;font-weight:800;letter-spacing:.04em;color:#5B6B62}
 .iconrow button.on{background:#F5B700;border-color:#F5B700}
@@ -148,6 +148,49 @@ header{padding:9px 14px 8px}.game button{min-height:30px}
 .seg button{min-height:40px;font-size:13px}.sbar .search,.fbtn{height:42px}
 .box{padding:9px 11px}
 .cap-in{width:92px;height:34px;border-radius:8px;border:1px solid #DCE3DC;padding:0 8px;font:inherit;font-weight:700}
+
+/* My Team cockpit: one screen, no scroll */
+.cockpit{gap:6px}
+.strip{background:#10261C;color:#fff;border-radius:12px;padding:6px 8px 7px;display:flex;flex-direction:column;gap:5px}
+.strip .s1,.strip .s2{display:flex;align-items:center;gap:8px;min-width:0}
+.strip b.big{font-size:28px;line-height:.9;color:#F5B700}.strip .of{font-size:10px;font-weight:800;opacity:.7;margin-left:-6px}
+.strip .wd{font-size:14px;font-weight:800}.strip .kv{font-size:12px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.strip .undo{background:none;border:0;color:#F5B700;font:800 14px Inter,sans-serif;padding:0 2px}
+.strip .ics{margin-left:auto;display:flex;gap:4px}.strip .ics button{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:800 14px Inter,sans-serif;display:grid;place-items:center;padding:0}
+.strip .ics button.arm{background:#C0262D;border-color:#C0262D}
+.strip .s2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px}.strip .s2::-webkit-scrollbar{display:none}
+.capl{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:800;letter-spacing:.06em;opacity:.9;flex:none}
+.strip .cap-in{width:54px;height:24px;border-radius:6px;border:0;text-align:center;font-weight:800;padding:0}
+.strip .bye{font-size:11px;padding:2px 6px;background:transparent;flex:none;filter:brightness(1.6)}
+.strip .info{flex:none;margin:0;width:20px;height:20px;font-size:11px;border-color:rgba(255,255,255,.6);color:#fff}
+.mini{flex:none;height:24px;border-radius:999px;border:0;padding:0 8px;font:800 11px Inter,sans-serif;white-space:nowrap;display:inline-flex;align-items:center}
+.mini.go{background:#F5B700;color:#10261C}.mini.sw{background:rgba(255,255,255,.12);color:#fff}.mini.sw.on{background:#fff;color:#10261C}.mini.warn{background:#FDF1C7;color:#6B4E00}
+.ground{display:flex;flex-direction:column;gap:6px}
+.cockpit .pitch{padding:6px 6px;gap:4px;border-radius:12px}
+.cockpit .line{display:flex;align-items:center;gap:4px}.cockpit .line .lt{width:26px;flex:none;font-size:8.5px;letter-spacing:.04em;text-align:left;writing-mode:horizontal-tb}
+.cockpit .ln{flex:1;display:flex;justify-content:center;gap:4px;min-width:0}
+.cockpit .slot{flex:1;max-width:120px;width:auto;min-height:0;height:36px;border-radius:8px;flex-direction:row;align-items:stretch;gap:0;padding:0;overflow:visible;text-align:left}
+.cockpit .slot .jy{width:5px;flex:none;border-radius:8px 0 0 8px}
+.cockpit .slot .tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 5px;gap:1px}
+.cockpit .slot .nm{font-size:11.5px;text-align:left;line-height:1.1}.cockpit .slot .nm em{font-style:normal;font-size:8px;font-weight:800;color:#5B6B62;margin-right:3px;letter-spacing:.03em}
+.cockpit .slot .pr{font-size:9.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cockpit .slot .pr b{color:#10261C;font-weight:800}
+.cockpit .slot.empty{justify-content:center;align-items:center;font-size:11px;font-weight:800;color:#fff}
+.cockpit .slot .cv{top:-5px;left:-4px;width:16px;height:16px;font-size:9px}.cockpit .slot .cv.v{background:#fff;border:1.5px solid #10261C}
+.cockpit .slot .fl{top:-5px;right:-3px;min-width:16px;height:16px;font-size:8.5px;padding:0 4px}
+.dugout{background:#fff;border:1px solid #DCE3DC;border-radius:12px;padding:5px 6px;display:flex;flex-direction:column;gap:4px}
+.dh{font-size:9px;font-weight:800;letter-spacing:.1em;color:#10261C}.dh span{color:#5B6B62}.dh2{display:none}
+.ints,.emgs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.dugout .slot{max-width:none;background:#F3F5F0}.dugout .slot.empty{background:#fff;border:1.5px dashed #B9C5BC;color:#5B6B62}
+.emgs{display:none}.emgs.open{display:grid}
+.emgbar{display:flex;align-items:center;gap:6px;height:28px;border-radius:8px;border:1px solid #DCE3DC;background:#F3F5F0;padding:0 8px;font:700 11px Inter,sans-serif;color:#10261C;text-align:left;min-width:0}
+.emgbar b{font-size:9px;letter-spacing:.1em;flex:none}.emgbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#5B6B62}
+.emgbar i{font-style:normal;transition:transform .2s}.emgbar.on i{transform:rotate(180deg)}
+.cockpit .sug{display:flex;flex-direction:column;gap:4px}
+@media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
+ .ground{display:grid;grid-template-columns:1fr 250px;gap:10px;align-items:start}
+ .cockpit .pitch{padding:12px 10px;gap:8px}.cockpit .slot{height:46px;max-width:150px}.cockpit .slot .nm{font-size:13px}.cockpit .slot .pr{font-size:11px}.cockpit .line .lt{width:34px;font-size:10px}
+ .ints{display:flex;flex-direction:column;gap:5px}.emgs,.emgs.open{display:grid;grid-template-columns:1fr 1fr;gap:5px}.dugout .slot{height:42px;flex:none;width:100%;max-width:none}.emgs .slot{height:38px}
+ .emgbar{display:none}.dh2{display:block;margin-top:4px}.strip{padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -234,20 +277,39 @@ function stack(p){const P=PCT[p.player_id];if(!P)return `<div class="box"><span 
 return `<div class="box"><span class="lbl">VS OTHER ${p.positions[0]}s</span>${STATS.map(([k,l])=>{if(P[k]==null)return"";const t=tier(P[k]);const raw=PG(p,k);
 const val=k==="base_pct"?Math.round(raw*100)+"%":Math.round(raw*10)/10;
 return `<div class="bar"><span>${l} <b style="color:#10261C">${val}</b></span><span class="tr"><i style="width:${Math.max(4,Math.round(P[k]*100))}%;background:${t[1]}"></i></span><em style="color:${t[1]}">${t[0]}</em></div>`;}).join("")}</div>`;}
-const FORMATS={
-fantasy:{name:"NRL Fantasy",lines:[["HOK",["HOK"],1],["MID",["MID"],3],["EDG",["EDG"],2],["HLF",["HLF"],2],["CTR",["CTR"],2],["WFB",["WFB"],3]],bench:8,benchLabels:["INT","INT","INT","INT","EMG","EMG","EMG","EMG"]},
-supercoach:{name:"SuperCoach",lines:[["HOK",["HOK"],1],["FRF",["MID"],2],["2RF",["EDG","MID"],3],["HFB",["HLF"],1],["5/8",["HLF"],1],["CTW",["CTR","WFB"],4],["FLB",["WFB"],1],["FLEX",null,1]],bench:4}};
-function slots(){const F=FORMATS[st.game];const out=[];for(const [lab,el,n] of F.lines)for(let i=0;i<n;i++)out.push({id:lab+i,lab:lab,el:el});
-for(let i=0;i<F.bench;i++)out.push({id:"BEN"+i,lab:(F.benchLabels?F.benchLabels[i]:"BENCH"),el:null,bench:true});return out;}
-// NRL Fantasy FAQ 2026: 21-man squad; unlimited changes before the first lockout, then 2 trades a round R1-6, 3 in R7-12, 4 from R13
-const ROUND_NOW=0; // 0 = preseason
-const tradeLimit=(r)=>r<1?null:r<=6?2:r<=12?3:4;
-// Season trades: 36 usable R1-R19, 8 more unlocked at R20 (44). Last confirmed in NRL Fantasy's 2023 guidelines; check 2027's.
-const SEASON_TRADES=44,TRADES_TO_R19=36;
-const tradesLeft=(used,r)=>Math.max(0,(r>=20?SEASON_TRADES:TRADES_TO_R19)-used);
 const BYE_ROUNDS=[12,15,18];
+// Two separate rule engines. Visuals are shared; squad shape, bench rules and trades differ.
+const FORMATS={
+fantasy:{name:"NRL Fantasy",squad:21,scoreN:17,openBench:true,scoreLab:"INT",restLab:"EMG",
+ lines:[["HOK",["HOK"],1],["MID",["MID"],3],["EDG",["EDG"],2],["HLF",["HLF"],2],["CTR",["CTR"],2],["WFB",["WFB"],3]],
+ // open bench: 4 interchange score, 4 emergencies only cover
+ bench:[["INT",null,1],["INT",null,1],["INT",null,1],["INT",null,1],["EMG",null,0],["EMG",null,0],["EMG",null,0],["EMG",null,0]],
+ // NRL Fantasy FAQ 2026: unlimited before the first lockout, then 2 a round R1-6, 3 in R7-12, 4 from R13.
+ // 44 for the season (36 usable to R19, 8 more at R20): last confirmed in the 2023 guidelines; check 2027's.
+ trades:{season:44,toR19:36,limit:(r)=>r<1?null:r<=6?2:r<=12?3:4}},
+supercoach:{name:"SuperCoach",squad:26,scoreN:17,named:18,resN:4,scoreLab:"RES",restLab:"BENCH",
+ lines:[["HOK",["HOK"],1],["FRF",["MID"],2],["2RF",["EDG","MID"],3],["HFB",["HLF"],1],["5/8",["HLF"],1],["CTW",["CTR","WFB"],4],["FLB",["WFB"],1],["FLEX",null,1]],
+ // position-locked bench of 12: you pick 4 reserves who are named (best 17 of the 18 named score); the other 8 don't score
+ bench:[["HOK",["HOK"]],["FRF",["MID"]],["FRF",["MID"]],["2RF",["EDG","MID"]],["2RF",["EDG","MID"]],["2RF",["EDG","MID"]],["HFB",["HLF"]],["5/8",["HLF"]],["CTW",["CTR","WFB"]],["CTW",["CTR","WFB"]],["CTW",["CTR","WFB"]],["FLB",["WFB"]]],
+ // 46 per the user's 2027 brief. 2026 sources point to 40 + boosts: confirm when SuperCoach publishes 2027 rules.
+ trades:{season:46,limit:(r)=>r<1?null:BYE_ROUNDS.indexOf(r)>-1?3:2}}};
+function slots(){const F=FORMATS[st.game];const out=[];for(const [lab,el,n] of F.lines)for(let i=0;i<n;i++)out.push({id:lab+i,lab:lab,el:el});
+F.bench.forEach((b,i)=>out.push({id:"BEN"+i,lab:b[0],el:b[1],bench:true,fixedScore:b[2]}));return out;}
+// bench slots that score this round: Fantasy = the 4 INT; SuperCoach = your 4 chosen reserves (auto: best last-3 if not chosen)
+function resIds(T){const F=FORMATS[st.game];const B=slots().filter((x)=>x.bench);
+if(F.openBench)return B.filter((x)=>x.fixedScore).map((x)=>x.id);
+let r=(T.res||[]).filter((id)=>B.some((x)=>x.id===id)).slice(0,F.resN);
+const rest=B.filter((x)=>r.indexOf(x.id)<0).sort((a,b)=>((byId(T.s[b.id])||{}).avg_3g||-1)-((byId(T.s[a.id])||{}).avg_3g||-1));
+return r.concat(rest.slice(0,F.resN-r.length).map((x)=>x.id));}
+const ROUND_NOW=0; // 0 = preseason
+const tradeLimit=(r)=>FORMATS[st.game].trades.limit(r);
+const tradesLeft=(used,r)=>{const t=FORMATS[st.game].trades;return Math.max(0,(t.toR19&&r<20?t.toR19:t.season)-used);};
 const hasBye=(p,r)=>!!(MU&&MU.byes2027&&p&&(MU.byes2027[p.team]||[]).indexOf(r)>-1);
-function loadTeam(){try{return JSON.parse(localStorage.getItem("mb-team-"+st.game)||"null")||{s:{},c:null,v:null,cap:"",trades:[]};}catch(e){return {s:{},c:null,v:null,cap:"",trades:[]};}}
+// players available in a bye round, capped at the number that can score (17)
+function byePlay(T,r){const ps=slots().map((x)=>byId(T.s[x.id])).filter(Boolean);return Math.min(FORMATS[st.game].scoreN,ps.filter((p)=>!hasBye(p,r)).length);}
+function loadTeam(){let T;try{T=JSON.parse(localStorage.getItem("mb-team-"+st.game)||"null");}catch(e){}T=T||{s:{},c:null,v:null,cap:"",trades:[]};
+// SuperCoach bench went from 4 open slots to 12 position-locked ones: drop the old bench picks once
+if(st.game==="supercoach"&&!T.v2){for(const k2 of Object.keys(T.s))if(k2.indexOf("BEN")===0)delete T.s[k2];T.v2=1;}return T;}
 function saveTeam(T){try{localStorage.setItem("mb-team-"+st.game,JSON.stringify(T));}catch(e){}}
 const byId=(id)=>DATA.find((p)=>p.player_id===id);
 const MAGIC=12327; // fitted from 2026 prices vs averages (engine CONFIG)
@@ -257,12 +319,15 @@ function capLeft(T,swapOut,swapIn){if(!T.cap)return null;let tot=0;for(const x o
 if(swapOut)tot-=swapOut.current_price;if(swapIn)tot+=swapIn.current_price;return T.cap*1000-tot;}
 function flagOf(p){if(p.move&&p.move.leaves)return ["GONE","#5B6B62"];if(p.health&&p.health.status!=="FIT")return ["OUT","#C0262D"];if(p.sym==="SIREN")return ["!","#C0262D"];
 if(p.sym==="TICKING CLOCK")return ["SELL","#C2410C"];if(p.sym==="LIVEWIRE")return ["TRAP","#A16207"];return null;}
-function rateTeam(T){const S=slots().filter((x)=>!x.bench);const ps=S.map((x)=>byId(T.s[x.id])).filter(Boolean);
-if(ps.length<S.length)return null;
-const q=ps.reduce((a,p)=>a+((PCT[p.player_id]||{}).avg_score||.5),0)/ps.length;
-const flags=ps.filter(flagOf).length;let r=2+8*q-0.6*flags;
-// major Origin bye rounds: under 9 of 13 starters playing costs 1.0, plus 0.25 per extra missing starter, up to 1.5 a round
-for(const br of BYE_ROUNDS){const play=ps.length-ps.filter((p)=>hasBye(p,br)).length;if(play<9)r-=Math.min(1.5,1+0.25*(8-play));}if(T.c&&byId(T.c)&&(PCT[T.c]||{}).min_5g>=.75)r+=.3;
+function rateTeam(T){const F=FORMATS[st.game];const S=slots();const field=S.filter((x)=>!x.bench);
+if(field.some((x)=>!byId(T.s[x.id])))return null;
+// scoring group: 13 + 4 INT (Fantasy) or best 17 of 18 named (SuperCoach); an empty scoring spot counts as a weak pick
+const R=new Set(resIds(T));const sc=S.filter((x)=>!x.bench||R.has(x.id));
+const q=sc.map((x)=>{const p=byId(T.s[x.id]);return p?((PCT[p.player_id]||{}).avg_score||.5):.25;}).sort((a,b)=>b-a).slice(0,F.scoreN).reduce((a,b)=>a+b,0)/F.scoreN;
+const flags=sc.map((x)=>byId(T.s[x.id])).filter((p)=>p&&flagOf(p)).length;let r=2+8*q-0.6*flags;
+// major Origin bye rounds: fewer than 13 of 17 able to score costs 1.0, plus 0.25 per extra gap, up to 1.5 a round
+for(const br of BYE_ROUNDS){const play=byePlay(T,br);if(play<13)r-=Math.min(1.5,1+0.25*(12-play));}
+if(T.c&&byId(T.c)&&(PCT[T.c]||{}).min_5g>=.75)r+=.3;
 return Math.max(1,Math.min(10,Math.round(r*10)/10));}
 function suggestions(T){const used=new Set(Object.values(T.s));const out=[];
 for(const x of slots()){if(x.bench)continue;const p=byId(T.s[x.id]);if(!p)continue;const f=flagOf(p);if(!f)continue;
@@ -271,26 +336,29 @@ const alt=DATA.filter((q)=>!used.has(q.player_id)&&!(q.move&&q.move.leaves)&&q.c
 if(alt)out.push({slot:x.id,out:p,in:alt,why:f[0]==="OUT"?(p.health.line):f[0]==="SELL"?"price about to turn":f[0]==="TRAP"?"relies on tries":"role risk"});}
 return out.slice(0,4);}
 function team(){const T=loadTeam();const F=FORMATS[st.game];const S=slots();const total=S.reduce((a,x)=>a+((byId(T.s[x.id])||{}).current_price||0),0);
-const filled=S.filter((x)=>T.s[x.id]).length;const rate=rateTeam(T);const sug=suggestions(T);const nT=(T.trades||[]).length;
-const left=T.cap?T.cap*1000-total:null;
-const slot=(x)=>{const p=byId(T.s[x.id]);if(!p)return `<button class="slot empty" data-slot="${x.id}"><span style="font-size:20px;font-weight:800">+</span><span class="nm">${x.lab}</span></button>`;
+const filled=S.filter((x)=>T.s[x.id]).length;const rate=rate0(T);const sug=suggestions(T);const nT=(T.trades||[]).length;
+const left=T.cap?T.cap*1000-total:null;const R=new Set(resIds(T));const sur=(p)=>(p.full_name||p.name).split(" ").slice(-1)[0];
+const chip=(x,tag)=>{const p=byId(T.s[x.id]);if(!p)return `<button class="slot empty" data-slot="${x.id}">+ ${x.lab}</button>`;
 const f=flagOf(p);const c=CLUB[p.team]||["","#DCE3DC","#DCE3DC"];
-return `<button class="slot" data-slot="${x.id}">${T.c===p.player_id?`<span class="cv">C</span>`:T.v===p.player_id?`<span class="cv" style="background:#fff;border:1.5px solid #10261C">V</span>`:""}${f?`<span class="fl" style="background:${f[1]}">${f[0]}</span>`:""}
-<span style="width:28px;height:6px;border-radius:3px;background:linear-gradient(90deg,${c[1]} 60%,${c[2]} 60%)"></span><span class="nm">${E((p.full_name||p.name).split(" ").slice(-1)[0])}</span>
-<span class="pr">${k(p.current_price)}</span><span class="pr" style="color:#10261C;font-weight:800">${Math.round(p.avg_3g)}</span></button>`;};
-let h=`<section class="sec">`;
-if(st.game==="supercoach")h+=`<span class="hl" style="background:#FDF1C7;color:#6B4E00">⚠️ Fantasy prices &amp; scores for now</span>`;
-h+=`<div class="rate"><div style="text-align:center;min-width:64px"><b class="num big">${rate==null?"–":rate}</b><div style="font-size:10px;font-weight:800;letter-spacing:.1em">/ 10</div></div>
-<div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0"><b style="font-size:16px">${rate==null?`${filled}/${S.length} picked`:rate>=8?"💪 Strong":rate>=6?"👍 Solid":"🔧 Needs work"}</b>
-<div style="display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;font-weight:700;opacity:.9"><span>💰 ${k(total)}</span>${left!=null?`<span style="color:${left<0?"#FF8A80":"#9BE3B5"}">${left<0?"−"+k(-left)+" over":k(left)+" left"}</span>`:""}<span>🔁 ${tradeLimit(ROUND_NOW)==null?`free till R1 · ${SEASON_TRADES} for season`:`${nT}/${tradeLimit(ROUND_NOW)} wk · ${tradesLeft(nT,ROUND_NOW)} left`}${nT?` · <button data-undo="1" style="background:none;border:0;color:#F5B700;font:inherit;font-weight:800;padding:0">undo</button>`:""}</span></div></div>
-<label style="display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:800;letter-spacing:.08em;opacity:.85">CAP<input class="cap-in" id="capin" inputmode="numeric" placeholder="$k" value="${E(T.cap)}" aria-label="Salary cap in thousands" style="width:70px;height:32px;text-align:center"></label></div>
-${MU&&MU.byes2027&&filled?`<div class="byes">${BYE_ROUNDS.map((r)=>{const st13=S.filter((x)=>!x.bench).map((x)=>byId(T.s[x.id])).filter(Boolean);const play=st13.filter((p)=>!hasBye(p,r)).length;const c=play>=11?"#16803C":play>=9?"#A16207":"#C0262D";/* red = costs rating */return `<span class="bye" style="color:${c};border-color:${c}">R${r} <b>${play}/13</b></span>`;}).join("")}<button class="info" data-tip="BYES" aria-label="What are bye rounds?" style="margin-left:0">i</button></div>${st.tip==="BYES"?`<div class="tipbox">2027 Origin bye rounds: how many of your starting 13 play. Under 9 (red) takes 1 to 1.5 off your rating.</div>`:""}`:""}
-${filled<S.length?`<button class="btn" data-autofill="1" style="background:#F5B700;color:#10261C;border-color:#F5B700">🚀 Auto-fill ${S.length-filled}</button>`:""}
-<div class="pitch">${F.lines.map(([lab,,n])=>`<div class="lt">${lab}</div><div class="line">${S.filter((x)=>x.lab===lab&&!x.bench).map(slot).join("")}</div>`).join("")}</div>
-<div class="bench">${F.benchLabels?`<div class="lt" style="color:#5B6B62">INTERCHANGE · SCORES</div><div class="line">${S.filter((x)=>x.bench&&x.lab==="INT").map(slot).join("")}</div><div class="lt" style="color:#5B6B62">EMERGENCIES · COVER</div><div class="line">${S.filter((x)=>x.bench&&x.lab==="EMG").map(slot).join("")}</div>`:`<div class="lt" style="color:#5B6B62">BENCH</div><div class="line">${S.filter((x)=>x.bench).map(slot).join("")}</div>`}</div>`;
-if(sug.length)h+=`<div class="sug">${secH("SWAPS","🔁","Players the engine would move on, with a same-position replacement at a similar price. Tap one to see the trade.")}${sug.map((g)=>`<button class="card" data-sugslot="${g.slot}" data-sugin="${g.in.player_id}" style="flex-direction:row;align-items:center;padding:10px 12px;gap:8px"><span style="flex:1;min-width:0;font-size:14px;font-weight:700"><span style="color:#C0262D">${E((g.out.full_name||g.out.name).split(" ").slice(-1)[0])}</span> → <span style="color:#16803C">${E((g.in.full_name||g.in.name).split(" ").slice(-1)[0])}</span></span><span class="num" style="font-size:20px;font-weight:800;color:${g.in.avg_3g>=g.out.avg_3g?"#16803C":"#5B6B62"}">${g.in.avg_3g>=g.out.avg_3g?"+":""}${Math.round(g.in.avg_3g-g.out.avg_3g)}</span></button>`).join("")}</div>`;
-h+=`<div class="row"><button class="btn" data-shareteam="1" style="flex:2;background:#0B5D3B;color:#fff;border-color:#0B5D3B">↗ Share</button><button class="btn" data-copyteam="1">Copy</button><button class="btn" data-clearteam="1" style="color:#C0262D">${st.clearArm?"Sure?":"Clear"}</button></div></section>`;
+return `<button class="slot" data-slot="${x.id}">${T.c===p.player_id?`<span class="cv">C</span>`:T.v===p.player_id?`<span class="cv v">V</span>`:""}${f?`<span class="fl" style="background:${f[1]}">${f[0]}</span>`:""}<i class="jy" style="background:linear-gradient(180deg,${c[1]} 55%,${c[2]} 55%)"></i><span class="tx"><span class="nm">${tag?`<em>${x.lab}</em>`:""}${E(sur(p))}</span><span class="pr">${k(p.current_price)} · <b>${Math.round(p.avg_3g)}</b></span></span></button>`;};
+const tag=!F.openBench;
+const scoreS=S.filter((x)=>x.bench&&R.has(x.id)),restS=S.filter((x)=>x.bench&&!R.has(x.id));
+const restNames=restS.map((x)=>{const p=byId(T.s[x.id]);return p?E(sur(p)):`<span style="opacity:.5">${x.lab}</span>`;}).join(", ");
+const byes=MU&&MU.byes2027&&filled?BYE_ROUNDS.map((r)=>{const play=byePlay(T,r);const c=play>=15?"#16803C":play>=13?"#A16207":"#C0262D";return `<span class="bye" style="color:${c};border-color:${c}">R${r} <b>${play}</b></span>`;}).join(""):"";
+let h=`<section class="sec cockpit"><div class="strip">
+<div class="s1"><b class="num big">${rate==null?"–":rate}</b><span class="of">/10</span><span class="wd">${rate==null?`${filled}/${S.length}`:rate>=8?"💪":rate>=6?"👍":"🔧"}</span>
+<span class="kv">💰 ${left!=null?`<b style="color:${left<0?"#FF8A80":"#9BE3B5"}">${left<0?"−"+k(-left):k(left)}</b>`:k(total)}</span>
+<span class="kv">🔁 <b>${tradeLimit(ROUND_NOW)==null?F.trades.season:`${nT}/${tradeLimit(ROUND_NOW)}·${tradesLeft(nT,ROUND_NOW)}`}</b>${nT?`<button data-undo="1" class="undo" aria-label="Undo last trade">↶</button>`:""}</span>
+<span class="ics"><button data-shareteam="1" aria-label="Share team">↗</button><button data-copyteam="1" aria-label="Copy team">⧉</button><button data-clearteam="1" aria-label="Clear team" class="${st.clearArm?"arm":""}">${st.clearArm?"?":"✕"}</button></span></div>
+<div class="s2"><label class="capl">CAP<input class="cap-in" id="capin" inputmode="numeric" placeholder="$k" value="${E(T.cap)}" aria-label="Salary cap in thousands"></label>${byes}${byes?`<button class="info" data-tip="BYES" aria-label="What are bye rounds?">i</button>`:""}${filled<S.length?`<button class="mini go" data-autofill="1">🚀 ${S.length-filled}</button>`:""}${sug.length?`<button class="mini sw${st.swOpen?" on":""}" data-swopen="1">🔁 ${sug.length}</button>`:""}${st.game==="supercoach"?`<button class="mini warn" data-tip="SCW" aria-label="SuperCoach data note">⚠️</button>`:""}</div></div>
+${st.tip==="SCW"?`<div class="tipbox">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.</div>`:""}${st.tip==="BYES"?`<div class="tipbox">2027 Origin bye rounds: how many of your ${F.squad} can score (max ${F.scoreN}). Under 13 (red) costs 1 to 1.5 off your rating.</div>`:""}
+${st.swOpen&&sug.length?`<div class="sug">${sug.map((g)=>`<button class="card" data-sugslot="${g.slot}" data-sugin="${g.in.player_id}" style="flex-direction:row;align-items:center;padding:8px 10px;gap:8px"><span style="flex:1;min-width:0;font-size:13px;font-weight:700"><span style="color:#C0262D">${E(sur(g.out))}</span> → <span style="color:#16803C">${E(sur(g.in))}</span></span><span class="num" style="font-size:18px;font-weight:800;color:${g.in.avg_3g>=g.out.avg_3g?"#16803C":"#5B6B62"}">${g.in.avg_3g>=g.out.avg_3g?"+":""}${Math.round(g.in.avg_3g-g.out.avg_3g)}</span></button>`).join("")}</div>`:""}
+<div class="ground"><div class="pitch">${F.lines.map(([lab])=>`<div class="line"><span class="lt">${lab}</span><div class="ln">${S.filter((x)=>x.lab===lab&&!x.bench).map((x)=>chip(x)).join("")}</div></div>`).join("")}</div>
+<div class="dugout"><div class="dh">${F.scoreLab} · <span>SCORE${F.openBench?"":" · best 17 of 18"}</span></div><div class="ints">${scoreS.map((x)=>chip(x,tag)).join("")}</div>
+<button class="emgbar${st.emg?" on":""}" data-emg="1" aria-expanded="${!!st.emg}"><b>${F.restLab}</b><span>${restNames}</span><i>▾</i></button>
+<div class="dh dh2">${F.restLab} · <span>${F.openBench?"COVER":"NO SCORE"}</span></div><div class="emgs${st.emg?" open":""}">${restS.map((x)=>chip(x,tag)).join("")}</div></div></div></section>`;
 return h;}
+const rate0=(T)=>rateTeam(T);
 function picker(){const T=loadTeam();const x=slots().find((y)=>y.id===st.pick);if(!x)return"";const cur=byId(T.s[x.id]);const used=new Set(Object.values(T.s));
 const q=(st.pq||"").toLowerCase();
 if(st.tradeIn&&cur){const inn=byId(st.tradeIn);const left=capLeft(T,cur,inn);const f1=flagOf(cur),f2=flagOf(inn);
@@ -310,14 +378,14 @@ const swaps=cur?slots().filter((y)=>y.id!==x.id&&T.s[y.id]&&fits(cur,y)&&fits(by
 const left=capLeft(T,cur,null);
 return `<div class="sheetbg" data-close="1"><div class="sheet compact"><div class="grab"></div>
 <div class="row" style="gap:8px"><span class="fact" style="background:#10261C;color:#fff">${x.lab}</span><b class="num" style="font-size:20px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${cur?E(cur.full_name||cur.name):"PICK A PLAYER"}</b>${cur?`<span class="num" style="font-size:16px;font-weight:800;color:#5B6B62">${k(cur.current_price)}</span>`:""}<button class="x" data-close="1" aria-label="Close">×</button></div>
-${cur?`<div class="iconrow"><button data-open="${cur.player_id}" aria-label="Profile">👤<span>Profile</span></button><button data-setc="${cur.player_id}" aria-label="Make captain" class="${T.c===cur.player_id?"on":""}"><b>C</b><span>Captain</span></button><button data-setv="${cur.player_id}" aria-label="Make vice-captain" class="${T.v===cur.player_id?"on":""}"><b>V</b><span>Vice</span></button><button data-remove="${x.id}" aria-label="Remove" style="color:#C0262D">✕<span>Remove</span></button></div>
+${cur?`<div class="iconrow"><button data-open="${cur.player_id}" aria-label="Profile">👤<span>Profile</span></button><button data-setc="${cur.player_id}" aria-label="Make captain" class="${T.c===cur.player_id?"on":""}"><b>C</b><span>Captain</span></button><button data-setv="${cur.player_id}" aria-label="Make vice-captain" class="${T.v===cur.player_id?"on":""}"><b>V</b><span>Vice</span></button>${x.bench&&!FORMATS[st.game].openBench?`<button data-res="${x.id}" aria-label="Make a scoring reserve" class="${resIds(T).indexOf(x.id)>-1?"on":""}"><b>★</b><span>Scores</span></button>`:""}<button data-remove="${x.id}" aria-label="Remove" style="color:#C0262D">✕<span>Remove</span></button></div>
 ${swaps.length?`<div class="swaprow"><span class="lbl">⇄ SWAP</span>${swaps.map((y)=>{const q2=byId(T.s[y.id]);return `<button class="chip mini" data-swap="${y.id}">${y.lab} · ${E((q2.full_name||q2.name).split(" ").slice(-1)[0])}</button>`;}).join("")}</div>`:""}`:""}
 <div class="row" style="gap:8px"><label class="search" style="border:1px solid #DCE3DC;flex:1;height:40px"><input id="pq" type="search" placeholder="${cur?"Trade in…":"Search players"}" value="${E(st.pq||"")}" autocomplete="off"></label>${cur&&left!=null?`<span class="fact" style="background:#E6F2EA;color:#0B5D3B">💰 ${k(Math.max(0,left))}</span>`:""}</div>
 <span class="lbl">${st.pAll||q?"ALL · BY LAST 3":"⭐ TOP 3"}</span>
 ${L.map((p)=>{const f=flagOf(p);const over=cur&&left!=null&&p.current_price>left;return `<button class="card" data-put="${p.player_id}" style="flex-direction:row;align-items:center;padding:8px 10px;gap:8px;${over?"opacity:.45":""}">${icon(SYM[p.sym||"NONE"],30)}<div style="flex:1;min-width:0"><div class="name" style="font-size:15px">${E(p.full_name||p.name)}</div><div class="meta">${clubTag(p.team)}${E(p.positions.join("/"))} · ${k(p.current_price)}${f?` · <b style="color:${f[1]}">${f[0]}</b>`:""}${over?` · <b style="color:#C0262D">can't afford</b>`:""}</div></div><div style="text-align:right"><b class="num" style="font-size:20px">${Math.round(p.avg_3g)}</b><div class="meta">LAST 3</div></div></button>`;}).join("")}${!st.pAll&&!q?`<button class="btn" data-pall="1" style="min-height:40px">Show all ${nAll}</button>`:""}</div></div>`;}
 function teamText(){const T=loadTeam();const F=FORMATS[st.game];const S=slots();let tot=0;const lines=[`MY ${F.name.toUpperCase()} TEAM · built with Moneyball`,""];
 let cur="";for(const x of S){const p=byId(T.s[x.id]);if(p)tot+=p.current_price;
-  const grp=x.bench?"BENCH":x.lab;if(grp!==cur){cur=grp;lines.push(grp);}
+  const grp=x.bench?(resIds(T).indexOf(x.id)>-1?(F.openBench?"INTERCHANGE":"RESERVES (score)"):(F.openBench?"EMERGENCIES":"BENCH")):x.lab;if(grp!==cur){cur=grp;lines.push(grp);}
   lines.push(p?`  ${p.full_name||p.name}${T.c===p.player_id?" (C)":T.v===p.player_id?" (VC)":""} · ${((CLUB[p.team]||[p.team||""])[0]).toLowerCase().replace(/\b\w/g,(c)=>c.toUpperCase())} · ${k(p.current_price)}`:"  -");}
 const r=rateTeam(T);lines.push("",`Team value ${k(tot)}${T.cap?` · cap ${k(T.cap*1000)}`:""}${r!=null?` · Moneyball rating ${r}/10`:""}`);
 const sug=suggestions(T);if(sug.length){lines.push("","Trades to look at:");for(const g of sug)lines.push(`  OUT ${g.out.full_name||g.out.name} → IN ${g.in.full_name||g.in.name}`);}
@@ -376,7 +444,7 @@ return h;}
 function autofill(){const T=loadTeam();const used=new Set(Object.values(T.s));const A=DATA.filter((p)=>avail(p)&&p.casualty_status==="FIT"&&p.matches>=3&&!used.has(p.player_id));let n=0;
 for(const x of slots()){if(T.s[x.id])continue;
   const pool=A.filter((p)=>!used.has(p.player_id)&&fits(p,x));
-  const p=x.bench?pool.filter((q)=>q.sym!=="SIREN"&&Math.max(est27(q)||0,q.current_price)<=400000&&q.mins_3g>=45).sort((a,b)=>b.avg_3g-a.avg_3g)[0]:pool.filter((q)=>q.sym!=="SIREN"&&q.matches>=8).sort((a,b)=>b.avg_score-a.avg_score)[0];
+  const p=x.bench?pool.filter((q)=>q.sym!=="SIREN"&&Math.max(est27(q)||0,q.current_price)<=400000&&q.mins_3g>=45).sort((a,b)=>b.avg_3g-a.avg_3g)[0]||pool.slice().sort((a,b)=>a.current_price-b.current_price)[0]:pool.filter((q)=>q.sym!=="SIREN"&&q.matches>=8).sort((a,b)=>b.avg_score-a.avg_score)[0];
   if(p){T.s[x.id]=p.player_id;used.add(p.player_id);n++;}}
 // stay under the cap if one is set: make the cheapest downgrade (fewest points lost per $ saved) until it fits
 if(T.cap){const cap=T.cap*1000;const tot=()=>slots().reduce((a,x)=>a+((byId(T.s[x.id])||{}).current_price||0),0);
@@ -537,16 +605,19 @@ const askbar=t==="ask"?`<div class="askbar"><input id="askq" placeholder="e.g. c
 const fid=document.activeElement&&document.activeElement.id;const hadFocus=fid==="q";
 const ov=overlayKey();const staged=ov?" staged":"";
 document.getElementById("app").innerHTML=`<div class="stagewrap${staged}">`+head+`<main style="${t==="ask"?"padding-bottom:150px":""}">${ctrl}${body}</main></div>`+askbar+nav+(st.addFor&&!st.sel?outPicker():"")+(st.pick&&!st.sel?picker():"")+(st.sel?sheet():"")+(st.legend?legend():"")+(st.mu&&!st.sel?muSheet():"")+(st.filt&&!st.sel?filterSheet():"")+(st.cmpA&&!st.sel?cmpSheet():"");
-afterRender(ov);
+document.body.classList.toggle("wide",st.tab==="team");afterRender(ov);
 document.body.style.overflow=st.sel||st.legend||st.pick||st.addFor||st.mu||st.filt||st.cmpA?"hidden":"";
 if(hadFocus||fid==="pq"){const q=document.getElementById(fid);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}}
-document.addEventListener("click",(e)=>{const b=e.target.closest("[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
+document.addEventListener("click",(e)=>{const b=e.target.closest("[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
 if(d.close!==undefined&&(e.target===b||b.classList.contains("x")))return closeOverlay(st.sel&&st.pick?{sel:null}:{sel:null,legend:false,stats:false,pick:null,pq:"",tradeIn:null,pAll:false,addFor:null,mu:false,filt:false,cmpA:null,cmpB:null});
+if(d.emg)return set({emg:!st.emg});
+if(d.swopen)return set({swOpen:!st.swOpen});
+if(d.res){const T=loadTeam();const r=resIds(T);if(r.indexOf(d.res)<0){T.res=[d.res].concat(r).slice(0,FORMATS[st.game].resN);saveTeam(T);}const sl=st.pick;return closeOverlay({pick:null,fx:{pulse:`[data-slot="${sl}"]`}});}
 if(d.game){try{localStorage.setItem("mb-game",d.game);}catch(x){}lastTab=null;return set({game:d.game,pick:null,fx:{swap:".game button.on"}});}
 if(d.slot){const r=b.getBoundingClientRect();origin={left:r.left,top:r.top,width:r.width,height:r.height};return set({pick:d.slot,pq:"",tradeIn:null,pAll:false});}
 if(d.put){const T=loadTeam();if(T.s[st.pick])return set({tradeIn:+d.put});const sl=st.pick;T.s[sl]=+d.put;saveTeam(T);return closeOverlay({pick:null,pq:"",pAll:false,fx:{pulse:`[data-slot="${sl}"]`}});}
 if(d.addteam){const id=+d.addteam;const p=byId(id);const T=loadTeam();const S=slots();
-  const free=S.find((x)=>!x.bench&&!T.s[x.id]&&fits(p,x))||S.find((x)=>x.bench&&!T.s[x.id]);
+  const free=S.find((x)=>!x.bench&&!T.s[x.id]&&fits(p,x))||S.find((x)=>x.bench&&!T.s[x.id]&&fits(p,x));
   if(free){T.s[free.id]=id;saveTeam(T);lastTab=null;return closeOverlay({sel:null,stats:false,cmpA:null,cmpB:null,tab:"team",fx:{pulse:`[data-slot="${free.id}"]`}});}
   return set({sel:null,stats:false,cmpA:null,cmpB:null,addFor:id});}
 if(d.tradeout)return set({addFor:null,pick:d.tradeout,tradeIn:st.addFor,pq:""});

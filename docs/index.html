@@ -340,6 +340,10 @@ main.swl{animation:swl .22s ease-out}main.swr{animation:swr .22s ease-out}
 .scc.bo{opacity:.5;filter:grayscale(.8)}
 .scc.bo .h{background:#F5B700!important;color:#10261C}
 .scc.bo .h b::after{content:" · BYE";font-size:.85em}
+
+.tipbox.tb{position:relative;padding-right:40px;transition:transform .18s ease-out,opacity .18s}
+.tipbox .tbx{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(16,38,28,.08);color:#10261C;font:800 18px/1 Inter,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer}
+.tipbox.gone-l{transform:translateX(-110%);opacity:0}.tipbox.gone-r{transform:translateX(110%);opacity:0}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
  .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
@@ -546,9 +550,9 @@ let h=`<section class="sec cockpit"><div class="strip">
 <div class="s2"><div class="sc">${byes}${byes?`<button class="info" data-tip="BYES" aria-label="What are bye rounds?">i</button>`:""}${filled<S.length?`<button class="mini go" data-autofill="1">🚀 ${S.length-filled}</button>`:""}${sug.length?`<button class="mini sw${st.swOpen?" on":""}" data-swopen="1">🔁 ${sug.length}</button>`:""}${st.game==="supercoach"?`<button class="mini warn" data-tip="SCW" aria-label="SuperCoach data note">⚠️</button>`:""}</div>
 <button class="optb${st.opt?" on":""}" data-opt="1" aria-expanded="${!!st.opt}">OPTIONS <i>▾</i></button></div>
 ${st.opt?`<div class="opts"><span class="saved">✓ Saved on this device · <button data-teamlink="1">🔗 Back up as a link</button></span><button data-shareteam="1">↗ Share</button><button data-copyteam="1">⧉ Copy</button><button data-clearteam="1" class="${st.clearArm?"arm":""}">${st.clearArm?"Sure? Clear":"✕ Clear"}</button></div>`:""}</div>
-${st.tip==="SCW"?`<div class="tipbox">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.</div>`:""}
-${st.tip==="BYES"?`<div class="tipbox">2027 Origin bye rounds: how many of your ${F.squad} can score (max ${F.scoreN}). Under 13 (red) costs 1 to 1.5 off your rating.</div>`:""}
-${st.byeRd?`<div class="tipbox">R${st.byeRd} byes: faded players with the BYE tag can't score that round. Origin byes are provisional until the draw is locked, so check before you trade.</div>`:""}
+${st.tip==="SCW"?`<div class="tipbox tb" data-tbox="SCW">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.<button class="tbx" data-tipx="SCW" aria-label="Close tip">×</button></div>`:""}
+${st.tip==="BYES"?`<div class="tipbox tb" data-tbox="BYES">2027 Origin bye rounds: how many of your ${F.squad} can score (max ${F.scoreN}). Under 13 (red) costs 1 to 1.5 off your rating.<button class="tbx" data-tipx="BYES" aria-label="Close tip">×</button></div>`:""}
+${st.byeRd&&!st.byeNoteOff?`<div class="tipbox tb" data-tbox="BYENOTE">R${st.byeRd} byes: faded players with the BYE tag can't score that round. Origin byes are provisional until the draw is locked, so check before you trade.<button class="tbx" data-tipx="BYENOTE" aria-label="Close tip">×</button></div>`:""}
 ${st.swOpen&&sug.length?`<div class="sug">${sug.map((g)=>`<button class="card" data-sugslot="${g.slot}" data-sugin="${g.in.player_id}" style="flex-direction:row;align-items:center;padding:8px 10px;gap:8px"><span style="flex:1;min-width:0;font-size:13px;font-weight:700"><span style="color:#C0262D">${E(sur(g.out))}</span> → <span style="color:#16803C">${E(sur(g.in))}</span></span><span class="num" style="font-size:18px;font-weight:800;color:${g.in.avg_3g>=g.out.avg_3g?"#16803C":"#5B6B62"}">${g.in.avg_3g>=g.out.avg_3g?"+":""}${Math.round(g.in.avg_3g-g.out.avg_3g)}</span></button>`).join("")}</div>`:""}
 ${st.game==="supercoach"?scField(T,S,R,flagOf):fanField()}</section>`;
 return h;}
@@ -809,13 +813,19 @@ let fitT;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitFi
 // Engine lists, Ask and the nav bar move between My Team / Engine / Ask.
 (function(){let sx=0,sy=0,t0=0,zone=null;const TABS=["team","engine","ask"];
 document.addEventListener("touchstart",(e)=>{zone=null;if(e.touches.length!==1||overlayKey())return;const el=e.target;
-if(el.closest("input,textarea,.chips,.sc,.swaprow,.sheetbg,.tabs,[data-noswipe]"))return;
+if(el.closest("input,textarea,.chips,.sc,.swaprow,.sheetbg,.tabs,[data-noswipe],.tipbox"))return;
 zone=el.closest("header,.cockpit")?"game":el.closest("main,nav")?"tab":null;const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();},{passive:true});
 document.addEventListener("touchend",(e)=>{if(!zone)return;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;const z=zone;zone=null;
 if(Date.now()-t0>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6)return;const dir=dx<0?1:-1;
 if(z==="game"){const g=dir>0?"supercoach":"fantasy";if(g===st.game)return;const b=document.querySelector(`[data-game="${g}"]`);if(b)b.click();}
 else{const i=TABS.indexOf(st.tab)+dir;if(i<0||i>=TABS.length)return;set({tab:TABS[i],sel:null});}
 const m=document.querySelector("main");if(m){m.classList.remove("swl","swr");void m.offsetWidth;m.classList.add(dir>0?"swl":"swr");}},{passive:true});})();
+
+// tip boxes: swipe sideways (or tap ×) to dismiss
+(function(){let x0=0,y0=0,box=null;
+document.addEventListener("touchstart",(e)=>{box=e.target.closest(".tipbox");if(!box||e.touches.length!==1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+document.addEventListener("touchend",(e)=>{if(!box)return;const t=e.changedTouches[0];const dx=t.clientX-x0,dy=t.clientY-y0;const el=box;box=null;
+if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){el.classList.add(dx>0?"gone-r":"gone-l");setTimeout(()=>{const id=el.dataset.tbox;set(id==="BYENOTE"?{byeNoteOff:true}:{tip:null});},180);}},{passive:true});})();
 function render(){
 const t=st.tab;let head=`<header><div class="brand"><div><b>MONEY<span>BALL</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:auto;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
 let ctrl="";if(t==="engine")ctrl=engineCtrl();
@@ -830,10 +840,11 @@ document.getElementById("app").innerHTML=`<div class="stagewrap${staged}">`+head
 document.body.classList.toggle("wide",st.tab==="team");afterRender(ov);fitField();
 document.body.style.overflow=st.sel||st.legend||st.pick||st.addFor||st.mu||st.filt||st.cmpA?"hidden":"";
 if(hadFocus||fid==="pq"){const q=document.getElementById(fid);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}}
-document.addEventListener("click",(e)=>{const b=e.target.closest("[data-byerd],[data-teamlink],[data-capedit],[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
+document.addEventListener("click",(e)=>{const b=e.target.closest("[data-tipx],[data-byerd],[data-teamlink],[data-capedit],[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
 if(d.close!==undefined&&(e.target===b||b.classList.contains("x")))return closeOverlay(st.sel&&st.pick?{sel:null}:{sel:null,legend:false,stats:false,pick:null,pq:"",tradeIn:null,pAll:false,addFor:null,mu:false,filt:false,cmpA:null,cmpB:null});
 if(d.capedit){st.capEdit=true;render();const c=document.getElementById("capin");if(c){c.focus();c.select();}return;}
-if(d.byerd){const r=+d.byerd;return set({byeRd:st.byeRd===r?null:r});}
+if(d.byerd){const r=+d.byerd;return set({byeRd:st.byeRd===r?null:r,byeNoteOff:false});}
+if(d.tipx){return set(d.tipx==="BYENOTE"?{byeNoteOff:true}:{tip:null});}
 if(d.emg)return set({emg:!st.emg});
 if(d.opt)return set({opt:!st.opt,clearArm:false});
 if(d.swopen)return set({swOpen:!st.swOpen});

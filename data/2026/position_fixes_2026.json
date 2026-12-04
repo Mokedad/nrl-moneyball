@@ -1,0 +1,540 @@
+{
+ "source": "https://app.rugbyleaguefantasypro.com/article/2026-nrl-fantasy-player-pricing (2026 opening positions)",
+ "players": {
+  "Billy Walters": {
+   "team_2026": "BRI",
+   "positions": [
+    "HOK",
+    "HLF"
+   ]
+  },
+  "Dylan Egan": {
+   "team_2026": "SGI",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Te Maire Martin": {
+   "team_2026": "NZL",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Liam Henry": {
+   "team_2026": "PEN",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Leo Thompson": {
+   "team_2026": "CBY",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Jeremy Marshall-King": {
+   "team_2026": "DOL",
+   "positions": [
+    "HOK"
+   ]
+  },
+  "Latrell Siegwalt": {
+   "team_2026": "SOU",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Brian Pouniu": {
+   "team_2026": "DOL",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Jack Bostock": {
+   "team_2026": "DOL",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Tevita Naufahu": {
+   "team_2026": "DOL",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Joey Walsh": {
+   "team_2026": "MAN",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Jeremiah Nanai": {
+   "team_2026": "NQL",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Caleb Navale": {
+   "team_2026": "MAN",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Loko Pasifiki Tonga": {
+   "team_2026": "SGI",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Matt Dufty": {
+   "team_2026": "SOU",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Ronaldo Mulitalo": {
+   "team_2026": "CRO",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Liam Sutton": {
+   "team_2026": "NQL",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Niwhai Puru": {
+   "team_2026": "CRO",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Eddie Ieremia-Toeava": {
+   "team_2026": "NZL",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Keagan Russell-Smith": {
+   "team_2026": "MEL",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Toby Rodwell": {
+   "team_2026": "SYD",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Ethan Roberts": {
+   "team_2026": "WTI",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Matty Nicholson": {
+   "team_2026": "CAN",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Josh Patston": {
+   "team_2026": "GLD",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Owen Pattie": {
+   "team_2026": "CAN",
+   "positions": [
+    "HOK"
+   ]
+  },
+  "Javon Andrews": {
+   "team_2026": "WTI",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Jethro Rinakama": {
+   "team_2026": "CBY",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Daine Laurie": {
+   "team_2026": "CAN",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Saxon Pryke": {
+   "team_2026": "PAR",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Jack Cole": {
+   "team_2026": "PEN",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "John Radel": {
+   "team_2026": "SOU",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Izack Tago": {
+   "team_2026": "PEN",
+   "positions": [
+    "CTR"
+   ]
+  },
+  "Hayze Perham": {
+   "team_2026": "BRI",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Cody Ramsey": {
+   "team_2026": "SYD",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Preston Riki": {
+   "team_2026": "BRI",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Teancum Brown": {
+   "team_2026": "PAR",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Jaxen Edgar": {
+   "team_2026": "PEN",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Heath Mason": {
+   "team_2026": "WTI",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Starford To'a": {
+   "team_2026": "WTI",
+   "positions": [
+    "CTR"
+   ]
+  },
+  "Shawn Blore": {
+   "team_2026": "MEL",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Jaiyden Hunt": {
+   "team_2026": "BRI",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Lachlan Crouch": {
+   "team_2026": "NEW",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Junior Tupou": {
+   "team_2026": "SYD",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Jack Underhill": {
+   "team_2026": "CBY",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Luron Patea": {
+   "team_2026": "PEN",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Trent Toelau": {
+   "team_2026": "MEL",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Sebastian Su'a": {
+   "team_2026": "DOL",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Jacob Webster": {
+   "team_2026": "SGI",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Toni Mataele": {
+   "team_2026": "PAR",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Bunty Afoa": {
+   "team_2026": "WTI",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Zach Dockar-Clay": {
+   "team_2026": "MAN",
+   "positions": [
+    "HOK"
+   ]
+  },
+  "Jensen Taumoepeau": {
+   "team_2026": "GLD",
+   "positions": [
+    "CTR"
+   ]
+  },
+  "Jared Haywood": {
+   "team_2026": "WTI",
+   "positions": [
+    "HOK"
+   ]
+  },
+  "Kade Reed": {
+   "team_2026": "SGI",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Jonathan Sua": {
+   "team_2026": "CBY",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Solomone Saukuru": {
+   "team_2026": "WTI",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Liam Le Blanc": {
+   "team_2026": "SOU",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Edward Kosi": {
+   "team_2026": "SOU",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Va'a Semu": {
+   "team_2026": "BRI",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Aaron Schoupp": {
+   "team_2026": "MAN",
+   "positions": [
+    "CTR"
+   ]
+  },
+  "Blake Wilson": {
+   "team_2026": "MAN",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "James Schiller": {
+   "team_2026": "NEW",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Dayne Jennings": {
+   "team_2026": "SOU",
+   "positions": [
+    "CTR"
+   ]
+  },
+  "Brodie Jones": {
+   "team_2026": "NEW",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Bodhi Sharpley": {
+   "team_2026": "GLD",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Lewis Symonds": {
+   "team_2026": "DOL",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Gordon Chan Kum Tong": {
+   "team_2026": "CBY",
+   "positions": [
+    "HOK"
+   ]
+  },
+  "Fletcher Baker": {
+   "team_2026": "CBY",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Alekolasimi Jones": {
+   "team_2026": "CBY",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Jayden Berrell": {
+   "team_2026": "CRO",
+   "positions": [
+    "HOK"
+   ]
+  },
+  "Rex Bassingthwaighte": {
+   "team_2026": "SYD",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Elijah Salesa-Leaumoana": {
+   "team_2026": "NEW",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Jordan Uta": {
+   "team_2026": "CAN",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Mavrik Geyer": {
+   "team_2026": "WTI",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Taylor Losalu": {
+   "team_2026": "SYD",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Stanley Huen": {
+   "team_2026": "MEL",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Jett Liu": {
+   "team_2026": "GLD",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Luke Gale": {
+   "team_2026": "BRI",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Billy Scott": {
+   "team_2026": "PEN",
+   "positions": [
+    "HOK"
+   ]
+  },
+  "Cameron Bukowski": {
+   "team_2026": "BRI",
+   "positions": [
+    "HOK"
+   ]
+  },
+  "Ethan King": {
+   "team_2026": "NQL",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Jezaiah Funa-Iuta": {
+   "team_2026": "PAR",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "Wiremu Greig": {
+   "team_2026": "NQL",
+   "positions": [
+    "MID"
+   ]
+  },
+  "Reece Foley": {
+   "team_2026": "SYD",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Chevy Stewart": {
+   "team_2026": "CAN",
+   "positions": [
+    "WFB"
+   ]
+  },
+  "Gabriel Satrick": {
+   "team_2026": "MEL",
+   "positions": [
+    "HOK"
+   ]
+  },
+  "Jed Reardon": {
+   "team_2026": "CBY",
+   "positions": [
+    "EDG"
+   ]
+  },
+  "John Fineanganofo": {
+   "team_2026": "DOL",
+   "positions": [
+    "HLF"
+   ]
+  },
+  "Peter Hola": {
+   "team_2026": "NEW",
+   "positions": [
+    "MID"
+   ]
+  }
+ }
+}

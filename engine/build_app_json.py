@@ -47,7 +47,7 @@ for p in P:
     # priority: injury > drop-risk siren > trust siren > ticking clock > new club >
     #           hold nerve > rising minutes > cash rocket > livewire > kick/yardage floor > brick wall
     if p['casualty_status']=='FIT' and sym!='SIREN':
-        if kind=='trust' or (sym!='TICKING CLOCK' and kind in('newclub','nerve','rising')) \
+        if kind=='trust' or (sym!='TICKING CLOCK' and kind in('nerve','rising')) or (kind=='newclub' and sym is None) \
            or (sym in(None,'BRICK WALL') and kind in('kick','yardage')):
             sym,n1,n2,note=call[:4]
     d_team=moved or TEAM.get(p['name'])
@@ -84,12 +84,28 @@ for i,d in enumerate(_caps,1): d['cap']=i   # re-rank after removing leavers
 for d in out:
     n=_names.get(str(d['player_id']))
     if n: d['full_name'],d['aka']=n['full_name'],n['aka']
+# Fill positions/clubs the feed left as UNK, from the 2026 opening price list (data/2026/position_fixes_2026.json)
+_fx=json.load(open(os.path.join(os.path.dirname(__file__),'..','data','2026','position_fixes_2026.json')))['players']
+_fx_short={}
+for _n,_v in _fx.items():
+    _fx_short.setdefault(_n.split()[0][0]+'. '+_n.split()[-1],[]).append((_n,_v))
+_fixed=0
+for d in out:
+    if 'UNK' not in d['positions']: continue
+    hit=None
+    if d.get('full_name') and d['full_name'] in _fx: hit=(d['full_name'],_fx[d['full_name']])
+    elif not d.get('full_name') and _shortcount[d['name']]==1 and len(_fx_short.get(d['name'],[]))==1: hit=_fx_short[d['name']][0]
+    if not hit: continue
+    d['positions']=hit[1]['positions']; d.setdefault('full_name',hit[0]); d['full_name']=d.get('full_name') or hit[0]
+    if not d.get('team'): d['team']=hit[1]['team_2026']
+    _fixed+=1
+print('positions filled for',_fixed,'UNK players')
 _before=len(out)
 out=[d for d in out if not (d.get('move') or {}).get('leaves')]   # players leaving the NRL are dropped from the app
 print('dropped',_before-len(out),'players leaving the NRL')
 json.dump(out,open('/home/claude/data/players_2027_app.json','w'),separators=(',',':'))
-cards=[MU.game_card(a,b,MT) for a,b in FX[str(NOW_ROUND)]]
-json.dump({'round':NOW_ROUND,'games':cards},open('/home/claude/data/matchups_app.json','w'),separators=(',',':'))
+rounds={r:[MU.game_card(a,b,MT) for a,b in g] for r,g in FX.items()}
+json.dump({'round':NOW_ROUND,'season':2026,'games':rounds[str(NOW_ROUND)],'rounds':rounds},open('/home/claude/data/matchups_app.json','w'),separators=(',',':'))
 print(Counter(d['sym'] for d in out))
 for s in ['BRICK WALL','ROCKET','LIVEWIRE','TICKING CLOCK','SIREN']:
     L=[d for d in out if d['sym']==s and d['casualty_status']=='FIT']; L.sort(key=lambda d:-d['avg_score'])

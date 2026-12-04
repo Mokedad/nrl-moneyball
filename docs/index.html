@@ -285,6 +285,12 @@ header [data-mu].help{font-size:12px!important;letter-spacing:0!important}
 .dugout .pl .nm{font-size:11px}
 .pitch.fantasy .pl .nm,.dugout .pl .nm{display:block;text-overflow:ellipsis}.pl .nm .ck{display:inline-grid!important;vertical-align:-1px;margin-right:2px}
 .pitch.fantasy .pl .nm{font-size:clamp(11px,calc(var(--av)*.18),13.5px)}.pitch.fantasy .ln:has(.pl:nth-child(2):last-child) .pl,.pitch.fantasy .ln:has(.pl:only-child) .pl{flex-basis:46%}
+
+/* SuperCoach: bench column set apart with a gap, like the official layout */
+.scg{grid-template-columns:1fr 32%;gap:6px;background:none;border-radius:0;overflow:visible}
+.scf{background:linear-gradient(180deg,#B8E46F 0%,#8DCB86 50%,#5BB2A6 100%);border-radius:12px}
+.scb{background:linear-gradient(180deg,#A6D46A 0%,#7DB97C 50%,#4E9E93 100%);border-radius:12px}
+.scb .scc{width:88%;min-width:0}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
  .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
@@ -719,15 +725,18 @@ sh.addEventListener("touchend",end,{passive:true});sh.addEventListener("touchcan
 if(bg)bg.addEventListener("touchmove",(e)=>{if(e.target===bg)e.preventDefault();},{passive:false});}
 
 // grow the field to fill the screen: biggest avatars that still leave no scroll (bench drawer ignored)
-function fitField(){const g=document.querySelector(".scg");if(g){let h=innerWidth>=768?72:72;g.style.setProperty("--h",h+"px");while(h>26&&document.documentElement.scrollHeight>innerHeight+1){h-=1;g.style.setProperty("--h",h+"px");}return;}
-const pt=document.querySelector(".cockpit .pitch");if(!pt)return;const dg=document.querySelector(".dugout");const wide=innerWidth>=768;const sc=st.game==="supercoach";
+// size the field to the visible screen. Measures the cockpit's own bottom edge, not page height,
+// because iOS Chrome's 100vh is taller than the visible area and made every check look "too tall".
+function fitField(){const ck=document.querySelector(".cockpit");if(!ck)return;const nav=document.querySelector("nav");const navH=nav?nav.offsetHeight:0;const wide=innerWidth>=768;
+const room=()=>innerHeight-(wide?0:navH)-6;const bottom=(el)=>el.getBoundingClientRect().bottom+scrollY;
+const g=document.querySelector(".scg");
+if(g){let h=wide?80:84;g.style.setProperty("--h",h+"px");while(h>26&&bottom(g)>room()){h-=1;g.style.setProperty("--h",h+"px");}return;}
+const pt=document.querySelector(".cockpit .pitch");if(!pt)return;const dg=document.querySelector(".dugout");
 const em=document.querySelector(".emgs.open");if(em)em.style.display="none";
-let a=wide?(sc?52:84):(sc?46:96);const min=sc?24:28;
-const put=(v)=>{pt.style.setProperty("--av",v+"px");if(dg)dg.style.setProperty("--av",Math.round(v*(wide?.6:.7))+"px");};
-// Fantasy on phones: the field fills the screen (circles 1.5x), bench sits just below it
-const nav=document.querySelector("nav");const navH=nav?nav.offsetHeight:0;
-const over=(!sc&&!wide)?()=>pt.getBoundingClientRect().bottom+scrollY>innerHeight-navH-6:()=>document.documentElement.scrollHeight>innerHeight+1;
-put(a);while(a>min&&over()){a-=2;put(a);}
+let a=wide?84:96;const min=28;
+const put=(v)=>{pt.style.setProperty("--av",v+"px");if(dg)dg.style.setProperty("--av",Math.round(v*(wide?.6:.78))+"px");};
+// Fantasy: largest circles where field + bench fit the screen
+put(a);while(a>min&&bottom(ck)>room()){a-=2;put(a);}
 if(em)em.style.display="";}
 let fitT;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitField,120);});
 function render(){

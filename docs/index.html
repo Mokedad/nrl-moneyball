@@ -792,12 +792,12 @@ put(a);while(a>min&&bottom(ck)>room()){a-=2;put(a);}
 if(em)em.style.display="";}
 let fitT;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitField,120);});
 
-// Swipes: left/right on the header or stats bar flips Fantasy <-> SuperCoach;
-// left/right anywhere else (field, lists, nav bar) moves between My Team / Engine / Ask.
+// Swipes: header, stats bar, field and bench flip Fantasy <-> SuperCoach;
+// Engine lists, Ask and the nav bar move between My Team / Engine / Ask.
 (function(){let sx=0,sy=0,t0=0,zone=null;const TABS=["team","engine","ask"];
 document.addEventListener("touchstart",(e)=>{zone=null;if(e.touches.length!==1||overlayKey())return;const el=e.target;
 if(el.closest("input,textarea,.chips,.sc,.swaprow,.sheetbg,.tabs,[data-noswipe]"))return;
-zone=el.closest("header,.strip")?"game":el.closest("main,nav")?"tab":null;const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();},{passive:true});
+zone=el.closest("header,.cockpit")?"game":el.closest("main,nav")?"tab":null;const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();},{passive:true});
 document.addEventListener("touchend",(e)=>{if(!zone)return;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;const z=zone;zone=null;
 if(Date.now()-t0>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6)return;const dir=dx<0?1:-1;
 if(z==="game"){const g=dir>0?"supercoach":"fantasy";if(g===st.game)return;const b=document.querySelector(`[data-game="${g}"]`);if(b)b.click();}

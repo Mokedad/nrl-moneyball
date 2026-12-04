@@ -105,7 +105,10 @@ out=[d for d in out if not (d.get('move') or {}).get('leaves')]   # players leav
 print('dropped',_before-len(out),'players leaving the NRL')
 json.dump(out,open('/home/claude/data/players_2027_app.json','w'),separators=(',',':'))
 rounds={r:[MU.game_card(a,b,MT) for a,b in g] for r,g in FX.items()}
-json.dump({'round':NOW_ROUND,'season':2026,'games':rounds[str(NOW_ROUND)],'rounds':rounds},open('/home/claude/data/matchups_app.json','w'),separators=(',',':'))
+_b27=json.load(open(os.path.join(os.path.dirname(__file__),'..','data','2027','byes_2027.json')))
+rounds27={'1':[MU.game_card(a,b,MT) for a,b in _b27['r1']]}
+json.dump({'round':NOW_ROUND,'season':2026,'games':rounds[str(NOW_ROUND)],'rounds':rounds,
+           'rounds2027':rounds27,'byes2027':_b27['byes'],'games2027':_b27['games_per_round']},open('/home/claude/data/matchups_app.json','w'),separators=(',',':'))
 print(Counter(d['sym'] for d in out))
 for s in ['BRICK WALL','ROCKET','LIVEWIRE','TICKING CLOCK','SIREN']:
     L=[d for d in out if d['sym']==s and d['casualty_status']=='FIT']; L.sort(key=lambda d:-d['avg_score'])

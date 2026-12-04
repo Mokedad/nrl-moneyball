@@ -1,0 +1,178 @@
+{
+ "season": 2027,
+ "source": [
+  "https://www.zerotackle.com/nrl-2027-fixtures-when-is-every-team-having-byes-261938/",
+  "https://www.zerotackle.com/nrl-2027-season-structure-bye-rounds-confirmed-261934/",
+  "https://nrl.com/news/2026/11/20/2027-nrl-telstra-premiership-schedule/"
+ ],
+ "note": "Zero Tackle lists North Queensland with byes in R12, R15, R18 and R20 (four). Round 18 already has its 8 byes without them and every club has three, so R18 is dropped for NQL. Confirm against nrl.com/draw.",
+ "byes": {
+  "BRI": [
+   9,
+   15,
+   18
+  ],
+  "CAN": [
+   15,
+   18,
+   22
+  ],
+  "CBY": [
+   13,
+   16,
+   19
+  ],
+  "CRO": [
+   14,
+   17,
+   21
+  ],
+  "GLD": [
+   12,
+   15,
+   18
+  ],
+  "MAN": [
+   10,
+   13,
+   18
+  ],
+  "MEL": [
+   12,
+   15,
+   18
+  ],
+  "NEW": [
+   12,
+   16,
+   23
+  ],
+  "NZL": [
+   10,
+   13,
+   20
+  ],
+  "NQL": [
+   12,
+   15,
+   20
+  ],
+  "PAR": [
+   14,
+   17,
+   20
+  ],
+  "PER": [
+   14,
+   18,
+   21
+  ],
+  "PEN": [
+   12,
+   18,
+   22
+  ],
+  "SOU": [
+   9,
+   14,
+   19
+  ],
+  "SGI": [
+   12,
+   16,
+   20
+  ],
+  "SYD": [
+   12,
+   15,
+   19
+  ],
+  "DOL": [
+   12,
+   18,
+   23
+  ],
+  "WTI": [
+   13,
+   16,
+   19
+  ]
+ },
+ "games_per_round": {
+  "1": 9,
+  "2": 9,
+  "3": 9,
+  "4": 9,
+  "5": 9,
+  "6": 9,
+  "7": 9,
+  "8": 9,
+  "9": 8,
+  "10": 8,
+  "11": 9,
+  "12": 5,
+  "13": 7,
+  "14": 7,
+  "15": 6,
+  "16": 7,
+  "17": 8,
+  "18": 5,
+  "19": 7,
+  "20": 7,
+  "21": 8,
+  "22": 8,
+  "23": 8,
+  "24": 9,
+  "25": 9,
+  "26": 9,
+  "27": 9
+ },
+ "origin_rounds": [
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "r1": [
+  [
+   "PAR",
+   "GLD"
+  ],
+  [
+   "MEL",
+   "WTI"
+  ],
+  [
+   "SYD",
+   "BRI"
+  ],
+  [
+   "NZL",
+   "CBY"
+  ],
+  [
+   "SGI",
+   "NQL"
+  ],
+  [
+   "DOL",
+   "CRO"
+  ],
+  [
+   "NEW",
+   "PEN"
+  ],
+  [
+   "PER",
+   "MAN"
+  ],
+  [
+   "CAN",
+   "SOU"
+  ]
+ ]
+}

@@ -220,6 +220,31 @@ header{padding:9px 14px 8px}.game button{min-height:30px}
 .cockpit .pitch,.cockpit .pitch.supercoach{gap:0}
 @media (max-width:767px){body.wide header{padding:7px 12px 6px}body.wide .brand b{font-size:22px}body.wide .sub{font-size:8.5px}body.wide .help{width:30px;height:30px;font-size:13px}body.wide .game{margin-top:6px}body.wide .game button{min-height:26px;font-size:11px}
  body.wide main{padding-top:8px;gap:6px;padding-bottom:72px}body.wide .sub{margin-top:1px}body.wide .badge{font-size:9px;padding:2px 6px}.dugout .dh:not(.dh2){display:none}.band{padding:3px 9px}}
+/* SuperCoach field */
+.scg{--h:44px;display:grid;grid-template-columns:1fr 31%;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#B8E46F 0%,#8DCB86 50%,#5BB2A6 100%)}
+.scf{padding:4px 5px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.scb{background:rgba(0,40,30,.10);padding:3px 4px 6px;display:flex;flex-direction:column;gap:3px}
+.scbh{font-weight:800;font-size:calc(var(--h)*.28);color:#24443A;padding:1px 2px;display:flex;justify-content:space-between;align-items:baseline}.scbh span{font-size:.75em;opacity:.7}
+.scp{background:#0B8F3C;color:#fff;font-weight:800;font-size:calc(var(--h)*.22);line-height:1;padding:calc(var(--h)*.07) 0;border-radius:6px;width:46%;text-align:center;margin-top:2px}
+.scr{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.scc{width:calc(50% - 2px);height:var(--h);border:0;padding:0;border-radius:6px;overflow:hidden;background:#E9F4E4;font:inherit;color:#10261C;display:flex;flex-direction:column;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.18);cursor:pointer}
+.scb .scc{width:100%}
+.scc .h{background:#111;color:#fff;height:38%;display:flex;align-items:center;gap:3px;padding:0 4px;min-width:0}
+.scc .h b{flex:1;min-width:0;font-size:calc(var(--h)*.24);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scc .h i{font-style:normal;font-weight:800;font-size:calc(var(--h)*.17);border-radius:3px;padding:0 3px;line-height:1.3;flex:none}
+.scc .h .rl{background:#fff;color:#10261C}
+.scc.cap .h{background:#F0A02C}.scc.vc .h{background:#1E73C8}.scc.res .h{background:#7B2CBF}
+.scc.cap{background:#FDF3E2}.scc.res{background:#F1E8FA}
+.scc .b{flex:1;display:flex;align-items:center;gap:3px;padding:0 4px 0 2px;min-width:0}
+.scc .cl{width:calc(var(--h)*.42);height:calc(var(--h)*.42);border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.scc .l{flex:1;min-width:0;display:flex;flex-direction:column;font-size:calc(var(--h)*.19);line-height:1.12;white-space:nowrap;overflow:hidden}
+.scc .l span{overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.scc em{font-style:normal;font-weight:800;margin-left:1px}.scc em.u{color:#3FA34D}.scc em.d{color:#D7262E}
+.scc .r{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}.scc .r b{font-size:calc(var(--h)*.3);font-weight:800}.scc .r span{font-size:calc(var(--h)*.18)}
+.scc.empty{background:rgba(255,255,255,.45);box-shadow:none;border:1.5px dashed rgba(16,38,28,.35)}.scc.empty .h{background:rgba(16,38,28,.55)}.scc.empty .l{opacity:.6}
+.sck{margin-top:auto;font-size:calc(var(--h)*.17);font-weight:700;color:#24443A;display:flex;align-items:center;gap:3px;padding:0 2px}.sck .kr{width:9px;height:9px;border-radius:2px;background:#7B2CBF}
+.scb .scc .l{font-size:calc(var(--h)*.18);justify-content:center}
+@media (min-width:768px){.scg{grid-template-columns:1fr 26%}.scf{padding:8px 40px}.scc{max-width:240px}.scb .scc{max-width:none}}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
  .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
@@ -371,6 +396,17 @@ if(alt)out.push({slot:x.id,out:p,in:alt,why:f[0]==="OUT"?(p.health.line):f[0]===
 return out.slice(0,4);}
 function avSvg(c,empty){return empty?`<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#E3E8E2"/><circle cx="20" cy="15" r="7.5" fill="#C9D1CA"/><path d="M4 42c1-10 8-14 16-14s15 4 16 14z" fill="#C9D1CA"/><path d="M20 12v14M13 19h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`
 :`<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#F3F5F0"/><circle cx="20" cy="15" r="7.5" fill="#55655B"/><path d="M4 42c1-10 8-14 16-14s15 4 16 14z" fill="${c[1]}"/><path d="M15 28.5l5 7 5-7" fill="${c[2]}"/></svg>`;}
+// SuperCoach field: position pills, card per player (name bar, club, price trend, score/avg), bench column on the right
+const SC_GROUPS=[["Hooker","HOK"],["Front Rowers","FRF"],["2nd Row Forwards","2RF"],["Halfback","HFB"],["5/8","5/8"],["Wings/Centres","CTW"],["Fullback","FLB"],["Flex","FLEX"]];
+function scField(T,S,R,flag){const ini=(p)=>{const w=(p.full_name||p.name).split(" ");return (w.length>1?w[0][0]+". ":"")+w.slice(-1)[0];};
+const card=(x,b)=>{const p=byId(T.s[x.id]);const cls=(b&&R.has(x.id)?" res":"")+(b?" bn":"");
+if(!p)return `<button class="scc empty${cls}" data-slot="${x.id}"><span class="h"><b>+ ${x.lab}</b></span><span class="b"><span class="l">Add player</span></span></button>`;
+const c=CLUB[p.team]||["","#B9C5BC","#8A978E"];const f=flag(p);const up=p.avg_3g>=(p.break_even||0);
+const role=T.c===p.player_id?" cap":T.v===p.player_id?" vc":"";
+return `<button class="scc${cls}${role}" data-slot="${x.id}"><span class="h"><b>${E(ini(p))}</b>${role?`<i class="rl">${role===" cap"?"C":"V"}</i>`:""}${f?`<i class="fg" style="background:${f[1]}">${f[0]}</i>`:""}</span><span class="b"><i class="cl" style="background:linear-gradient(135deg,${c[1]} 52%,${c[2]} 52%)"></i><span class="l"><span>${E(p.team)}${b?` | ${x.lab}`:""}</span><span>${k(p.current_price)}<em class="${up?"u":"d"}">${up?"▲":"▼"}</em></span></span><span class="r"><b>${Math.round(p.avg_3g)}</b><span>${(+p.avg_score||0).toFixed(1)}</span></span></span></button>`;};
+const field=SC_GROUPS.map(([nm,lab])=>`<div class="scp">${nm}</div><div class="scr">${S.filter((x)=>!x.bench&&x.lab===lab).map((x)=>card(x)).join("")}</div>`).join("");
+const B=S.filter((x)=>x.bench);const nB=B.filter((x)=>T.s[x.id]).length;
+return `<div class="scg"><div class="scf">${field}</div><div class="scb"><div class="scbh">Bench <span>${nB}/${B.length}</span></div>${B.map((x)=>card(x,1)).join("")}<div class="sck"><i class="kr"></i>Scores</div></div></div>`;}
 function team(){const T=loadTeam();const F=FORMATS[st.game];const S=slots();const total=S.reduce((a,x)=>a+((byId(T.s[x.id])||{}).current_price||0),0);
 const filled=S.filter((x)=>T.s[x.id]).length;const rate=rateTeam(T);const sug=suggestions(T);const nT=(T.trades||[]).length;
 const left=T.cap?T.cap*1000-total:null;const R=new Set(resIds(T));const sur=(p)=>(p.full_name||p.name).split(" ").slice(-1)[0];const ini=(p)=>{const w=(p.full_name||p.name).split(" ");return (w.length>1?w[0][0]+". ":"")+w.slice(-1)[0];};
@@ -387,6 +423,11 @@ const scoreS=S.filter((x)=>x.bench&&R.has(x.id)),restS=S.filter((x)=>x.bench&&!R
 const restNames=restS.map((x)=>{const p=byId(T.s[x.id]);return p?E(sur(p)):`<span style="opacity:.5">${x.lab}</span>`;}).join(", ");
 const byes=MU&&MU.byes2027&&filled?BYE_ROUNDS.map((r)=>{const play=byePlay(T,r);const c=play>=15?"#16803C":play>=13?"#A16207":"#C0262D";return `<span class="bye" style="color:${c};border-color:${c}">R${r} <b>${play}</b></span>`;}).join(""):"";
 const tl=tradeLimit(ROUND_NOW);
+const fanField=()=>`<div class="ground"><div class="pitch ${st.game}">${F.lines.map(([lab])=>`<div class="line"><span class="lt">${lab}</span><div class="ln">${S.filter((x)=>x.lab===lab&&!x.bench).map((x)=>spot(x)).join("")}</div></div>`).join("")}</div>
+<div class="dugout"><div class="band">BENCH (${benchN}/${S.length-F.lines.reduce((a,l)=>a+l[2],0)})</div>
+<div class="dh"><i class="mk in">✓</i> ${F.scoreLab} · <span>${F.openBench?"SCORE (14–17)":"SCORE · best 17 of 18"}</span></div><div class="ints">${scoreS.map((x,i)=>spot(x,{tag,mark:"in",n:i+1})).join("")}</div>
+<button class="emgbar${st.emg?" on":""}" data-emg="1" aria-expanded="${!!st.emg}"><i class="mk em">–</i><b>${F.restLab}</b><span>${restNames}</span><i class="ch">▾</i></button>
+<div class="dh dh2"><i class="mk em">–</i> ${F.restLab} · <span>${F.openBench?"COVER (18–21)":"NO SCORE"}</span></div><div class="emgs${st.emg?" open":""}">${restS.map((x,i)=>spot(x,{tag,mark:"em",n:scoreS.length+i+1})).join("")}</div></div></div>`;
 let h=`<section class="sec cockpit"><div class="strip">
 <div class="s1"><span class="rt"><b class="num big">${rate==null?"–":rate}</b><span class="of">/10</span><span class="wd">${rate==null?"":rate>=8?"💪":rate>=6?"👍":"🔧"}</span></span>
 <span class="stt"><small>TRADES</small><b>${tl==null?"UNL":`${tradesLeft(nT,ROUND_NOW)}`}${nT?`<button data-undo="1" class="undo" aria-label="Undo last trade">↶</button>`:""}</b></span>
@@ -398,11 +439,7 @@ ${st.opt?`<div class="opts"><button data-shareteam="1">↗ Share</button><button
 ${st.tip==="SCW"?`<div class="tipbox">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.</div>`:""}
 ${st.tip==="BYES"?`<div class="tipbox">2027 Origin bye rounds: how many of your ${F.squad} can score (max ${F.scoreN}). Under 13 (red) costs 1 to 1.5 off your rating.</div>`:""}
 ${st.swOpen&&sug.length?`<div class="sug">${sug.map((g)=>`<button class="card" data-sugslot="${g.slot}" data-sugin="${g.in.player_id}" style="flex-direction:row;align-items:center;padding:8px 10px;gap:8px"><span style="flex:1;min-width:0;font-size:13px;font-weight:700"><span style="color:#C0262D">${E(sur(g.out))}</span> → <span style="color:#16803C">${E(sur(g.in))}</span></span><span class="num" style="font-size:18px;font-weight:800;color:${g.in.avg_3g>=g.out.avg_3g?"#16803C":"#5B6B62"}">${g.in.avg_3g>=g.out.avg_3g?"+":""}${Math.round(g.in.avg_3g-g.out.avg_3g)}</span></button>`).join("")}</div>`:""}
-<div class="ground"><div class="pitch ${st.game}">${F.lines.map(([lab])=>`<div class="line"><span class="lt">${lab}</span><div class="ln">${S.filter((x)=>x.lab===lab&&!x.bench).map((x)=>spot(x)).join("")}</div></div>`).join("")}</div>
-<div class="dugout"><div class="band">BENCH (${benchN}/${S.length-F.lines.reduce((a,l)=>a+l[2],0)})</div>
-<div class="dh"><i class="mk in">✓</i> ${F.scoreLab} · <span>${F.openBench?"SCORE (14–17)":"SCORE · best 17 of 18"}</span></div><div class="ints">${scoreS.map((x,i)=>spot(x,{tag,mark:"in",n:i+1})).join("")}</div>
-<button class="emgbar${st.emg?" on":""}" data-emg="1" aria-expanded="${!!st.emg}"><i class="mk em">–</i><b>${F.restLab}</b><span>${restNames}</span><i class="ch">▾</i></button>
-<div class="dh dh2"><i class="mk em">–</i> ${F.restLab} · <span>${F.openBench?"COVER (18–21)":"NO SCORE"}</span></div><div class="emgs${st.emg?" open":""}">${restS.map((x,i)=>spot(x,{tag,mark:"em",n:scoreS.length+i+1})).join("")}</div></div></div></section>`;
+${st.game==="supercoach"?scField(T,S,R,flagOf):fanField()}</section>`;
 return h;}
 
 function picker(){const T=loadTeam();const x=slots().find((y)=>y.id===st.pick);if(!x)return"";const cur=byId(T.s[x.id]);const used=new Set(Object.values(T.s));
@@ -642,7 +679,8 @@ sh.addEventListener("touchend",end,{passive:true});sh.addEventListener("touchcan
 if(bg)bg.addEventListener("touchmove",(e)=>{if(e.target===bg)e.preventDefault();},{passive:false});}
 
 // grow the field to fill the screen: biggest avatars that still leave no scroll (bench drawer ignored)
-function fitField(){const pt=document.querySelector(".cockpit .pitch");if(!pt)return;const dg=document.querySelector(".dugout");const wide=innerWidth>=768;const sc=st.game==="supercoach";
+function fitField(){const g=document.querySelector(".scg");if(g){let h=innerWidth>=768?64:60;g.style.setProperty("--h",h+"px");while(h>26&&document.documentElement.scrollHeight>innerHeight+1){h-=1;g.style.setProperty("--h",h+"px");}return;}
+const pt=document.querySelector(".cockpit .pitch");if(!pt)return;const dg=document.querySelector(".dugout");const wide=innerWidth>=768;const sc=st.game==="supercoach";
 const em=document.querySelector(".emgs.open");if(em)em.style.display="none";
 let a=wide?(sc?52:64):(sc?46:58);const min=sc?24:28;
 const put=(v)=>{pt.style.setProperty("--av",v+"px");if(dg)dg.style.setProperty("--av",Math.round(v*(wide?.75:.82))+"px");};

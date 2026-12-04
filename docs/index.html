@@ -266,7 +266,7 @@ function mrow(p,val,lab){const s=SYM[p.sym||"NONE"];return `<button class="card"
 const secH=(t,sub)=>`<div class="sechead"><h2 class="num">${t}</h2><span>${sub}</span></div>`;
 const avail=(p)=>!(p.move&&p.move.leaves);
 function review26(P){const reg=P.filter((p)=>p.matches>=10);let h="";
-const caps=DATA.filter((p)=>p.cap).sort((a,b)=>a.cap-b.cap);
+const caps=P.filter((p)=>p.cap).sort((a,b)=>a.cap-b.cap);
 if(caps[0])h+=`<button class="cap" data-open="${caps[0].player_id}"><small>2026 CAPTAIN OF THE YEAR · HIGHEST FLOOR</small><b class="num" style="font-size:26px">${E(caps[0].full_name||caps[0].name)}</b><span style="font-size:12px;font-weight:600">Averaged ${Math.round(caps[0].avg_score)} and never dropped below ${caps[0].min_5g} in his last 5</span></button>`;
 const byPos=["HOK","MID","EDG","HLF","CTR","WFB"].map((g)=>reg.filter((p)=>p.positions[0]===g).sort((a,b)=>b.avg_score-a.avg_score)[0]).filter(Boolean);
 h+=`<section class="sec">${secH("TOP SCORER BY POSITION","10+ games")}${byPos.map((p)=>mrow(p,Math.round(p.avg_score),p.positions[0]+" AVG")).join("")}</section>`;
@@ -296,6 +296,9 @@ for(const x of slots()){if(T.s[x.id])continue;
   const p=x.bench?pool.filter((q)=>(est27(q)||q.current_price)<=380000&&q.mins_3g>=45).sort((a,b)=>b.avg_3g-a.avg_3g)[0]:pool.filter((q)=>q.matches>=8).sort((a,b)=>b.avg_score-a.avg_score)[0];
   if(p){T.s[x.id]=p.player_id;used.add(p.player_id);n++;}}
 saveTeam(T);return n;}
+function clubRow(){const L=[["","ALL CLUBS"]].concat(Object.keys(CLUB).map((c)=>[c,CLUB[c][0]]));
+return `<div class="chips" style="margin-top:8px">${L.map((c)=>{const on=st.club===c[0];const C=CLUB[c[0]];
+return `<button class="chip" aria-pressed="${on}" style="display:inline-flex;align-items:center;gap:6px;${C?`background:${C[1]};color:${C[3]};border:${on?"3px solid #F5B700":"1px solid rgba(255,255,255,.35)"}`:`background:${on?"#F5B700":"#fff"};border-color:${on?"#F5B700":"#fff"}`}" data-club="${c[0]}">${C?`<i style="width:6px;height:18px;border-radius:2px;background:${C[2]}"></i>`:""}${c[1]}</button>`;}).join("")}</div>`;}
 function engine(){
 const P=pool(),fit=P.filter((p)=>p.casualty_status==="FIT"&&!(p.move&&p.move.leaves));
 const pick=(sym,key,n)=>fit.filter((p)=>p.sym===sym&&p.matches>=3).sort((a,b)=>b[key]-a[key]).slice(0,n);
@@ -304,9 +307,7 @@ let h="";
 if(st.view==="2027"&&!st.q&&!st.wOnly){h+=prep27(P);}
 else if(st.view==="2026"&&!st.q&&!st.wOnly){h+=review26(P);
 }else{
-const clubs=[["","ALL CLUBS"]].concat(Object.keys(CLUB).filter((c)=>c!=="PER").map((c)=>[c,CLUB[c][0]]));
 h+=`<div class="sorts">${[["avg_score","Average"],["cash_spread","Cash gain"],["min_5g","Floor"]].map((s)=>`<button class="${st.sort===s[0]?"on":""}" data-sort="${s[0]}">${s[1]}</button>`).join("")}</div>
-<div class="chips" style="margin-top:0">${clubs.map((c)=>`<button class="chip" style="border-color:${st.club===c[0]?"#0B5D3B":"#E3E8E2"};${c[0]?`background:${CLUB[c[0]][1]};color:${CLUB[c[0]][3]}`:""}" data-club="${c[0]}">${c[1]}</button>`).join("")}</div>
 <div class="sec list">${P.slice().sort((a,b)=>(b[st.sort]-a[st.sort])||(b.avg_score-a.avg_score)).slice(0,80).map(row).join("")||`<p class="note">No players match.</p>`}</div>`;}
 return h;}
 function matchups(){if(!MU)return `<p class="note">Loading matchups…</p>`;
@@ -382,6 +383,7 @@ if(st.tab!==lastTab||st.view!==lastView){[...document.querySelectorAll("main > *
   if(lastTab!==null)swapIcon(document.querySelector("nav button.on svg"));}
 if(st.fx){const {pulse:pk,swap:sk}=st.fx;st.fx=null;
   if(pk)document.querySelectorAll(pk).forEach(pulse);if(sk)document.querySelectorAll(sk).forEach(swapIcon);}
+const cc=document.querySelector('[data-club][aria-pressed="true"]');if(cc&&cc.dataset.club)cc.scrollIntoView({block:"nearest",inline:"center"});
 lastOv=ov;lastTab=st.tab;lastView=st.view;bindDrag(sh);}
 function closeOverlay(next){const bg=document.querySelector(".sheetbg"),sh=bg&&bg.querySelector(".sheet"),wrap=document.querySelector(".stagewrap");
 if(!sh||RM){return set(next);}
@@ -404,7 +406,7 @@ if(t==="engine"){const any=st.pos!=="ALL"||st.max||st.club||st.wOnly||st.q;
 head+=`<div class="tabs" style="grid-template-columns:repeat(3,1fr)"><button class="${st.view==="2027"?"on":""}" data-view="2027">2027 prep</button><button class="${st.view==="2026"?"on":""}" data-view="2026">2026 season</button><button class="${st.view==="all"?"on":""}" data-view="all">All players</button></div>
 <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6B62" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search first or last name, club, position" value="${E(st.q)}" autocomplete="off"></label>
 <div class="chips"><button class="chip ${st.wOnly?"on":""}" data-wonly="1">Watchlist ${st.watch.length}</button>${any?`<button class="chip clear" data-clear="1">Clear all</button>`:""}
-${POS.map((p)=>`<button class="chip ${st.pos===p?"on":""}" data-pos="${p}">${p==="ALL"?"All":p}</button>`).join("")}${PRICE.map((x)=>`<button class="chip ${st.max===x[1]?"on":""}" data-max="${x[1]}">${x[0]}</button>`).join("")}</div>`;}
+${POS.map((p)=>`<button class="chip ${st.pos===p?"on":""}" data-pos="${p}">${p==="ALL"?"All":p}</button>`).join("")}${PRICE.map((x)=>`<button class="chip ${st.max===x[1]?"on":""}" data-max="${x[1]}">${x[0]}</button>`).join("")}</div>${clubRow()}`;}
 head+=`</header>`;
 const body=t==="engine"?(st.game==="supercoach"?`<div class="box" style="background:#FDF1C7;border-color:#F5D77A"><span class="note2" style="color:#6B4E00"><b>SuperCoach numbers aren't loaded yet.</b> Calls below use NRL Fantasy prices and scores. SuperCoach scores differently, so treat them as a guide.</span></div>`:"")+engine():t==="team"?team():t==="matchups"?matchups():ask();
 const nav=`<nav>${[["team","My Team","M12 3l8 4v5c0 5-4 8-8 9c-4-1-8-4-8-9V7z"],["engine","Engine","M4 20V10M10 20V4M16 20v-7M22 20H2"],["matchups","Matchups","M4 6h16M4 12h10M4 18h6"],["ask","Ask","M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"]].map((n)=>`<button class="${t===n[0]?"on":""}" data-tab="${n[0]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${n[2]}"/></svg>${n[1]}</button>`).join("")}</nav>`;

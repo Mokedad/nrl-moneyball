@@ -309,7 +309,26 @@ function prep27(P){const A=P.filter((p)=>avail(p)&&p.casualty_status==="FIT");le
 {const T=loadTeam();const S=slots();const filled=S.filter((x)=>T.s[x.id]).length,left=S.length-filled;
 if(filled===0)h+=`<div class="box" style="background:#10261C;border:0;color:#fff;flex-direction:row;align-items:center;gap:12px"><div style="flex:1;min-width:0"><b class="num" style="font-size:20px;color:#F5B700">START YOUR 2027 TEAM</b><div style="font-size:12px;opacity:.85">Prices are estimates until official ones drop.</div></div>
 <button class="btn" data-autofill="1" style="flex:none;background:#F5B700;color:#10261C;border:0;padding:0 14px">Auto-fill</button></div>`;
-else if(left>0)h+=`<button class="pill" data-autofill="1" style="align-self:flex-start;height:36px;padding:0 14px;background:#FFF4CC;color:#6B4E00">${left} empty spot${left>1?"s":""} in My Team · fill them</button>`;}}
+else if(left>0)h+=`<button class="pill" data-autofill="1" style="align-self:flex-start;height:36px;padding:0 14px;background:#FFF4CC;color:#6B4E00">${left} empty spot${left>1?"s":""} in My Team · fill them</button>`;}
+const must=[];for(const [g,n] of [["HOK",1],["MID",2],["EDG",1],["HLF",1],["CTR",1],["WFB",1]])must.push(...A.filter((p)=>p.positions.indexOf(g)>-1&&p.matches>=8&&must.indexOf(p)<0).sort((a,b)=>b.avg_score-a.avg_score).slice(0,n));
+h+=`<section class="sec">${secH("MUST-HAVES","best average at each position")}${must.map((p)=>mrow(p,k(est27(p)||p.current_price),"EST. 2027")).join("")}</section>`;
+const cows=A.filter((p)=>(est27(p)||p.current_price)<=380000&&p.mins_3g>=45&&p.matches>=3).sort((a,b)=>(b.coach_call==="rising")-(a.coach_call==="rising")||b.avg_3g-a.avg_3g).slice(0,6);
+h+=`<section class="sec">${secH("CASH COWS TO WATCH","cheap, playing big minutes")}${cows.map((p)=>mrow(p,Math.round(p.avg_3g),p.coach_call==="rising"?"L3 · MINS UP":"LAST 3")).join("")}</section>`;
+const nc=A.filter((p)=>p.move&&!p.move.leaves&&p.matches>=5).sort((a,b)=>b.avg_score-a.avg_score).slice(0,6);
+if(nc.length)h+=`<section class="sec">${secH("NEW CLUBS","role may change: wait 3 rounds?")}${nc.map((p)=>mrow(p,Math.round(p.avg_score),(CLUB[p.move.from]||[p.move.from])[0]+" →")).join("")}</section>`;
+const dpp=A.filter((p)=>p.positions.length>1&&p.matches>=8).sort((a,b)=>b.avg_score-a.avg_score).slice(0,5);
+h+=`<section class="sec">${secH("DUAL-POSITION FLEX","cover two lines on your bench")}${dpp.map((p)=>mrow(p,Math.round(p.avg_score),p.positions.join("/"))).join("")}</section>`;
+const opt=P.filter((p)=>p.option);if(opt.length)h+=`<section class="sec">${secH("CONTRACT NOT CONFIRMED","check before you pick")}${opt.map((p)=>mrow(p,Math.round(p.avg_score),p.option.toUpperCase())).join("")}</section>`;
+return h;}
+function autofill(){const T=loadTeam();const used=new Set(Object.values(T.s));const A=DATA.filter((p)=>avail(p)&&p.casualty_status==="FIT"&&p.matches>=3&&!used.has(p.player_id));let n=0;
+for(const x of slots()){if(T.s[x.id])continue;
+  const pool=A.filter((p)=>!used.has(p.player_id)&&fits(p,x));
+  const p=x.bench?pool.filter((q)=>(est27(q)||q.current_price)<=380000&&q.mins_3g>=45).sort((a,b)=>b.avg_3g-a.avg_3g)[0]:pool.filter((q)=>q.matches>=8).sort((a,b)=>b.avg_score-a.avg_score)[0];
+  if(p){T.s[x.id]=p.player_id;used.add(p.player_id);n++;}}
+saveTeam(T);return n;}
+function clubRow(){const L=[["",st.clubs.length?`ALL CLUBS · ${st.clubs.length} picked`:"ALL CLUBS"]].concat(Object.keys(CLUB).sort((a,b)=>(st.clubs.indexOf(b)>-1)-(st.clubs.indexOf(a)>-1)).map((c)=>[c,CLUB[c][0]]));
+return `<div class="chips" style="margin-top:8px">${L.map((c)=>{const on=c[0]?st.clubs.indexOf(c[0])>-1:!st.clubs.length;const C=CLUB[c[0]];
+return `<button class="chip" aria-pressed="${on}" style="display:inline-flex;align-items:center;gap:6px;${C?`background:${C[1]};color:${C[3]};border:${on?"3px solid #F5B700":"1px solid rgba(255,255,255,.35)"}`:`background:${on?"#F5B700":"#fff"};border-color:${on?"#F5B700":"#fff"}`}" data-club="${c[0]}">${C?`<i style="width:6px;height:18px;border-radius:2px;background:${C[2]}"></i>`:""}${c[1]}</button>`;}).join("")}</div>`;}
 function fcount(){return (st.pos!=="ALL"?1:0)+(st.max?1:0)+st.clubs.length+(st.wOnly?1:0);}
 function engineCtrl(){const n=fcount();
 const pills=[];if(st.wOnly)pills.push(["wonly","★ Watchlist"]);if(st.pos!=="ALL")pills.push(["pos",st.pos]);if(st.max)pills.push(["max","Under "+k(st.max)]);

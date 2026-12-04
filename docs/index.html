@@ -291,6 +291,17 @@ header [data-mu].help{font-size:12px!important;letter-spacing:0!important}
 .scf{background:linear-gradient(180deg,#B8E46F 0%,#8DCB86 50%,#5BB2A6 100%);border-radius:12px}
 .scb{background:linear-gradient(180deg,#A6D46A 0%,#7DB97C 50%,#4E9E93 100%);border-radius:12px}
 .scb .scc{width:88%;min-width:0}
+
+/* SuperCoach: rows per position group, bench cards beside their group, spaced like the official app */
+.scg{display:grid;grid-template-columns:1fr 6px 32%;gap:0;background:linear-gradient(180deg,#B8E46F 0%,#8DCB86 50%,#5BB2A6 100%);border-radius:12px;overflow:hidden}
+.scf,.scb{display:none}
+.scfc{display:flex;flex-direction:column;align-items:center;gap:calc(var(--h)*.1);padding:calc(var(--h)*.14) 4px calc(var(--h)*.12)}
+.scgap{background:#F3F5F0}
+.scbc{background:rgba(0,40,30,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--h)*.1);padding:calc(var(--h)*.14) 0 calc(var(--h)*.12)}
+.scbc .scbh{align-self:stretch;padding:0 6px}
+.scbc .scc{width:88%}
+.scr{gap:calc(var(--h)*.1) 6px}
+.scp{margin-top:0}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
  .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
@@ -450,9 +461,11 @@ if(!p)return `<button class="scc empty${cls}" data-slot="${x.id}"><span class="h
 const c=CLUB[p.team]||["","#B9C5BC","#8A978E"];const f=flag(p);const up=p.avg_3g>=(p.break_even||0);
 const role=T.c===p.player_id?" cap":T.v===p.player_id?" vc":"";
 return `<button class="scc${cls}${role}" data-slot="${x.id}"><span class="h"><b>${E(ini(p))}</b>${role?`<i class="rl">${role===" cap"?"C":"V"}</i>`:""}${f?`<i class="fg" style="background:${f[1]}">${f[0]}</i>`:""}</span><span class="b"><i class="cl" style="background:linear-gradient(135deg,${c[1]} 52%,${c[2]} 52%)"></i><span class="l"><span>${E(p.team)}${b?` | ${x.lab}`:""}</span><span>${k(p.current_price)}<em class="${up?"u":"d"}">${up?"▲":"▼"}</em></span></span><span class="r"><b>${Math.round(p.avg_3g)}</b><span>${(+p.avg_score||0).toFixed(1)}</span></span></span></button>`;};
-const field=SC_GROUPS.map(([nm,lab])=>`<div class="scp">${nm}</div><div class="scr">${S.filter((x)=>!x.bench&&x.lab===lab).map((x)=>card(x)).join("")}</div>`).join("");
+// one row per position group: field cards on the left, that group's bench cards beside them (like the official app)
 const B=S.filter((x)=>x.bench);const nB=B.filter((x)=>T.s[x.id]).length;
-return `<div class="scg"><div class="scf">${field}</div><div class="scb"><div class="scbh">Bench <span>${nB}/${B.length}</span></div>${B.map((x)=>card(x,1)).join("")}<div class="sck"><i class="kr"></i>Scores</div></div></div>`;}
+const rows=SC_GROUPS.map(([nm,lab],gi)=>{const bn=B.filter((x)=>x.lab===lab);
+return `<div class="scfc"><div class="scp">${nm}</div><div class="scr">${S.filter((x)=>!x.bench&&x.lab===lab).map((x)=>card(x)).join("")}</div></div><i class="scgap"></i><div class="scbc">${gi===0?`<div class="scbh">Bench <span>${nB}/${B.length}</span></div>`:""}${bn.map((x)=>card(x,1)).join("")}</div>`;}).join("");
+return `<div class="scg">${rows}</div>`;}
 function team(){const T=loadTeam();const F=FORMATS[st.game];const S=slots();const total=S.reduce((a,x)=>a+((byId(T.s[x.id])||{}).current_price||0),0);
 const filled=S.filter((x)=>T.s[x.id]).length;const rate=rateTeam(T);const sug=suggestions(T);const nT=(T.trades||[]).length;
 const left=T.cap?T.cap*1000-total:null;const R=new Set(resIds(T));const sur=(p)=>(p.full_name||p.name).split(" ").slice(-1)[0];const ini=(p)=>{const w=(p.full_name||p.name).split(" ");return (w.length>1?w[0][0]+". ":"")+w.slice(-1)[0];};

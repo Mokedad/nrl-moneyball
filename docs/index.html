@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Moneyball · NRL Fantasy Engine</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B5D3B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Moneyball">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0B5D3B">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -317,6 +325,9 @@ header [data-mu].help{font-size:12px!important;letter-spacing:0!important}
 @keyframes swl{from{transform:translateX(28px);opacity:.35}to{transform:none;opacity:1}}
 @keyframes swr{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}
 main.swl{animation:swl .22s ease-out}main.swr{animation:swr .22s ease-out}
+
+.opts .saved{grid-column:1/-1;font-size:11px;font-weight:700;color:#9BE3B5;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.opts .saved button{height:auto;background:none;border:0;padding:0;color:#F5B700;font:800 11px Inter,sans-serif;text-decoration:underline}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
  .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
@@ -380,6 +391,19 @@ let DATA=[],MU=null;
 let st={view:"2027",tab:"team",pos:"ALL",max:0,clubs:[],q:"",wOnly:false,sort:"avg_score",sel:null,stats:false,legend:false,convo:[],watch:[],game:"fantasy",pick:null,pq:""};
 try{const c=JSON.parse(localStorage.getItem("mb-clubs")||"[]");if(Array.isArray(c))st.clubs=c.filter((x)=>CLUB[x]);}catch(e){}
 try{const g=localStorage.getItem("mb-game");if(g==="supercoach")st.game=g;}catch(e){}
+// Teams live in this browser's storage (mb-team-fantasy / mb-team-supercoach). Ask the browser to keep it
+// (Safari can clear site data after 7 days unused unless the app is on the Home Screen).
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+// Team backup links: #t=<base64 JSON> restores a team on any phone or browser
+const enc=(o)=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=(t)=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))));
+function teamLink(){const T=loadTeam();const o={g:st.game,s:T.s,c:T.c,v:T.v,cap:T.cap,res:T.res||[]};return location.origin+location.pathname+"#t="+enc(o);}
+(function(){const m=/[#&]t=([\w-]+)/.exec(location.hash);if(!m)return;try{const o=dec(m[1]);const g=o.g==="supercoach"?"supercoach":"fantasy";
+const k="mb-team-"+g;let cur=null;try{cur=JSON.parse(localStorage.getItem(k)||"null");}catch(e){}
+const has=cur&&cur.s&&Object.keys(cur.s).length;
+if(!has||confirm("Load the team from this link? It replaces the "+(g==="fantasy"?"NRL Fantasy":"SuperCoach")+" team saved on this device.")){
+localStorage.setItem(k,JSON.stringify({s:o.s||{},c:o.c||null,v:o.v||null,cap:o.cap||"",res:o.res||[],trades:[],v2:1}));localStorage.setItem("mb-game",g);st.game=g;}}catch(e){}
+history.replaceState(null,"",location.pathname+location.search);})();
 try{const w=JSON.parse(localStorage.getItem("mb-watch")||"[]");if(Array.isArray(w))st.watch=w;}catch(e){}
 function set(o){Object.assign(st,o);render();}
 const icon=(s,sz)=>`<span class="ic" style="background:${s.t};width:${sz||40}px;height:${sz||40}px"><svg width="${(sz||40)*.5}" height="${(sz||40)*.5}" viewBox="0 0 24 24" fill="none" stroke="${s.c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${s.d1}"/>${s.d2?`<path d="${s.d2}"/>`:""}</svg></span>`;
@@ -509,7 +533,7 @@ let h=`<section class="sec cockpit"><div class="strip">
 <span class="stt"><small>VALUE</small><b>${k(total)}</b></span></div>
 <div class="s2"><div class="sc">${byes}${byes?`<button class="info" data-tip="BYES" aria-label="What are bye rounds?">i</button>`:""}${filled<S.length?`<button class="mini go" data-autofill="1">🚀 ${S.length-filled}</button>`:""}${sug.length?`<button class="mini sw${st.swOpen?" on":""}" data-swopen="1">🔁 ${sug.length}</button>`:""}${st.game==="supercoach"?`<button class="mini warn" data-tip="SCW" aria-label="SuperCoach data note">⚠️</button>`:""}</div>
 <button class="optb${st.opt?" on":""}" data-opt="1" aria-expanded="${!!st.opt}">OPTIONS <i>▾</i></button></div>
-${st.opt?`<div class="opts"><button data-shareteam="1">↗ Share</button><button data-copyteam="1">⧉ Copy</button><button data-clearteam="1" class="${st.clearArm?"arm":""}">${st.clearArm?"Sure? Clear":"✕ Clear"}</button></div>`:""}</div>
+${st.opt?`<div class="opts"><span class="saved">✓ Saved on this device · <button data-teamlink="1">🔗 Back up as a link</button></span><button data-shareteam="1">↗ Share</button><button data-copyteam="1">⧉ Copy</button><button data-clearteam="1" class="${st.clearArm?"arm":""}">${st.clearArm?"Sure? Clear":"✕ Clear"}</button></div>`:""}</div>
 ${st.tip==="SCW"?`<div class="tipbox">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.</div>`:""}
 ${st.tip==="BYES"?`<div class="tipbox">2027 Origin bye rounds: how many of your ${F.squad} can score (max ${F.scoreN}). Under 13 (red) costs 1 to 1.5 off your rating.</div>`:""}
 ${st.swOpen&&sug.length?`<div class="sug">${sug.map((g)=>`<button class="card" data-sugslot="${g.slot}" data-sugin="${g.in.player_id}" style="flex-direction:row;align-items:center;padding:8px 10px;gap:8px"><span style="flex:1;min-width:0;font-size:13px;font-weight:700"><span style="color:#C0262D">${E(sur(g.out))}</span> → <span style="color:#16803C">${E(sur(g.in))}</span></span><span class="num" style="font-size:18px;font-weight:800;color:${g.in.avg_3g>=g.out.avg_3g?"#16803C":"#5B6B62"}">${g.in.avg_3g>=g.out.avg_3g?"+":""}${Math.round(g.in.avg_3g-g.out.avg_3g)}</span></button>`).join("")}</div>`:""}
@@ -793,7 +817,7 @@ document.getElementById("app").innerHTML=`<div class="stagewrap${staged}">`+head
 document.body.classList.toggle("wide",st.tab==="team");afterRender(ov);fitField();
 document.body.style.overflow=st.sel||st.legend||st.pick||st.addFor||st.mu||st.filt||st.cmpA?"hidden":"";
 if(hadFocus||fid==="pq"){const q=document.getElementById(fid);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}}
-document.addEventListener("click",(e)=>{const b=e.target.closest("[data-capedit],[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
+document.addEventListener("click",(e)=>{const b=e.target.closest("[data-teamlink],[data-capedit],[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
 if(d.close!==undefined&&(e.target===b||b.classList.contains("x")))return closeOverlay(st.sel&&st.pick?{sel:null}:{sel:null,legend:false,stats:false,pick:null,pq:"",tradeIn:null,pAll:false,addFor:null,mu:false,filt:false,cmpA:null,cmpB:null});
 if(d.capedit){st.capEdit=true;render();const c=document.getElementById("capin");if(c){c.focus();c.select();}return;}
 if(d.emg)return set({emg:!st.emg});
@@ -832,6 +856,8 @@ if(d.swap){const T=loadTeam();const a=T.s[st.pick];T.s[st.pick]=T.s[d.swap];T.s[
 if(d.setc||d.setv){const T=loadTeam();const id=+(d.setc||d.setv);if(d.setc){T.c=id;if(T.v===id)T.v=null;}else{T.v=id;if(T.c===id)T.c=null;}saveTeam(T);const sl=st.pick;return closeOverlay({pick:null,fx:{pulse:`[data-slot="${sl}"]`,swap:`[data-slot="${sl}"] .cv`}});}
 if(d.remove){const T=loadTeam();const id=T.s[d.remove];delete T.s[d.remove];if(T.c===id)T.c=null;if(T.v===id)T.v=null;saveTeam(T);return set({pick:null});}
 if(d.clearteam){if(confirmClear()){st.clearArm=false;saveTeam({s:{},c:null,v:null,cap:loadTeam().cap});render();}return;}
+if(d.teamlink){const u=teamLink();if(navigator.share){navigator.share({title:"My Moneyball team (backup)",url:u}).catch(()=>{});return;}
+(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent="Link copied ✓";}).catch(()=>{prompt("Copy your team link:",u);});return;}
 if(d.copyteam||d.shareteam){const txt=teamText();
   if(d.shareteam&&navigator.share){navigator.share({title:"My "+FORMATS[st.game].name+" team",text:txt}).catch(()=>{});return;}
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="Copied ✓";st.fx=null;pulse(b);}).catch(()=>{b.textContent="Copy failed";});return;}

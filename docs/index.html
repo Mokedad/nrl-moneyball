@@ -149,47 +149,72 @@ header{padding:9px 14px 8px}.game button{min-height:30px}
 .box{padding:9px 11px}
 .cap-in{width:92px;height:34px;border-radius:8px;border:1px solid #DCE3DC;padding:0 8px;font:inherit;font-weight:700}
 
-/* My Team cockpit: one screen, no scroll */
+/* My Team cockpit: one screen, laid out like the official field */
 .cockpit{gap:6px}
-.strip{background:#10261C;color:#fff;border-radius:12px;padding:6px 8px 7px;display:flex;flex-direction:column;gap:5px}
-.strip .s1,.strip .s2{display:flex;align-items:center;gap:8px;min-width:0}
-.strip b.big{font-size:28px;line-height:.9;color:#F5B700}.strip .of{font-size:10px;font-weight:800;opacity:.7;margin-left:-6px}
-.strip .wd{font-size:14px;font-weight:800}.strip .kv{font-size:12px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.strip{background:#10261C;color:#fff;border-radius:12px;padding:6px 8px 6px;display:flex;flex-direction:column;gap:5px}
+.strip .s1{display:grid;grid-template-columns:auto 1fr 1fr 1fr;align-items:center;gap:4px}
+.strip .rt{display:flex;align-items:baseline;gap:2px;padding-right:6px;border-right:1px solid rgba(255,255,255,.18)}
+.strip b.big{font-size:28px;line-height:.9;color:#F5B700}.strip .of{font-size:10px;font-weight:800;opacity:.7}.strip .wd{font-size:13px;margin-left:2px}
+.stt{display:flex;flex-direction:column;align-items:center;line-height:1.1}.stt small{font-size:8.5px;font-weight:800;letter-spacing:.1em;opacity:.65}.stt b{font-size:15px;font-weight:800;display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
 .strip .undo{background:none;border:0;color:#F5B700;font:800 14px Inter,sans-serif;padding:0 2px}
-.strip .ics{margin-left:auto;display:flex;gap:4px}.strip .ics button{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:800 14px Inter,sans-serif;display:grid;place-items:center;padding:0}
-.strip .ics button.arm{background:#C0262D;border-color:#C0262D}
-.strip .s2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px}.strip .s2::-webkit-scrollbar{display:none}
+.strip .s2{display:flex;align-items:center;gap:6px;min-width:0}
+.strip .sc{flex:1;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none}.strip .sc::-webkit-scrollbar{display:none}
 .capl{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:800;letter-spacing:.06em;opacity:.9;flex:none}
-.strip .cap-in{width:54px;height:24px;border-radius:6px;border:0;text-align:center;font-weight:800;padding:0}
+.strip .cap-in{width:52px;height:24px;border-radius:6px;border:0;text-align:center;font-weight:800;padding:0}
 .strip .bye{font-size:11px;padding:2px 6px;background:transparent;flex:none;filter:brightness(1.6)}
 .strip .info{flex:none;margin:0;width:20px;height:20px;font-size:11px;border-color:rgba(255,255,255,.6);color:#fff}
 .mini{flex:none;height:24px;border-radius:999px;border:0;padding:0 8px;font:800 11px Inter,sans-serif;white-space:nowrap;display:inline-flex;align-items:center}
 .mini.go{background:#F5B700;color:#10261C}.mini.sw{background:rgba(255,255,255,.12);color:#fff}.mini.sw.on{background:#fff;color:#10261C}.mini.warn{background:#FDF1C7;color:#6B4E00}
+.optb{flex:none;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:800 10px Inter,sans-serif;letter-spacing:.08em;padding:0 7px;display:inline-flex;align-items:center;gap:4px}
+.optb i{font-style:normal;transition:transform .2s}.optb.on{background:#fff;color:#10261C}.optb.on i{transform:rotate(180deg)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.opts button{height:30px;border-radius:8px;border:0;background:rgba(255,255,255,.1);color:#fff;font:800 12px Inter,sans-serif}.opts button.arm{background:#C0262D}
 .ground{display:flex;flex-direction:column;gap:6px}
-.cockpit .pitch{padding:6px 6px;gap:4px;border-radius:12px}
-.cockpit .line{display:flex;align-items:center;gap:4px}.cockpit .line .lt{width:26px;flex:none;font-size:8.5px;letter-spacing:.04em;text-align:left;writing-mode:horizontal-tb}
-.cockpit .ln{flex:1;display:flex;justify-content:center;gap:4px;min-width:0}
-.cockpit .slot{flex:1;max-width:120px;width:auto;min-height:0;height:36px;border-radius:8px;flex-direction:row;align-items:stretch;gap:0;padding:0;overflow:visible;text-align:left}
-.cockpit .slot .jy{width:5px;flex:none;border-radius:8px 0 0 8px}
-.cockpit .slot .tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 5px;gap:1px}
-.cockpit .slot .nm{font-size:11.5px;text-align:left;line-height:1.1}.cockpit .slot .nm em{font-style:normal;font-size:8px;font-weight:800;color:#5B6B62;margin-right:3px;letter-spacing:.03em}
-.cockpit .slot .pr{font-size:9.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cockpit .slot .pr b{color:#10261C;font-weight:800}
-.cockpit .slot.empty{justify-content:center;align-items:center;font-size:11px;font-weight:800;color:#fff}
-.cockpit .slot .cv{top:-5px;left:-4px;width:16px;height:16px;font-size:9px}.cockpit .slot .cv.v{background:#fff;border:1.5px solid #10261C}
-.cockpit .slot .fl{top:-5px;right:-3px;min-width:16px;height:16px;font-size:8.5px;padding:0 4px}
-.dugout{background:#fff;border:1px solid #DCE3DC;border-radius:12px;padding:5px 6px;display:flex;flex-direction:column;gap:4px}
-.dh{font-size:9px;font-weight:800;letter-spacing:.1em;color:#10261C}.dh span{color:#5B6B62}.dh2{display:none}
-.ints,.emgs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.dugout .slot{max-width:none;background:#F3F5F0}.dugout .slot.empty{background:#fff;border:1.5px dashed #B9C5BC;color:#5B6B62}
+.cockpit .pitch{position:relative;background:none;padding:6px 0 7px;gap:2px;border-radius:0;--av:31px}
+.cockpit .pitch.supercoach{--av:25px;gap:0}
+.cockpit .pitch::before{content:"";position:absolute;top:0;bottom:0;left:20px;right:0;background:linear-gradient(180deg,#1F7A4C,#176B41);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);border-radius:12px}
+.cockpit .line{position:relative;display:flex;align-items:center}
+.cockpit .line .lt{width:20px;flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;letter-spacing:.08em;color:#8A978E;text-align:center}
+.cockpit .ln{flex:1;display:flex;justify-content:space-evenly;min-width:0;padding:0 14px}
+.pl{position:relative;flex:0 1 96px;min-width:0;background:none;border:0;padding:0;font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:#fff}
+.pl .av{width:var(--av,31px);height:var(--av,31px);border-radius:50%;overflow:hidden;border:2px solid #fff;display:block;box-shadow:0 1px 3px rgba(0,0,0,.25)}.pl .av svg{display:block;width:100%;height:100%}
+.pl .nm{font-size:11.5px;font-weight:800;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.pl .nm em{font-style:normal;font-size:8px;opacity:.75;margin-right:2px}
+.pl .pr{font-size:9.5px;font-weight:700;opacity:.85;line-height:1.1;white-space:nowrap}.pl .pr b{font-weight:800}
+.pl.empty .nm{opacity:.85;font-weight:700}
+.pl i{font-style:normal;position:absolute;display:grid;place-items:center;font-weight:800}
+.pl .cv{top:-2px;left:calc(50% - var(--av,31px)/2 - 9px);width:14px;height:14px;border-radius:3px;background:#E8743B;color:#fff;font-size:9px}.pl .cv.v{background:#4A90D9}
+.pl .st{top:-2px;left:calc(50% + var(--av,31px)/2 - 5px);min-width:14px;height:14px;border-radius:7px;border:1.5px solid;color:#fff;font-size:8.5px;padding:0 2px}.pl .st.tx{font-size:7.5px;padding:0 3px}
+.pl .mk{top:calc(var(--av,31px) - 11px);left:calc(50% + var(--av,31px)/2 - 7px);width:13px;height:13px;border-radius:50%;color:#fff;font-size:9px;border:1.5px solid #fff}
+.mk.in{background:#2EAD4B}.mk.em{background:#C2418C}
+.dh .mk,.emgbar .mk{position:static;display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;color:#fff;font-size:9px;font-style:normal;font-weight:800;flex:none;vertical-align:-2px}
+.dugout{background:#fff;border:1px solid #DCE3DC;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding-bottom:5px;--av:28px}
+.band{background:#1E3A2F;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 9px}
+.dh{font-size:9px;font-weight:800;letter-spacing:.1em;color:#10261C;padding:0 8px}.dh span{color:#5B6B62}.dh2{display:none}
+.ints,.emgs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 6px}
+.dugout .pl{color:#10261C;flex:none}.dugout .pl .av{border-color:#DCE3DC}
 .emgs{display:none}.emgs.open{display:grid}
-.emgbar{display:flex;align-items:center;gap:6px;height:28px;border-radius:8px;border:1px solid #DCE3DC;background:#F3F5F0;padding:0 8px;font:700 11px Inter,sans-serif;color:#10261C;text-align:left;min-width:0}
+.emgbar{display:flex;align-items:center;gap:6px;height:28px;margin:0 6px;border-radius:8px;border:1px solid #DCE3DC;background:#F3F5F0;padding:0 8px;font:700 11px Inter,sans-serif;color:#10261C;text-align:left;min-width:0}
 .emgbar b{font-size:9px;letter-spacing:.1em;flex:none}.emgbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#5B6B62}
-.emgbar i{font-style:normal;transition:transform .2s}.emgbar.on i{transform:rotate(180deg)}
+.emgbar .ch{font-style:normal;transition:transform .2s}.emgbar.on .ch{transform:rotate(180deg)}
 .cockpit .sug{display:flex;flex-direction:column;gap:4px}
+
+/* official-field details: score bubble, C/V rings, INT/EMG tags, tick before the name */
+.pl .sb{top:calc(var(--av,31px)/2 - 8px);left:calc(50% + var(--av,31px)/2 - 9px);min-width:20px;height:15px;padding:0 4px;border-radius:8px;background:#fff;color:#10261C;font-size:9.5px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.pl.rc .av{border-color:#E8743B}.pl.rv .av{border-color:#4A90D9}.pl.ri .av{border-color:#9B4DB5!important}.pl.re .av{border-color:#E0504F!important}
+.pl .cv{top:calc(var(--av,31px)/2 - 7px);left:calc(50% - var(--av,31px)/2 - 9px)}
+.pl .st{top:-3px;left:calc(50% - var(--av,31px)/2 - 6px)}
+.pl .bt{top:calc(var(--av,31px)/2 - 7px);right:calc(50% + var(--av,31px)/2 - 6px);left:auto;height:14px;border-radius:7px;padding:0 0 0 4px;font-size:7px;letter-spacing:.04em;color:#fff;display:flex;align-items:center;gap:2px}
+.pl .bt.in{background:#9B4DB5}.pl .bt.em{background:#E0504F}
+.pl .bt u{text-decoration:none;width:12px;height:12px;border-radius:50%;background:#fff;color:#10261C;display:grid;place-items:center;font-size:7.5px;margin-right:1px}
+.pl .nm{display:flex;align-items:center;gap:2px;justify-content:center}
+.pl .nm .ck{position:static;width:11px;height:11px;border-radius:50%;background:#2EAD4B;color:#fff;font-size:7.5px;flex:none}.pl .nm .ck.em{background:#C2418C}
+.pl .pr{opacity:.7}
+.dugout .ints .pl,.dugout .emgs .pl{padding-left:12px}
+@media (max-width:767px){.pl .pr{display:none}.pl .bt{padding:0;background:none}.pl .bt b{display:none}.pl .bt.in u{background:#9B4DB5;color:#fff}.pl .bt.em u{background:#E0504F;color:#fff}.dugout .ints .pl,.dugout .emgs .pl{padding-left:0}}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
- .ground{display:grid;grid-template-columns:1fr 250px;gap:10px;align-items:start}
- .cockpit .pitch{padding:12px 10px;gap:8px}.cockpit .slot{height:46px;max-width:150px}.cockpit .slot .nm{font-size:13px}.cockpit .slot .pr{font-size:11px}.cockpit .line .lt{width:34px;font-size:10px}
- .ints{display:flex;flex-direction:column;gap:5px}.emgs,.emgs.open{display:grid;grid-template-columns:1fr 1fr;gap:5px}.dugout .slot{height:42px;flex:none;width:100%;max-width:none}.emgs .slot{height:38px}
+ .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
+ .cockpit .pitch{--av:40px;gap:4px;padding:10px 0}.cockpit .pitch.supercoach{--av:28px;gap:0;padding:6px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
+ .ints,.emgs,.emgs.open{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dugout{--av:34px}
  .emgbar{display:none}.dh2{display:block;margin-top:4px}.strip{padding:8px 12px}}
 </style>
 </head>
@@ -335,30 +360,42 @@ const alt=DATA.filter((q)=>!used.has(q.player_id)&&!(q.move&&q.move.leaves)&&q.c
 (x.el?x.el.some((e)=>q.positions.indexOf(e)>-1):true)&&q.avg_3g>=p.avg_3g-3).sort((a,b)=>(b.min_5g-a.min_5g)||(b.avg_3g-a.avg_3g))[0];
 if(alt)out.push({slot:x.id,out:p,in:alt,why:f[0]==="OUT"?(p.health.line):f[0]==="SELL"?"price about to turn":f[0]==="TRAP"?"relies on tries":"role risk"});}
 return out.slice(0,4);}
+function avSvg(c,empty){return empty?`<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#E3E8E2"/><circle cx="20" cy="15" r="7.5" fill="#C9D1CA"/><path d="M4 42c1-10 8-14 16-14s15 4 16 14z" fill="#C9D1CA"/><path d="M20 12v14M13 19h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`
+:`<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#F3F5F0"/><circle cx="20" cy="15" r="7.5" fill="#55655B"/><path d="M4 42c1-10 8-14 16-14s15 4 16 14z" fill="${c[1]}"/><path d="M15 28.5l5 7 5-7" fill="${c[2]}"/></svg>`;}
 function team(){const T=loadTeam();const F=FORMATS[st.game];const S=slots();const total=S.reduce((a,x)=>a+((byId(T.s[x.id])||{}).current_price||0),0);
-const filled=S.filter((x)=>T.s[x.id]).length;const rate=rate0(T);const sug=suggestions(T);const nT=(T.trades||[]).length;
-const left=T.cap?T.cap*1000-total:null;const R=new Set(resIds(T));const sur=(p)=>(p.full_name||p.name).split(" ").slice(-1)[0];
-const chip=(x,tag)=>{const p=byId(T.s[x.id]);if(!p)return `<button class="slot empty" data-slot="${x.id}">+ ${x.lab}</button>`;
-const f=flagOf(p);const c=CLUB[p.team]||["","#DCE3DC","#DCE3DC"];
-return `<button class="slot" data-slot="${x.id}">${T.c===p.player_id?`<span class="cv">C</span>`:T.v===p.player_id?`<span class="cv v">V</span>`:""}${f?`<span class="fl" style="background:${f[1]}">${f[0]}</span>`:""}<i class="jy" style="background:linear-gradient(180deg,${c[1]} 55%,${c[2]} 55%)"></i><span class="tx"><span class="nm">${tag?`<em>${x.lab}</em>`:""}${E(sur(p))}</span><span class="pr">${k(p.current_price)} · <b>${Math.round(p.avg_3g)}</b></span></span></button>`;};
+const filled=S.filter((x)=>T.s[x.id]).length;const rate=rateTeam(T);const sug=suggestions(T);const nT=(T.trades||[]).length;
+const left=T.cap?T.cap*1000-total:null;const R=new Set(resIds(T));const sur=(p)=>(p.full_name||p.name).split(" ").slice(-1)[0];const ini=(p)=>{const w=(p.full_name||p.name).split(" ");return (w.length>1?w[0][0]+". ":"")+w.slice(-1)[0];};
+// a player spot styled like the official field: round avatar in club colours, name and price under it
+const spot=(x,o)=>{o=o||{};const p=byId(T.s[x.id]);
+if(!p)return `<button class="pl empty" data-slot="${x.id}"><span class="av">${avSvg(null,1)}</span><span class="nm">${o.tag?x.lab:"Add"}</span></button>`;
+const f=flagOf(p);const c=CLUB[p.team]||["","#B9C5BC","#8A978E"];
+const fb=f?(f[0]==="OUT"?`<i class="st" style="background:#fff;color:#C0262D;border-color:#C0262D">✚</i>`:f[0]==="!"?`<i class="st" style="background:#F2D14B;color:#10261C;border-color:#F2D14B">?</i>`:`<i class="st tx" style="background:${f[1]};border-color:${f[1]}">${f[0]}</i>`):"";
+const ring=T.c===p.player_id?" rc":T.v===p.player_id?" rv":o.n?(o.mark==="in"?" ri":" re"):"";
+return `<button class="pl${ring}" data-slot="${x.id}"><span class="av">${avSvg(c)}</span>${T.c===p.player_id?`<i class="cv">C</i>`:T.v===p.player_id?`<i class="cv v">V</i>`:o.n?`<i class="bt ${o.mark}"><b>${o.mark==="in"?"INT":"EMG"}</b><u>${o.n}</u></i>`:""}${fb}<i class="sb">${Math.round(p.avg_3g)}</i>
+<span class="nm"><i class="ck ${o.mark==="em"?"em":""}">${o.mark==="em"?"–":"✓"}</i>${o.tag?`<em>${x.lab}</em>`:""}${E(ini(p))}</span><span class="pr">${k(p.current_price)}</span></button>`;};
 const tag=!F.openBench;
-const scoreS=S.filter((x)=>x.bench&&R.has(x.id)),restS=S.filter((x)=>x.bench&&!R.has(x.id));
+const scoreS=S.filter((x)=>x.bench&&R.has(x.id)),restS=S.filter((x)=>x.bench&&!R.has(x.id));const benchN=S.filter((x)=>x.bench&&T.s[x.id]).length;
 const restNames=restS.map((x)=>{const p=byId(T.s[x.id]);return p?E(sur(p)):`<span style="opacity:.5">${x.lab}</span>`;}).join(", ");
 const byes=MU&&MU.byes2027&&filled?BYE_ROUNDS.map((r)=>{const play=byePlay(T,r);const c=play>=15?"#16803C":play>=13?"#A16207":"#C0262D";return `<span class="bye" style="color:${c};border-color:${c}">R${r} <b>${play}</b></span>`;}).join(""):"";
+const tl=tradeLimit(ROUND_NOW);
 let h=`<section class="sec cockpit"><div class="strip">
-<div class="s1"><b class="num big">${rate==null?"–":rate}</b><span class="of">/10</span><span class="wd">${rate==null?`${filled}/${S.length}`:rate>=8?"💪":rate>=6?"👍":"🔧"}</span>
-<span class="kv">💰 ${left!=null?`<b style="color:${left<0?"#FF8A80":"#9BE3B5"}">${left<0?"−"+k(-left):k(left)}</b>`:k(total)}</span>
-<span class="kv">🔁 <b>${tradeLimit(ROUND_NOW)==null?F.trades.season:`${nT}/${tradeLimit(ROUND_NOW)}·${tradesLeft(nT,ROUND_NOW)}`}</b>${nT?`<button data-undo="1" class="undo" aria-label="Undo last trade">↶</button>`:""}</span>
-<span class="ics"><button data-shareteam="1" aria-label="Share team">↗</button><button data-copyteam="1" aria-label="Copy team">⧉</button><button data-clearteam="1" aria-label="Clear team" class="${st.clearArm?"arm":""}">${st.clearArm?"?":"✕"}</button></span></div>
-<div class="s2"><label class="capl">CAP<input class="cap-in" id="capin" inputmode="numeric" placeholder="$k" value="${E(T.cap)}" aria-label="Salary cap in thousands"></label>${byes}${byes?`<button class="info" data-tip="BYES" aria-label="What are bye rounds?">i</button>`:""}${filled<S.length?`<button class="mini go" data-autofill="1">🚀 ${S.length-filled}</button>`:""}${sug.length?`<button class="mini sw${st.swOpen?" on":""}" data-swopen="1">🔁 ${sug.length}</button>`:""}${st.game==="supercoach"?`<button class="mini warn" data-tip="SCW" aria-label="SuperCoach data note">⚠️</button>`:""}</div></div>
-${st.tip==="SCW"?`<div class="tipbox">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.</div>`:""}${st.tip==="BYES"?`<div class="tipbox">2027 Origin bye rounds: how many of your ${F.squad} can score (max ${F.scoreN}). Under 13 (red) costs 1 to 1.5 off your rating.</div>`:""}
+<div class="s1"><span class="rt"><b class="num big">${rate==null?"–":rate}</b><span class="of">/10</span><span class="wd">${rate==null?"":rate>=8?"💪":rate>=6?"👍":"🔧"}</span></span>
+<span class="stt"><small>TRADES</small><b>${tl==null?"UNL":`${tradesLeft(nT,ROUND_NOW)}`}${nT?`<button data-undo="1" class="undo" aria-label="Undo last trade">↶</button>`:""}</b></span>
+<span class="stt"><small>SALARY</small><b ${left!=null&&left<0?`style="color:#FF8A80"`:""}>${left==null?"–":(left<0?"−":"")+k(Math.abs(left))}</b></span>
+<span class="stt"><small>VALUE</small><b>${k(total)}</b></span></div>
+<div class="s2"><div class="sc"><label class="capl">CAP<input class="cap-in" id="capin" inputmode="numeric" placeholder="$k" value="${E(T.cap)}" aria-label="Salary cap in thousands"></label>${byes}${byes?`<button class="info" data-tip="BYES" aria-label="What are bye rounds?">i</button>`:""}${filled<S.length?`<button class="mini go" data-autofill="1">🚀 ${S.length-filled}</button>`:""}${sug.length?`<button class="mini sw${st.swOpen?" on":""}" data-swopen="1">🔁 ${sug.length}</button>`:""}${st.game==="supercoach"?`<button class="mini warn" data-tip="SCW" aria-label="SuperCoach data note">⚠️</button>`:""}</div>
+<button class="optb${st.opt?" on":""}" data-opt="1" aria-expanded="${!!st.opt}">OPTIONS <i>▾</i></button></div>
+${st.opt?`<div class="opts"><button data-shareteam="1">↗ Share</button><button data-copyteam="1">⧉ Copy</button><button data-clearteam="1" class="${st.clearArm?"arm":""}">${st.clearArm?"Sure? Clear":"✕ Clear"}</button></div>`:""}</div>
+${st.tip==="SCW"?`<div class="tipbox">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.</div>`:""}
+${st.tip==="BYES"?`<div class="tipbox">2027 Origin bye rounds: how many of your ${F.squad} can score (max ${F.scoreN}). Under 13 (red) costs 1 to 1.5 off your rating.</div>`:""}
 ${st.swOpen&&sug.length?`<div class="sug">${sug.map((g)=>`<button class="card" data-sugslot="${g.slot}" data-sugin="${g.in.player_id}" style="flex-direction:row;align-items:center;padding:8px 10px;gap:8px"><span style="flex:1;min-width:0;font-size:13px;font-weight:700"><span style="color:#C0262D">${E(sur(g.out))}</span> → <span style="color:#16803C">${E(sur(g.in))}</span></span><span class="num" style="font-size:18px;font-weight:800;color:${g.in.avg_3g>=g.out.avg_3g?"#16803C":"#5B6B62"}">${g.in.avg_3g>=g.out.avg_3g?"+":""}${Math.round(g.in.avg_3g-g.out.avg_3g)}</span></button>`).join("")}</div>`:""}
-<div class="ground"><div class="pitch">${F.lines.map(([lab])=>`<div class="line"><span class="lt">${lab}</span><div class="ln">${S.filter((x)=>x.lab===lab&&!x.bench).map((x)=>chip(x)).join("")}</div></div>`).join("")}</div>
-<div class="dugout"><div class="dh">${F.scoreLab} · <span>SCORE${F.openBench?"":" · best 17 of 18"}</span></div><div class="ints">${scoreS.map((x)=>chip(x,tag)).join("")}</div>
-<button class="emgbar${st.emg?" on":""}" data-emg="1" aria-expanded="${!!st.emg}"><b>${F.restLab}</b><span>${restNames}</span><i>▾</i></button>
-<div class="dh dh2">${F.restLab} · <span>${F.openBench?"COVER":"NO SCORE"}</span></div><div class="emgs${st.emg?" open":""}">${restS.map((x)=>chip(x,tag)).join("")}</div></div></div></section>`;
+<div class="ground"><div class="pitch ${st.game}">${F.lines.map(([lab])=>`<div class="line"><span class="lt">${lab}</span><div class="ln">${S.filter((x)=>x.lab===lab&&!x.bench).map((x)=>spot(x)).join("")}</div></div>`).join("")}</div>
+<div class="dugout"><div class="band">BENCH (${benchN}/${S.length-F.lines.reduce((a,l)=>a+l[2],0)})</div>
+<div class="dh"><i class="mk in">✓</i> ${F.scoreLab} · <span>${F.openBench?"SCORE (14–17)":"SCORE · best 17 of 18"}</span></div><div class="ints">${scoreS.map((x,i)=>spot(x,{tag,mark:"in",n:i+1})).join("")}</div>
+<button class="emgbar${st.emg?" on":""}" data-emg="1" aria-expanded="${!!st.emg}"><i class="mk em">–</i><b>${F.restLab}</b><span>${restNames}</span><i class="ch">▾</i></button>
+<div class="dh dh2"><i class="mk em">–</i> ${F.restLab} · <span>${F.openBench?"COVER (18–21)":"NO SCORE"}</span></div><div class="emgs${st.emg?" open":""}">${restS.map((x,i)=>spot(x,{tag,mark:"em",n:scoreS.length+i+1})).join("")}</div></div></div></section>`;
 return h;}
-const rate0=(T)=>rateTeam(T);
+
 function picker(){const T=loadTeam();const x=slots().find((y)=>y.id===st.pick);if(!x)return"";const cur=byId(T.s[x.id]);const used=new Set(Object.values(T.s));
 const q=(st.pq||"").toLowerCase();
 if(st.tradeIn&&cur){const inn=byId(st.tradeIn);const left=capLeft(T,cur,inn);const f1=flagOf(cur),f2=flagOf(inn);
@@ -608,9 +645,10 @@ document.getElementById("app").innerHTML=`<div class="stagewrap${staged}">`+head
 document.body.classList.toggle("wide",st.tab==="team");afterRender(ov);
 document.body.style.overflow=st.sel||st.legend||st.pick||st.addFor||st.mu||st.filt||st.cmpA?"hidden":"";
 if(hadFocus||fid==="pq"){const q=document.getElementById(fid);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}}
-document.addEventListener("click",(e)=>{const b=e.target.closest("[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
+document.addEventListener("click",(e)=>{const b=e.target.closest("[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
 if(d.close!==undefined&&(e.target===b||b.classList.contains("x")))return closeOverlay(st.sel&&st.pick?{sel:null}:{sel:null,legend:false,stats:false,pick:null,pq:"",tradeIn:null,pAll:false,addFor:null,mu:false,filt:false,cmpA:null,cmpB:null});
 if(d.emg)return set({emg:!st.emg});
+if(d.opt)return set({opt:!st.opt,clearArm:false});
 if(d.swopen)return set({swOpen:!st.swOpen});
 if(d.res){const T=loadTeam();const r=resIds(T);if(r.indexOf(d.res)<0){T.res=[d.res].concat(r).slice(0,FORMATS[st.game].resN);saveTeam(T);}const sl=st.pick;return closeOverlay({pick:null,fx:{pulse:`[data-slot="${sl}"]`}});}
 if(d.game){try{localStorage.setItem("mb-game",d.game);}catch(x){}lastTab=null;return set({game:d.game,pick:null,fx:{swap:".game button.on"}});}

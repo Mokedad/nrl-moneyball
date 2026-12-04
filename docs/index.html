@@ -248,13 +248,13 @@ header{padding:9px 14px 8px}.game button{min-height:30px}
 
 /* sizing pass: one-row header on My Team, more room for the field */
 @media (max-width:767px){
- body.wide header{display:flex;align-items:center;gap:6px;padding:6px 10px 6px}
- body.wide header .brand{display:contents}
- body.wide header .brand>div:first-child{order:1;min-width:0}
- body.wide header .game{order:2;margin:0 0 0 auto;width:148px;flex:none;padding:2px}
- body.wide header .game{width:150px}body.wide header .game button{min-height:28px;font-size:9px;letter-spacing:0;padding:0 2px;white-space:nowrap}body.wide .sub{font-size:0!important}body.wide .sub .badge{font-size:8px}
- body.wide header .help{order:3;margin-left:0!important;width:30px;height:30px;flex:none}
- body.wide .brand b{font-size:20px}body.wide .sub{font-size:7.5px;letter-spacing:.06em;gap:4px!important}body.wide .badge{font-size:7.5px;padding:2px 4px}
+ header{display:flex;align-items:center;gap:6px;padding:6px 10px 6px}
+ header .brand{display:contents}
+ header .brand>div:first-child{order:1;min-width:0}
+ header .game{order:2;margin:0 0 0 auto;width:148px;flex:none;padding:2px}
+ header .game{width:150px}header .game button{min-height:28px;font-size:9px;letter-spacing:0;padding:0 2px;white-space:nowrap}header .sub{font-size:0!important}header .sub .badge{font-size:8px}
+ header .help{order:3;margin-left:0!important;width:30px;height:30px;flex:none}
+ header .brand b{font-size:20px}header .sub{font-size:7.5px;letter-spacing:.06em;gap:4px!important}header .badge{font-size:7.5px;padding:2px 4px}
  body.wide main{padding:6px 8px 68px;gap:5px}
  .cockpit .pitch{padding:4px 0 5px}
  .cockpit .ln{padding:0 8px}
@@ -263,6 +263,11 @@ header{padding:9px 14px 8px}.game button{min-height:30px}
  .scf{padding:3px 4px 5px}
 }
 .setcap{font-size:11px;font-weight:800;color:#F5B700;cursor:pointer;letter-spacing:.04em}
+
+.stt.sal button{background:none;border:0;padding:0;font:800 15px Inter,sans-serif;color:#fff;white-space:nowrap;cursor:pointer}
+.stt.sal .setcap{font-size:12px;color:#10261C;background:#F5B700;border-radius:999px;padding:3px 9px;letter-spacing:.03em}
+.stt.sal .capv{border-bottom:1.5px dashed rgba(255,255,255,.45)}
+.stt.sal .cap-in{width:84px;height:24px;border-radius:6px;border:2px solid #F5B700;text-align:center;font-weight:800;padding:0;margin-top:1px}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
  .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}
@@ -449,9 +454,9 @@ const fanField=()=>`<div class="ground"><div class="pitch ${st.game}">${F.lines.
 let h=`<section class="sec cockpit"><div class="strip">
 <div class="s1"><span class="rt"><b class="num big">${rate==null?"–":rate}</b><span class="of">/10</span><span class="wd">${rate==null?"":rate>=8?"💪":rate>=6?"👍":"🔧"}</span></span>
 <span class="stt"><small>TRADES</small><b>${tl==null?"UNL":`${tradesLeft(nT,ROUND_NOW)}`}${nT?`<button data-undo="1" class="undo" aria-label="Undo last trade">↶</button>`:""}</b></span>
-<span class="stt"><small>SALARY</small><b ${left!=null&&left<0?`style="color:#FF8A80"`:""}>${left==null?`<label for="capin" class="setcap">SET CAP</label>`:(left<0?"−":"")+k(Math.abs(left))}</b></span>
+<span class="stt sal"><small>${T.cap&&!st.capEdit?`LEFT · ${k(T.cap*1000)}`:"SALARY CAP"}</small>${st.capEdit?`<input class="cap-in" id="capin" inputmode="decimal" placeholder="10.0m" value="${T.cap?(T.cap/1000).toFixed(T.cap%100?2:1)+"m":""}" aria-label="Salary cap, e.g. 10.2m or 10200">`:`<button data-capedit="1" class="${T.cap?"capv":"setcap"}"${left!=null&&left<0?` style="color:#FF8A80"`:""}>${left==null?"SET CAP ✎":(left<0?"−":"")+k(Math.abs(left))}</button>`}</span>
 <span class="stt"><small>VALUE</small><b>${k(total)}</b></span></div>
-<div class="s2"><div class="sc"><label class="capl">CAP<input class="cap-in" id="capin" inputmode="numeric" placeholder="cap" value="${E(T.cap)}" aria-label="Salary cap in thousands"></label>${byes}${byes?`<button class="info" data-tip="BYES" aria-label="What are bye rounds?">i</button>`:""}${filled<S.length?`<button class="mini go" data-autofill="1">🚀 ${S.length-filled}</button>`:""}${sug.length?`<button class="mini sw${st.swOpen?" on":""}" data-swopen="1">🔁 ${sug.length}</button>`:""}${st.game==="supercoach"?`<button class="mini warn" data-tip="SCW" aria-label="SuperCoach data note">⚠️</button>`:""}</div>
+<div class="s2"><div class="sc">${byes}${byes?`<button class="info" data-tip="BYES" aria-label="What are bye rounds?">i</button>`:""}${filled<S.length?`<button class="mini go" data-autofill="1">🚀 ${S.length-filled}</button>`:""}${sug.length?`<button class="mini sw${st.swOpen?" on":""}" data-swopen="1">🔁 ${sug.length}</button>`:""}${st.game==="supercoach"?`<button class="mini warn" data-tip="SCW" aria-label="SuperCoach data note">⚠️</button>`:""}</div>
 <button class="optb${st.opt?" on":""}" data-opt="1" aria-expanded="${!!st.opt}">OPTIONS <i>▾</i></button></div>
 ${st.opt?`<div class="opts"><button data-shareteam="1">↗ Share</button><button data-copyteam="1">⧉ Copy</button><button data-clearteam="1" class="${st.clearArm?"arm":""}">${st.clearArm?"Sure? Clear":"✕ Clear"}</button></div>`:""}</div>
 ${st.tip==="SCW"?`<div class="tipbox">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.</div>`:""}
@@ -549,7 +554,7 @@ for(const x of slots()){if(T.s[x.id])continue;
   if(p){T.s[x.id]=p.player_id;used.add(p.player_id);n++;}}
 // stay under the cap if one is set: make the cheapest downgrade (fewest points lost per $ saved) until it fits
 if(T.cap){const cap=T.cap*1000;const tot=()=>slots().reduce((a,x)=>a+((byId(T.s[x.id])||{}).current_price||0),0);
-  for(let it=0;it<40&&tot()>cap;it++){const inT=new Set(Object.values(T.s));let best=null;
+  for(let it=0;it<120&&tot()>cap;it++){const inT=new Set(Object.values(T.s));let best=null;
     for(const x of slots()){const cur=byId(T.s[x.id]);if(!cur)continue;
       const alt=DATA.filter((q)=>!inT.has(q.player_id)&&avail(q)&&q.casualty_status==="FIT"&&q.sym!=="SIREN"&&q.matches>=3&&fits(q,x)&&q.current_price<cur.current_price).sort((a,b)=>b.avg_score-a.avg_score)[0];
       if(!alt)continue;const cost=(cur.avg_score-alt.avg_score)/((cur.current_price-alt.current_price)/1e5);
@@ -719,8 +724,9 @@ document.getElementById("app").innerHTML=`<div class="stagewrap${staged}">`+head
 document.body.classList.toggle("wide",st.tab==="team");afterRender(ov);fitField();
 document.body.style.overflow=st.sel||st.legend||st.pick||st.addFor||st.mu||st.filt||st.cmpA?"hidden":"";
 if(hadFocus||fid==="pq"){const q=document.getElementById(fid);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}}
-document.addEventListener("click",(e)=>{const b=e.target.closest("[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
+document.addEventListener("click",(e)=>{const b=e.target.closest("[data-capedit],[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
 if(d.close!==undefined&&(e.target===b||b.classList.contains("x")))return closeOverlay(st.sel&&st.pick?{sel:null}:{sel:null,legend:false,stats:false,pick:null,pq:"",tradeIn:null,pAll:false,addFor:null,mu:false,filt:false,cmpA:null,cmpB:null});
+if(d.capedit){st.capEdit=true;render();const c=document.getElementById("capin");if(c){c.focus();c.select();}return;}
 if(d.emg)return set({emg:!st.emg});
 if(d.opt)return set({opt:!st.opt,clearArm:false});
 if(d.swopen)return set({swOpen:!st.swOpen});
@@ -767,8 +773,13 @@ if(d.sort)return set({sort:d.sort});if(d.wonly)return set(st.filt?{wOnly:!st.wOn
 if(d.legend)return set({legend:true});if(d.stats)return set({stats:!st.stats});
 if(d.watch){const id=+d.watch;const w=st.watch.indexOf(id)>-1?st.watch.filter((i)=>i!==id):st.watch.concat([id]);try{localStorage.setItem("mb-watch",JSON.stringify(w));}catch(x){}return set({watch:w,fx:{pulse:"[data-watch]",swap:"[data-watch] .wi"}});}
 if(d.ask)return runAsk(d.ask);if(d.send){const i=document.getElementById("askq");return runAsk(i&&i.value);}});
-document.addEventListener("input",(e)=>{if(e.target.id==="pq"){st.pq=e.target.value;render();return;}if(e.target.id==="capin"){const T=loadTeam();T.cap=e.target.value.replace(/[^\d]/g,"");saveTeam(T);return;}if(e.target.id==="q"){st.q=e.target.value;if(st.q&&st.view!=="all")st.view="all";render();}});
-document.addEventListener("change",(e)=>{if(e.target.id==="capin")render();});
+document.addEventListener("input",(e)=>{if(e.target.id==="pq"){st.pq=e.target.value;render();return;}if(e.target.id==="capin")return;if(e.target.id==="q"){st.q=e.target.value;if(st.q&&st.view!=="all")st.view="all";render();}});
+// cap entry: "10.2m", "10.2", "10200" or "10200k" -> thousands
+function saveCap(v){const T=loadTeam();let t=String(v||"").toLowerCase().replace(/[$,\s]/g,"");let n=parseFloat(t);
+if(!t||isNaN(n))T.cap="";else{if(/m$/.test(t)||n<100)n*=1000;T.cap=String(Math.round(n));}saveTeam(T);}
+document.addEventListener("change",(e)=>{if(e.target.id==="capin"){saveCap(e.target.value);st.capEdit=false;render();}});
+document.addEventListener("keydown",(e)=>{if(e.target.id==="capin"&&e.key==="Enter")e.target.blur();});
+document.addEventListener("focusout",(e)=>{if(e.target.id==="capin"&&st.capEdit){const v=e.target.value;setTimeout(()=>{if(st.capEdit){saveCap(v);st.capEdit=false;render();}},0);}});
 function confirmClear(){st.clearArm=!st.clearArm;if(st.clearArm){render();return false;}return true;}
 document.addEventListener("keydown",(e)=>{if(e.target.id==="askq"&&e.key==="Enter")runAsk(e.target.value);if(e.key==="Escape"&&(st.sel||st.legend||st.pick||st.mu))set({sel:null,legend:false,pick:null,mu:false});});
 // iOS ignores user-scalable=no: block pinch, double-tap zoom and the long-press menu ourselves

@@ -268,6 +268,11 @@ header{padding:9px 14px 8px}.game button{min-height:30px}
 .stt.sal .setcap{font-size:12px;color:#10261C;background:#F5B700;border-radius:999px;padding:3px 9px;letter-spacing:.03em}
 .stt.sal .capv{border-bottom:1.5px dashed rgba(255,255,255,.45)}
 .stt.sal .cap-in{width:84px;height:24px;border-radius:6px;border:2px solid #F5B700;text-align:center;font-weight:800;padding:0;margin-top:1px}
+
+/* boxes 35% shorter (narrower), centred like the official field */
+.scr .scc{width:calc((50% - 2px)*.65)}
+.scb{align-items:center}.scbh,.sck{align-self:stretch}.scb .scc{width:65%;min-width:86px}
+.scr{gap:3px 6px}
 @media (min-width:768px){body.wide .app,body.wide nav{max-width:980px}
  .ground{display:grid;grid-template-columns:1fr 260px;gap:10px;align-items:start}
  .cockpit .pitch{padding:10px 0}.pl .nm{font-size:13px}.pl .pr{font-size:11px}.cockpit .line .lt{font-size:10px}

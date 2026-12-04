@@ -154,7 +154,8 @@ return f;}
 const E=(s)=>String(s==null?"":s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const k=(n)=>n>=1e6?"$"+(n/1e6).toFixed(2)+"m":"$"+Math.round(n/1000)+"k";
 let DATA=[],MU=null;
-let st={view:"2027",tab:"team",pos:"ALL",max:0,club:"",q:"",wOnly:false,sort:"avg_score",sel:null,stats:false,legend:false,convo:[],watch:[],game:"fantasy",pick:null,pq:""};
+let st={view:"2027",tab:"team",pos:"ALL",max:0,clubs:[],q:"",wOnly:false,sort:"avg_score",sel:null,stats:false,legend:false,convo:[],watch:[],game:"fantasy",pick:null,pq:""};
+try{const c=JSON.parse(localStorage.getItem("mb-clubs")||"[]");if(Array.isArray(c))st.clubs=c.filter((x)=>CLUB[x]);}catch(e){}
 try{const g=localStorage.getItem("mb-game");if(g==="supercoach")st.game=g;}catch(e){}
 try{const w=JSON.parse(localStorage.getItem("mb-watch")||"[]");if(Array.isArray(w))st.watch=w;}catch(e){}
 function set(o){Object.assign(st,o);render();}
@@ -268,7 +269,7 @@ return `<div class="sheetbg" data-close="1"><div class="sheet"><div class="grab"
 <span class="note">No empty ${E(p.positions.join("/"))} or bench spot for ${E(p.full_name||p.name)}. Pick who he replaces; you'll see the trade before it happens.</span>
 ${opts.length?opts.map((x)=>{const q=byId(T.s[x.id]);const f=flagOf(q);return `<button class="card" data-tradeout="${x.id}" style="flex-direction:row;align-items:center;padding:10px 12px">${icon(SYM[q.sym||"NONE"],34)}<div style="flex:1;min-width:0"><div class="name" style="font-size:15px">${E(q.full_name||q.name)}</div><div class="meta">${x.lab} · ${k(q.current_price)}${f?` · <b style="color:${f[1]}">${f[0]}</b>`:""}</div></div><div style="text-align:right"><b class="num" style="font-size:22px">${Math.round(q.avg_3g)}</b><div class="meta">LAST 3</div></div></button>`;}).join(""):`<p class="note">He can't play any spot in your team.</p>`}</div></div>`;}
 function words(p){return [p.name,p.full_name||""].concat(p.aka||[]).join(" ").toLowerCase();}
-function pool(){const q=st.q.trim().toLowerCase();return DATA.filter((p)=>(st.pos==="ALL"||p.positions.indexOf(st.pos)>-1)&&(!st.max||p.current_price<st.max)&&(!st.club||p.team===st.club)&&(!st.wOnly||st.watch.indexOf(p.player_id)>-1)&&
+function pool(){const q=st.q.trim().toLowerCase();return DATA.filter((p)=>(st.pos==="ALL"||p.positions.indexOf(st.pos)>-1)&&(!st.max||p.current_price<st.max)&&(!st.clubs.length||st.clubs.indexOf(p.team)>-1)&&(!st.wOnly||st.watch.indexOf(p.player_id)>-1)&&
 (!q||q.split(/\s+/).every((w)=>words(p).indexOf(w)>-1)||((CLUB[p.team]||[""])[0]).toLowerCase().indexOf(q)>-1||p.positions.join(" ").toLowerCase().indexOf(q)>-1||(p.sym||"").toLowerCase().indexOf(q)>-1));}
 function mrow(p,val,lab){const s=SYM[p.sym||"NONE"];return `<button class="card" data-open="${p.player_id}" style="flex-direction:row;align-items:center;padding:10px 12px">${icon(s,34)}<div style="flex:1;min-width:0"><div class="name" style="font-size:15px">${E(p.full_name||p.name)}</div><div class="meta">${clubTag(p.team)}${p.move?p.move.leaves?`<span class="out" style="background:#5B6B62">LEAVING NRL</span>`:`<span class="out" style="background:#6B3FB5">NEW CLUB</span>`:""}${E(p.positions.join("/"))} · ${k(p.current_price)}</div></div><div style="text-align:right"><b class="num" style="font-size:22px">${val}</b><div class="meta" style="justify-content:flex-end">${lab}</div></div></button>`;}
 const secH=(t,sub)=>`<div class="sechead"><h2 class="num">${t}</h2><span>${sub}</span></div>`;
@@ -294,7 +295,6 @@ const nc=A.filter((p)=>p.move&&!p.move.leaves&&p.matches>=5).sort((a,b)=>b.avg_s
 if(nc.length)h+=`<section class="sec">${secH("NEW CLUBS","role may change: wait 3 rounds?")}${nc.map((p)=>mrow(p,Math.round(p.avg_score),(CLUB[p.move.from]||[p.move.from])[0]+" →")).join("")}</section>`;
 const dpp=A.filter((p)=>p.positions.length>1&&p.matches>=8).sort((a,b)=>b.avg_score-a.avg_score).slice(0,5);
 h+=`<section class="sec">${secH("DUAL-POSITION FLEX","cover two lines on your bench")}${dpp.map((p)=>mrow(p,Math.round(p.avg_score),p.positions.join("/"))).join("")}</section>`;
-if(gone.length)h+=`<section class="sec">${secH("LEAVING THE NRL","don't pick · sell if you hold")}${gone.map((p)=>mrow(p,Math.round(p.avg_score),"2026 AVG")).join("")}</section>`;
 const opt=P.filter((p)=>p.option);if(opt.length)h+=`<section class="sec">${secH("CONTRACT NOT CONFIRMED","check before you pick")}${opt.map((p)=>mrow(p,Math.round(p.avg_score),p.option.toUpperCase())).join("")}</section>`;
 return h;}
 function autofill(){const T=loadTeam();const used=new Set(Object.values(T.s));const A=DATA.filter((p)=>avail(p)&&p.casualty_status==="FIT"&&p.matches>=3&&!used.has(p.player_id));let n=0;
@@ -303,13 +303,13 @@ for(const x of slots()){if(T.s[x.id])continue;
   const p=x.bench?pool.filter((q)=>(est27(q)||q.current_price)<=380000&&q.mins_3g>=45).sort((a,b)=>b.avg_3g-a.avg_3g)[0]:pool.filter((q)=>q.matches>=8).sort((a,b)=>b.avg_score-a.avg_score)[0];
   if(p){T.s[x.id]=p.player_id;used.add(p.player_id);n++;}}
 saveTeam(T);return n;}
-function clubRow(){const L=[["","ALL CLUBS"]].concat(Object.keys(CLUB).map((c)=>[c,CLUB[c][0]]));
-return `<div class="chips" style="margin-top:8px">${L.map((c)=>{const on=st.club===c[0];const C=CLUB[c[0]];
+function clubRow(){const L=[["",st.clubs.length?`ALL CLUBS · ${st.clubs.length} picked`:"ALL CLUBS"]].concat(Object.keys(CLUB).sort((a,b)=>(st.clubs.indexOf(b)>-1)-(st.clubs.indexOf(a)>-1)).map((c)=>[c,CLUB[c][0]]));
+return `<div class="chips" style="margin-top:8px">${L.map((c)=>{const on=c[0]?st.clubs.indexOf(c[0])>-1:!st.clubs.length;const C=CLUB[c[0]];
 return `<button class="chip" aria-pressed="${on}" style="display:inline-flex;align-items:center;gap:6px;${C?`background:${C[1]};color:${C[3]};border:${on?"3px solid #F5B700":"1px solid rgba(255,255,255,.35)"}`:`background:${on?"#F5B700":"#fff"};border-color:${on?"#F5B700":"#fff"}`}" data-club="${c[0]}">${C?`<i style="width:6px;height:18px;border-radius:2px;background:${C[2]}"></i>`:""}${c[1]}</button>`;}).join("")}</div>`;}
 function engine(){
 const P=pool(),fit=P.filter((p)=>p.casualty_status==="FIT"&&!(p.move&&p.move.leaves));
 const pick=(sym,key,n)=>fit.filter((p)=>p.sym===sym&&p.matches>=3).sort((a,b)=>b[key]-a[key]).slice(0,n);
-const any=st.pos!=="ALL"||st.max||st.club||st.wOnly||st.q;
+const any=st.pos!=="ALL"||st.max||st.clubs.length||st.wOnly||st.q;
 let h="";
 if(st.view==="2027"&&!st.q&&!st.wOnly){h+=prep27(P);}
 else if(st.view==="2026"&&!st.q&&!st.wOnly){h+=review26(P);
@@ -390,7 +390,7 @@ if(st.tab!==lastTab||st.view!==lastView){[...document.querySelectorAll("main > *
   if(lastTab!==null)swapIcon(document.querySelector("nav button.on svg"));}
 if(st.fx){const {pulse:pk,swap:sk}=st.fx;st.fx=null;
   if(pk)document.querySelectorAll(pk).forEach(pulse);if(sk)document.querySelectorAll(sk).forEach(swapIcon);}
-const cc=document.querySelector('[data-club][aria-pressed="true"]');if(cc&&cc.dataset.club)cc.scrollIntoView({block:"nearest",inline:"center"});
+const cc=st.fx===null&&false?null:document.querySelector('[data-club][aria-pressed="true"]:not([data-club=""])');if(cc&&lastView!==st.view)cc.scrollIntoView({block:"nearest",inline:"center"});
 lastOv=ov;lastTab=st.tab;lastView=st.view;bindDrag(sh);}
 function closeOverlay(next){const bg=document.querySelector(".sheetbg"),sh=bg&&bg.querySelector(".sheet"),wrap=document.querySelector(".stagewrap");
 if(!sh||RM){return set(next);}
@@ -409,7 +409,7 @@ sh.addEventListener("touchend",()=>{if(y0==null)return;y0=null;
   sh.style.transition="transform 260ms cubic-bezier(.2,1.4,.4,1)";sh.style.transform="none";},{passive:true});}
 function render(){
 const t=st.tab;let head=`<header><div class="brand"><div><b>MONEY<span>BALL</span></b><div class="sub">NRL FANTASY ENGINE</div></div><span class="badge">2027 PRESEASON</span><button class="help" data-legend="1" aria-label="What the symbols mean">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">NRL FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
-if(t==="engine"){const any=st.pos!=="ALL"||st.max||st.club||st.wOnly||st.q;
+if(t==="engine"){const any=st.pos!=="ALL"||st.max||st.clubs.length||st.wOnly||st.q;
 head+=`<div class="tabs" style="grid-template-columns:repeat(3,1fr)"><button class="${st.view==="2027"?"on":""}" data-view="2027">2027 prep</button><button class="${st.view==="2026"?"on":""}" data-view="2026">2026 season</button><button class="${st.view==="all"?"on":""}" data-view="all">All players</button></div>
 <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6B62" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search first or last name, club, position" value="${E(st.q)}" autocomplete="off"></label>
 <div class="chips"><button class="chip ${st.wOnly?"on":""}" data-wonly="1">Watchlist ${st.watch.length}</button>${any?`<button class="chip clear" data-clear="1">Clear all</button>`:""}
@@ -449,8 +449,8 @@ if(d.copyteam||d.shareteam){const txt=teamText();
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="Copied ✓ paste it anywhere";st.fx=null;pulse(b);}).catch(()=>{b.textContent="Copy failed";});return;}
 if(d.close!==undefined)return;
 if(d.open){const r=b.getBoundingClientRect();origin={left:r.left,top:r.top,width:r.width,height:r.height};return set({sel:+d.open,stats:false});}if(d.tab)return set({tab:d.tab,sel:null});if(d.view)return set({view:d.view});
-if(d.pos)return set({pos:d.pos});if(d.max)return set({max:st.max===+d.max?0:+d.max});if(d.club!==undefined)return set({club:st.club===d.club?"":d.club});
-if(d.sort)return set({sort:d.sort});if(d.wonly)return set({wOnly:!st.wOnly,view:"all"});if(d.clear)return set({pos:"ALL",max:0,club:"",wOnly:false,q:""});
+if(d.pos)return set({pos:d.pos});if(d.max)return set({max:st.max===+d.max?0:+d.max});if(d.club!==undefined){const c=d.club;if(!c)return set({clubs:[]});const L=st.clubs.indexOf(c)>-1?st.clubs.filter((x)=>x!==c):st.clubs.concat([c]);try{localStorage.setItem("mb-clubs",JSON.stringify(L));}catch(x){}return set({clubs:L,fx:{pulse:`[data-club="${c}"]`}});}
+if(d.sort)return set({sort:d.sort});if(d.wonly)return set({wOnly:!st.wOnly,view:"all"});if(d.clear){try{localStorage.removeItem("mb-clubs");}catch(x){}return set({pos:"ALL",max:0,clubs:[],wOnly:false,q:""});}
 if(d.legend)return set({legend:true});if(d.stats)return set({stats:!st.stats});
 if(d.watch){const id=+d.watch;const w=st.watch.indexOf(id)>-1?st.watch.filter((i)=>i!==id):st.watch.concat([id]);try{localStorage.setItem("mb-watch",JSON.stringify(w));}catch(x){}return set({watch:w,fx:{pulse:"[data-watch]",swap:"[data-watch] .wi"}});}
 if(d.ask)return runAsk(d.ask);if(d.send){const i=document.getElementById("askq");return runAsk(i&&i.value);}});

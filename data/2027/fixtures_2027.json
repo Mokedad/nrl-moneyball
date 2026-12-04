@@ -1,0 +1,2417 @@
+{
+ "season": 2027,
+ "competition": "NRL Telstra Premiership",
+ "total_rounds": 27,
+ "total_matches": 216,
+ "origin_dates": [
+  {
+   "game": 1,
+   "date": "2027-05-26",
+   "venue": "Suncorp Stadium, Brisbane",
+   "impacted_rounds": [
+    12,
+    13
+   ]
+  },
+  {
+   "game": 2,
+   "date": "2027-06-16",
+   "venue": "Eden Park, Auckland",
+   "impacted_rounds": [
+    15,
+    16
+   ]
+  },
+  {
+   "game": 3,
+   "date": "2027-07-07",
+   "venue": "Accor Stadium, Sydney",
+   "impacted_rounds": [
+    18,
+    19
+   ]
+  }
+ ],
+ "teams": {
+  "BRI": {
+   "name": "Broncos",
+   "games": 24,
+   "byes": [
+    9,
+    15,
+    18
+   ],
+   "plays_r12": true,
+   "plays_r15": false,
+   "plays_r18": false
+  },
+  "CAN": {
+   "name": "Raiders",
+   "games": 24,
+   "byes": [
+    15,
+    18,
+    22
+   ],
+   "plays_r12": true,
+   "plays_r15": false,
+   "plays_r18": false
+  },
+  "CBY": {
+   "name": "Bulldogs",
+   "games": 24,
+   "byes": [
+    13,
+    16,
+    19
+   ],
+   "plays_r12": true,
+   "plays_r15": true,
+   "plays_r18": true
+  },
+  "CRO": {
+   "name": "Sharks",
+   "games": 24,
+   "byes": [
+    14,
+    17,
+    21
+   ],
+   "plays_r12": true,
+   "plays_r15": true,
+   "plays_r18": true
+  },
+  "DOL": {
+   "name": "Dolphins",
+   "games": 24,
+   "byes": [
+    12,
+    18,
+    23
+   ],
+   "plays_r12": false,
+   "plays_r15": true,
+   "plays_r18": false
+  },
+  "GLD": {
+   "name": "Titans",
+   "games": 24,
+   "byes": [
+    12,
+    15,
+    18
+   ],
+   "plays_r12": false,
+   "plays_r15": false,
+   "plays_r18": false
+  },
+  "MAN": {
+   "name": "Sea Eagles",
+   "games": 24,
+   "byes": [
+    10,
+    13,
+    18
+   ],
+   "plays_r12": true,
+   "plays_r15": true,
+   "plays_r18": false
+  },
+  "MEL": {
+   "name": "Storm",
+   "games": 24,
+   "byes": [
+    12,
+    15,
+    18
+   ],
+   "plays_r12": false,
+   "plays_r15": false,
+   "plays_r18": false
+  },
+  "NEW": {
+   "name": "Knights",
+   "games": 24,
+   "byes": [
+    12,
+    16,
+    23
+   ],
+   "plays_r12": false,
+   "plays_r15": true,
+   "plays_r18": true
+  },
+  "NQL": {
+   "name": "Cowboys",
+   "games": 24,
+   "byes": [
+    12,
+    15,
+    20
+   ],
+   "plays_r12": false,
+   "plays_r15": false,
+   "plays_r18": true
+  },
+  "NZL": {
+   "name": "Warriors",
+   "games": 24,
+   "byes": [
+    10,
+    13,
+    20
+   ],
+   "plays_r12": true,
+   "plays_r15": true,
+   "plays_r18": true
+  },
+  "PAR": {
+   "name": "Eels",
+   "games": 24,
+   "byes": [
+    14,
+    17,
+    20
+   ],
+   "plays_r12": true,
+   "plays_r15": true,
+   "plays_r18": true
+  },
+  "PEN": {
+   "name": "Panthers",
+   "games": 24,
+   "byes": [
+    12,
+    18,
+    22
+   ],
+   "plays_r12": false,
+   "plays_r15": true,
+   "plays_r18": false
+  },
+  "PER": {
+   "name": "Bears",
+   "games": 24,
+   "byes": [
+    14,
+    18,
+    21
+   ],
+   "plays_r12": true,
+   "plays_r15": true,
+   "plays_r18": false
+  },
+  "SOU": {
+   "name": "Rabbitohs",
+   "games": 24,
+   "byes": [
+    9,
+    14,
+    19
+   ],
+   "plays_r12": true,
+   "plays_r15": true,
+   "plays_r18": true
+  },
+  "SGI": {
+   "name": "Dragons",
+   "games": 24,
+   "byes": [
+    12,
+    16,
+    20
+   ],
+   "plays_r12": false,
+   "plays_r15": true,
+   "plays_r18": true
+  },
+  "SYD": {
+   "name": "Roosters",
+   "games": 24,
+   "byes": [
+    12,
+    15,
+    19
+   ],
+   "plays_r12": false,
+   "plays_r15": false,
+   "plays_r18": true
+  },
+  "WTI": {
+   "name": "Wests Tigers",
+   "games": 24,
+   "byes": [
+    13,
+    16,
+    19
+   ],
+   "plays_r12": true,
+   "plays_r15": true,
+   "plays_r18": true
+  }
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "dates": "2027-02-28 to 2027-03-07",
+   "origin_tag": null,
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R01-M01",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "Allegiant Stadium, Las Vegas"
+    },
+    {
+     "match_id": "2027-R01-M02",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "Allegiant Stadium, Las Vegas"
+    },
+    {
+     "match_id": "2027-R01-M03",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R01-M04",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "Go Media Stadium, Auckland"
+    },
+    {
+     "match_id": "2027-R01-M05",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "WIN Stadium, Wollongong"
+    },
+    {
+     "match_id": "2027-R01-M06",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R01-M07",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R01-M08",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "Optus Stadium, Perth"
+    },
+    {
+     "match_id": "2027-R01-M09",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "GIO Stadium, Canberra"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "dates": "2027-03-11 to 2027-03-14",
+   "origin_tag": null,
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R02-M01",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R02-M02",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "Jubilee Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R02-M03",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R02-M04",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R02-M05",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "HBF Park, Perth"
+    },
+    {
+     "match_id": "2027-R02-M06",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R02-M07",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "4 Pines Park, Sydney"
+    },
+    {
+     "match_id": "2027-R02-M08",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "Go Media Stadium, Auckland"
+    },
+    {
+     "match_id": "2027-R02-M09",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "dates": "2027-03-18 to 2027-03-21",
+   "origin_tag": null,
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R03-M01",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R03-M02",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R03-M03",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R03-M04",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R03-M05",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R03-M06",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R03-M07",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R03-M08",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R03-M09",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "Campbelltown Sports Stadium, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "dates": "2027-03-25 to 2027-03-28",
+   "origin_tag": null,
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R04-M01",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R04-M02",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R04-M03",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "4 Pines Park, Sydney"
+    },
+    {
+     "match_id": "2027-R04-M04",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "Helloworld Stadium, Penrith"
+    },
+    {
+     "match_id": "2027-R04-M05",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    },
+    {
+     "match_id": "2027-R04-M06",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R04-M07",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "WIN Stadium, Wollongong"
+    },
+    {
+     "match_id": "2027-R04-M08",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R04-M09",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "CommBank Stadium, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "dates": "2027-04-01 to 2027-04-04",
+   "origin_tag": null,
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R05-M01",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "4 Pines Park, Sydney"
+    },
+    {
+     "match_id": "2027-R05-M02",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "Go Media Stadium, Auckland"
+    },
+    {
+     "match_id": "2027-R05-M03",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R05-M04",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "Carrington Park, Bathurst"
+    },
+    {
+     "match_id": "2027-R05-M05",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "Campbelltown Sports Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R05-M06",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R05-M07",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "HBF Park, Perth"
+    },
+    {
+     "match_id": "2027-R05-M08",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R05-M09",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "dates": "2027-04-08 to 2027-04-11",
+   "origin_tag": null,
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R06-M01",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R06-M02",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R06-M03",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R06-M04",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R06-M05",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R06-M06",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R06-M07",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R06-M08",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R06-M09",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "HBF Park, Perth"
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "dates": "2027-04-15 to 2027-04-18",
+   "origin_tag": null,
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R07-M01",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R07-M02",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    },
+    {
+     "match_id": "2027-R07-M03",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "TIO Stadium, Darwin"
+    },
+    {
+     "match_id": "2027-R07-M04",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R07-M05",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R07-M06",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R07-M07",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "Forsyth Barr Stadium, Dunedin"
+    },
+    {
+     "match_id": "2027-R07-M08",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "4 Pines Park, Sydney"
+    },
+    {
+     "match_id": "2027-R07-M09",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "WIN Stadium, Wollongong"
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "dates": "2027-04-22 to 2027-04-25",
+   "origin_tag": null,
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R08-M01",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R08-M02",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R08-M03",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R08-M04",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    },
+    {
+     "match_id": "2027-R08-M05",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "Helloworld Stadium, Penrith"
+    },
+    {
+     "match_id": "2027-R08-M06",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "Eden Park, Auckland"
+    },
+    {
+     "match_id": "2027-R08-M07",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R08-M08",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R08-M09",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "Accor Stadium, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "dates": "2027-04-30 to 2027-05-02",
+   "origin_tag": null,
+   "match_count": 8,
+   "bye_count": 2,
+   "byes": [
+    "BRI",
+    "SOU"
+   ],
+   "bye_teams": [
+    "Broncos",
+    "Rabbitohs"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R09-M01",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R09-M02",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R09-M03",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "WIN Stadium, Wollongong"
+    },
+    {
+     "match_id": "2027-R09-M04",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R09-M05",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R09-M06",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R09-M07",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R09-M08",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "HBF Park, Perth"
+    }
+   ]
+  },
+  {
+   "round": 10,
+   "dates": "2027-05-06 to 2027-05-09",
+   "origin_tag": null,
+   "match_count": 8,
+   "bye_count": 2,
+   "byes": [
+    "MAN",
+    "NZL"
+   ],
+   "bye_teams": [
+    "Sea Eagles",
+    "Warriors"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R10-M01",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R10-M02",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R10-M03",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "Helloworld Stadium, Penrith"
+    },
+    {
+     "match_id": "2027-R10-M04",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R10-M05",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "Campbelltown Sports Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R10-M06",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R10-M07",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    },
+    {
+     "match_id": "2027-R10-M08",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "WIN Stadium, Wollongong"
+    }
+   ]
+  },
+  {
+   "round": 11,
+   "dates": "2027-05-13 to 2027-05-16",
+   "origin_tag": "MAGIC_ROUND",
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R11-M01",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R11-M02",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R11-M03",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R11-M04",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R11-M05",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R11-M06",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R11-M07",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R11-M08",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R11-M09",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "Suncorp Stadium, Brisbane"
+    }
+   ]
+  },
+  {
+   "round": 12,
+   "dates": "2027-05-20 to 2027-05-22",
+   "origin_tag": "PRE_ORIGIN_1",
+   "match_count": 5,
+   "bye_count": 8,
+   "byes": [
+    "DOL",
+    "GLD",
+    "MEL",
+    "NEW",
+    "NQL",
+    "PEN",
+    "SGI",
+    "SYD"
+   ],
+   "bye_teams": [
+    "Dolphins",
+    "Titans",
+    "Storm",
+    "Knights",
+    "Cowboys",
+    "Panthers",
+    "Dragons",
+    "Roosters"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R12-M01",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R12-M02",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "HBF Park, Perth"
+    },
+    {
+     "match_id": "2027-R12-M03",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R12-M04",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "4 Pines Park, Sydney"
+    },
+    {
+     "match_id": "2027-R12-M05",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "Go Media Stadium, Auckland"
+    }
+   ]
+  },
+  {
+   "round": 13,
+   "dates": "2027-05-28 to 2027-05-30",
+   "origin_tag": "POST_ORIGIN_1",
+   "match_count": 7,
+   "bye_count": 4,
+   "byes": [
+    "CBY",
+    "MAN",
+    "NZL",
+    "WTI"
+   ],
+   "bye_teams": [
+    "Bulldogs",
+    "Sea Eagles",
+    "Warriors",
+    "Wests Tigers"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R13-M01",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R13-M02",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R13-M03",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "Jubilee Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R13-M04",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    },
+    {
+     "match_id": "2027-R13-M05",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R13-M06",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R13-M07",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "Suncorp Stadium, Brisbane"
+    }
+   ]
+  },
+  {
+   "round": 14,
+   "dates": "2027-06-03 to 2027-06-05",
+   "origin_tag": null,
+   "match_count": 7,
+   "bye_count": 4,
+   "byes": [
+    "CRO",
+    "PAR",
+    "PER",
+    "SOU"
+   ],
+   "bye_teams": [
+    "Sharks",
+    "Eels",
+    "Bears",
+    "Rabbitohs"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R14-M01",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "Campbelltown Sports Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R14-M02",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "4 Pines Park, Sydney"
+    },
+    {
+     "match_id": "2027-R14-M03",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R14-M04",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "Helloworld Stadium, Penrith"
+    },
+    {
+     "match_id": "2027-R14-M05",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R14-M06",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R14-M07",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "Suncorp Stadium, Brisbane"
+    }
+   ]
+  },
+  {
+   "round": 15,
+   "dates": "2027-06-10 to 2027-06-13",
+   "origin_tag": "PRE_ORIGIN_2",
+   "match_count": 6,
+   "bye_count": 6,
+   "byes": [
+    "BRI",
+    "CAN",
+    "GLD",
+    "MEL",
+    "NQL",
+    "SYD"
+   ],
+   "bye_teams": [
+    "Broncos",
+    "Raiders",
+    "Titans",
+    "Storm",
+    "Cowboys",
+    "Roosters"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R15-M01",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "HBF Park, Perth"
+    },
+    {
+     "match_id": "2027-R15-M02",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R15-M03",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R15-M04",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "Helloworld Stadium, Penrith"
+    },
+    {
+     "match_id": "2027-R15-M05",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "Eden Park, Auckland"
+    },
+    {
+     "match_id": "2027-R15-M06",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "Accor Stadium, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 16,
+   "dates": "2027-06-18 to 2027-06-20",
+   "origin_tag": "POST_ORIGIN_2",
+   "match_count": 7,
+   "bye_count": 4,
+   "byes": [
+    "CBY",
+    "NEW",
+    "SGI",
+    "WTI"
+   ],
+   "bye_teams": [
+    "Bulldogs",
+    "Knights",
+    "Dragons",
+    "Wests Tigers"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R16-M01",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R16-M02",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "Go Media Stadium, Auckland"
+    },
+    {
+     "match_id": "2027-R16-M03",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    },
+    {
+     "match_id": "2027-R16-M04",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R16-M05",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R16-M06",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R16-M07",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "CommBank Stadium, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 17,
+   "dates": "2027-06-24 to 2027-06-26",
+   "origin_tag": null,
+   "match_count": 8,
+   "bye_count": 2,
+   "byes": [
+    "CRO",
+    "PAR"
+   ],
+   "bye_teams": [
+    "Sharks",
+    "Eels"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R17-M01",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R17-M02",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "Go Media Stadium, Auckland"
+    },
+    {
+     "match_id": "2027-R17-M03",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "Leichhardt Oval, Sydney"
+    },
+    {
+     "match_id": "2027-R17-M04",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R17-M05",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "WIN Stadium, Wollongong"
+    },
+    {
+     "match_id": "2027-R17-M06",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "4 Pines Park, Sydney"
+    },
+    {
+     "match_id": "2027-R17-M07",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R17-M08",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "Helloworld Stadium, Penrith"
+    }
+   ]
+  },
+  {
+   "round": 18,
+   "dates": "2027-07-01 to 2027-07-03",
+   "origin_tag": "PRE_ORIGIN_3",
+   "match_count": 5,
+   "bye_count": 8,
+   "byes": [
+    "BRI",
+    "CAN",
+    "DOL",
+    "GLD",
+    "MAN",
+    "MEL",
+    "PEN",
+    "PER"
+   ],
+   "bye_teams": [
+    "Broncos",
+    "Raiders",
+    "Dolphins",
+    "Titans",
+    "Sea Eagles",
+    "Storm",
+    "Panthers",
+    "Bears"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R18-M01",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R18-M02",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R18-M03",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R18-M04",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    },
+    {
+     "match_id": "2027-R18-M05",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "Accor Stadium, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 19,
+   "dates": "2027-07-09 to 2027-07-11",
+   "origin_tag": "POST_ORIGIN_3",
+   "match_count": 7,
+   "bye_count": 4,
+   "byes": [
+    "CBY",
+    "SOU",
+    "SYD",
+    "WTI"
+   ],
+   "bye_teams": [
+    "Bulldogs",
+    "Rabbitohs",
+    "Roosters",
+    "Wests Tigers"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R19-M01",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R19-M02",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R19-M03",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R19-M04",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R19-M05",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R19-M06",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "4 Pines Park, Sydney"
+    },
+    {
+     "match_id": "2027-R19-M07",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "HBF Park, Perth"
+    }
+   ]
+  },
+  {
+   "round": 20,
+   "dates": "2027-07-15 to 2027-07-17",
+   "origin_tag": "RUN_HOME_START",
+   "match_count": 7,
+   "bye_count": 4,
+   "byes": [
+    "NQL",
+    "NZL",
+    "PAR",
+    "SGI"
+   ],
+   "bye_teams": [
+    "Cowboys",
+    "Warriors",
+    "Eels",
+    "Dragons"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R20-M01",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R20-M02",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "Helloworld Stadium, Penrith"
+    },
+    {
+     "match_id": "2027-R20-M03",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R20-M04",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R20-M05",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "HBF Park, Perth"
+    },
+    {
+     "match_id": "2027-R20-M06",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "Leichhardt Oval, Sydney"
+    },
+    {
+     "match_id": "2027-R20-M07",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    }
+   ]
+  },
+  {
+   "round": 21,
+   "dates": "2027-07-22 to 2027-07-24",
+   "origin_tag": null,
+   "match_count": 8,
+   "bye_count": 2,
+   "byes": [
+    "CRO",
+    "PER"
+   ],
+   "bye_teams": [
+    "Sharks",
+    "Bears"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R21-M01",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R21-M02",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "4 Pines Park, Sydney"
+    },
+    {
+     "match_id": "2027-R21-M03",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "Helloworld Stadium, Penrith"
+    },
+    {
+     "match_id": "2027-R21-M04",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "Go Media Stadium, Auckland"
+    },
+    {
+     "match_id": "2027-R21-M05",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R21-M06",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R21-M07",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R21-M08",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "Allianz Stadium, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 22,
+   "dates": "2027-07-29 to 2027-07-31",
+   "origin_tag": null,
+   "match_count": 8,
+   "bye_count": 2,
+   "byes": [
+    "CAN",
+    "PEN"
+   ],
+   "bye_teams": [
+    "Raiders",
+    "Panthers"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R22-M01",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R22-M02",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "Go Media Stadium, Auckland"
+    },
+    {
+     "match_id": "2027-R22-M03",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R22-M04",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R22-M05",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R22-M06",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    },
+    {
+     "match_id": "2027-R22-M07",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "WIN Stadium, Wollongong"
+    },
+    {
+     "match_id": "2027-R22-M08",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "CommBank Stadium, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 23,
+   "dates": "2027-08-05 to 2027-08-07",
+   "origin_tag": null,
+   "match_count": 8,
+   "bye_count": 2,
+   "byes": [
+    "DOL",
+    "NEW"
+   ],
+   "bye_teams": [
+    "Dolphins",
+    "Knights"
+   ],
+   "matches": [
+    {
+     "match_id": "2027-R23-M01",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R23-M02",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R23-M03",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R23-M04",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R23-M05",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R23-M06",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R23-M07",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R23-M08",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "4 Pines Park, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 24,
+   "dates": "2027-08-12 to 2027-08-15",
+   "origin_tag": "FINALS_RUN_HOME",
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R24-M01",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R24-M02",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "Go Media Stadium, Auckland"
+    },
+    {
+     "match_id": "2027-R24-M03",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R24-M04",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    },
+    {
+     "match_id": "2027-R24-M05",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R24-M06",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "HBF Park, Perth"
+    },
+    {
+     "match_id": "2027-R24-M07",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R24-M08",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "Jubilee Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R24-M09",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "Campbelltown Sports Stadium, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 25,
+   "dates": "2027-08-19 to 2027-08-22",
+   "origin_tag": "FINALS_RUN_HOME",
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R25-M01",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "PAR",
+     "away_team": "Eels",
+     "venue": "Helloworld Stadium, Penrith"
+    },
+    {
+     "match_id": "2027-R25-M02",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R25-M03",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "CBY",
+     "away_team": "Bulldogs",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R25-M04",
+     "home_code": "SOU",
+     "home_team": "Rabbitohs",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R25-M05",
+     "home_code": "BRI",
+     "home_team": "Broncos",
+     "away_code": "DOL",
+     "away_team": "Dolphins",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R25-M06",
+     "home_code": "MEL",
+     "home_team": "Storm",
+     "away_code": "CRO",
+     "away_team": "Sharks",
+     "venue": "AAMI Park, Melbourne"
+    },
+    {
+     "match_id": "2027-R25-M07",
+     "home_code": "GLD",
+     "home_team": "Titans",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "Cbus Super Stadium, Gold Coast"
+    },
+    {
+     "match_id": "2027-R25-M08",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "MAN",
+     "away_team": "Sea Eagles",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R25-M09",
+     "home_code": "PER",
+     "home_team": "Bears",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "HBF Park, Perth"
+    }
+   ]
+  },
+  {
+   "round": 26,
+   "dates": "2027-08-26 to 2027-08-29",
+   "origin_tag": "FINALS_RUN_HOME",
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R26-M01",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "CAN",
+     "away_team": "Raiders",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R26-M02",
+     "home_code": "NZL",
+     "home_team": "Warriors",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "Go Media Stadium, Auckland"
+    },
+    {
+     "match_id": "2027-R26-M03",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R26-M04",
+     "home_code": "SGI",
+     "home_team": "Dragons",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "Jubilee Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R26-M05",
+     "home_code": "NQL",
+     "home_team": "Cowboys",
+     "away_code": "SYD",
+     "away_team": "Roosters",
+     "venue": "Queensland Country Bank Stadium, Townsville"
+    },
+    {
+     "match_id": "2027-R26-M06",
+     "home_code": "WTI",
+     "home_team": "Wests Tigers",
+     "away_code": "PEN",
+     "away_team": "Panthers",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R26-M07",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "NEW",
+     "away_team": "Knights",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R26-M08",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "Suncorp Stadium, Brisbane"
+    },
+    {
+     "match_id": "2027-R26-M09",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "4 Pines Park, Sydney"
+    }
+   ]
+  },
+  {
+   "round": 27,
+   "dates": "2027-09-02 to 2027-09-05",
+   "origin_tag": "FINALS_RUN_HOME",
+   "match_count": 9,
+   "bye_count": 0,
+   "byes": [],
+   "bye_teams": [],
+   "matches": [
+    {
+     "match_id": "2027-R27-M01",
+     "home_code": "CBY",
+     "home_team": "Bulldogs",
+     "away_code": "SGI",
+     "away_team": "Dragons",
+     "venue": "Accor Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R27-M02",
+     "home_code": "CAN",
+     "home_team": "Raiders",
+     "away_code": "WTI",
+     "away_team": "Wests Tigers",
+     "venue": "GIO Stadium, Canberra"
+    },
+    {
+     "match_id": "2027-R27-M03",
+     "home_code": "SYD",
+     "home_team": "Roosters",
+     "away_code": "SOU",
+     "away_team": "Rabbitohs",
+     "venue": "Allianz Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R27-M04",
+     "home_code": "NEW",
+     "home_team": "Knights",
+     "away_code": "NQL",
+     "away_team": "Cowboys",
+     "venue": "McDonald Jones Stadium, Newcastle"
+    },
+    {
+     "match_id": "2027-R27-M05",
+     "home_code": "CRO",
+     "home_team": "Sharks",
+     "away_code": "NZL",
+     "away_team": "Warriors",
+     "venue": "Ocean Protect Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R27-M06",
+     "home_code": "MAN",
+     "home_team": "Sea Eagles",
+     "away_code": "BRI",
+     "away_team": "Broncos",
+     "venue": "4 Pines Park, Sydney"
+    },
+    {
+     "match_id": "2027-R27-M07",
+     "home_code": "PEN",
+     "home_team": "Panthers",
+     "away_code": "PER",
+     "away_team": "Bears",
+     "venue": "Helloworld Stadium, Penrith"
+    },
+    {
+     "match_id": "2027-R27-M08",
+     "home_code": "PAR",
+     "home_team": "Eels",
+     "away_code": "MEL",
+     "away_team": "Storm",
+     "venue": "CommBank Stadium, Sydney"
+    },
+    {
+     "match_id": "2027-R27-M09",
+     "home_code": "DOL",
+     "home_team": "Dolphins",
+     "away_code": "GLD",
+     "away_team": "Titans",
+     "venue": "Suncorp Stadium, Brisbane"
+    }
+   ]
+  }
+ ],
+ "_source": "User's Google Drive Moneyball folder (fixtures_2027.json, 4 Dec 2026). Codes mapped to the engine's (GCT->GLD, WST->WTI, NZW->NZL, STG->SGI, NQC->NQL). Checked: every club once per round, 24 games each, byes match Zero Tackle's per-round counts, R1/R4/R8/R11 games match news reports."
+}

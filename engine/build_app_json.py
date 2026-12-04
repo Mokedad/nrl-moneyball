@@ -106,9 +106,11 @@ print('dropped',_before-len(out),'players leaving the NRL')
 json.dump(out,open('/home/claude/data/players_2027_app.json','w'),separators=(',',':'))
 rounds={r:[MU.game_card(a,b,MT) for a,b in g] for r,g in FX.items()}
 _b27=json.load(open(os.path.join(os.path.dirname(__file__),'..','data','2027','byes_2027.json')))
-rounds27={'1':[MU.game_card(a,b,MT) for a,b in _b27['r1']]}
+_fx27=json.load(open(os.path.join(os.path.dirname(__file__),'..','data','2027','fixtures_2027.json')))
+rounds27={str(r['round']):[MU.game_card(m['home_code'],m['away_code'],MT) for m in r['matches']] for r in _fx27['rounds']}
+byes_by_round27={str(r['round']):r['byes'] for r in _fx27['rounds']}
 json.dump({'round':NOW_ROUND,'season':2026,'games':rounds[str(NOW_ROUND)],'rounds':rounds,
-           'rounds2027':rounds27,'byes2027':_b27['byes'],'games2027':_b27['games_per_round']},open('/home/claude/data/matchups_app.json','w'),separators=(',',':'))
+           'rounds2027':rounds27,'byeTeams2027':byes_by_round27,'byes2027':_b27['byes'],'games2027':_b27['games_per_round']},open('/home/claude/data/matchups_app.json','w'),separators=(',',':'))
 print(Counter(d['sym'] for d in out))
 for s in ['BRICK WALL','ROCKET','LIVEWIRE','TICKING CLOCK','SIREN']:
     L=[d for d in out if d['sym']==s and d['casualty_status']=='FIT']; L.sort(key=lambda d:-d['avg_score'])

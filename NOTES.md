@@ -59,3 +59,8 @@
 - App sends `context` (team, cash, trades, rules sheet from FORMATS), 6 turns of history. Thumbs up/down POST /feedback, read with GET /feedback (KV `fb:log`, last 300).
 - Test set: open www.forty20.au/#asktest (20 questions, uses Ask quota).
 - Not done: streaming answers.
+
+## Monetisation decision (5 Dec 2026)
+- Forty20 stays free for now. Sponsor plan to be worked out later (weekly feature sponsor, sponsored Forty20 league, tip button). No betting ads.
+- Before opening Ask to the public: per-user daily cap (about 3 a day on Flash-Lite), a global daily cap in the Worker, engine answers simple filter questions without AI, Google Cloud budget alert. Optional Season Pass later (bigger model, fair-use cap ~30 a day, A$29-39).
+- Cost estimates (unmeasured): ~1.3 US cents per question on Flash-Lite, ~4.5 US cents on the bigger Flash at 2027 prices.

@@ -910,7 +910,7 @@ const m=document.querySelector("main");if(m){m.classList.remove("swl","swr");voi
 document.addEventListener("touchstart",(e)=>{box=e.target.closest(".tipbox");if(!box||e.touches.length!==1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
 document.addEventListener("touchend",(e)=>{if(!box)return;const t=e.changedTouches[0];const dx=t.clientX-x0,dy=t.clientY-y0;const el=box;box=null;
 if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){el.classList.add(dx>0?"gone-r":"gone-l");setTimeout(()=>{const id=el.dataset.tbox;set(id==="BYENOTE"?{byeNoteOff:true}:{tip:null});},180);}},{passive:true});})();
-function render(){applyGame();
+function render(){applyGame();if(st.tab==="ask")document.body.classList.remove("navhide");
 const t=st.tab;let head=`<header><div class="brand"><div><b>FORTY<span>20</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:auto;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
 let ctrl="";if(t==="engine")ctrl=engineCtrl();
 head+=`</header>`;
@@ -998,7 +998,8 @@ fetch("players.json").then((r)=>r.json()).then((d)=>{DATA=FAN=d;DATA_GAME="fanta
 fetch("matchups.json").then((r)=>r.json()).then((m)=>{MU=m;render();}).catch(()=>{});
 const applyColl=()=>{window.__quiet=Date.now()+600;document.querySelectorAll(".sechead").forEach((h)=>{const sec=h.parentElement,b=h.querySelector("[data-coll]");if(sec&&b)sec.classList.toggle("collapsed",collapsed(b.dataset.coll));});};
 const _appEl=document.getElementById("app");if(_appEl)new MutationObserver(applyColl).observe(_appEl,{childList:true});
-(()=>{let last=0;addEventListener("scroll",()=>{if(Date.now()<(window.__quiet||0))return;const y=Math.max(0,scrollY),d=y-last;if(Math.abs(d)<6&&y>60)return;if(y<60)document.body.classList.remove("navhide");else if(d>0)document.body.classList.add("navhide");else if(d<0)document.body.classList.remove("navhide");last=y;},{passive:true});})();
+(()=>{let last=0;addEventListener("scroll",()=>{if(st.tab==="ask"){document.body.classList.remove("navhide");return;}// Ask tab: nav and Ask bar stay fixed
+if(Date.now()<(window.__quiet||0))return;const y=Math.max(0,scrollY),d=y-last;if(Math.abs(d)<6&&y>60)return;if(y<60)document.body.classList.remove("navhide");else if(d>0)document.body.classList.add("navhide");else if(d<0)document.body.classList.remove("navhide");last=y;},{passive:true});})();
 </script>
 </body>
 </html>

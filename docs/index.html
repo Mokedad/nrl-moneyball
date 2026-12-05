@@ -363,6 +363,9 @@ header{padding-top:calc(env(safe-area-inset-top)*1 + 10px)!important}
 nav{transition:transform .22s ease}.askbar{transition:transform .22s ease}
 body.navhide nav{transform:translate(-50%,120%)}body.navhide .askbar{transform:translate(-50%,160%)}
 section.sec.collapsed>:not(.sechead){display:none}
+/* Laptop SuperCoach field: compact tiles, height-led, about 2.8x as wide as tall */
+@media (min-width:768px){.scg .scc,.scg .scr .scc,.scg .scb .scc,.scg .scbc .scc{width:calc(var(--h)*2.8);max-width:none;min-width:0}
+.scg .scr{gap:calc(var(--h)*.16) calc(var(--h)*.2)}}
 </style>
 </head>
 <body>
@@ -757,6 +760,9 @@ async function runAsk(q){q=(q||"").trim();if(!q)return;if(document.querySelector
    const named=(code)=>{const w=((CLUB[code]||[""])[0]||"").toLowerCase().split(/\s+/).pop().replace(/s$/,"");return !!w&&w.length>2&&q.toLowerCase().indexOf(w)>-1;};
    const left=rp&&rp.move&&rp.move.from&&named(rp.move.from)&&!(rp.move.to&&named(rp.move.to))?rp.move.from:null;
    if(rp){f.replaceOf=[rp.player_id];f.replacing=[rp];f.role=true;f.ids=null;f.pos=f.pos||rp.positions[0];f.team=left||f.team||rp.team;f.label=["replacing "+(rp.full_name||rp.name)];
+     // the Worker's ranked picks (1st best chance, 2nd next in line, 3rd outside chance), in its order, with its answer
+     const picks=(j.replacements||[]).map((x)=>DATA.find((p)=>(p.full_name||p.name).toLowerCase()===String(x.player||"").toLowerCase())).filter((p)=>p&&p.player_id!==rp.player_id);
+     if(picks.length){f.ids=picks.map((p)=>p.player_id);f.rank=f.ids.slice();done();return showAsk(shown,f,j.answer||"",(j.news||[]).filter((n)=>n.url).slice(0,3));}
      done();return showAsk(shown,f,"",(j.news||[]).filter((n)=>n.url).slice(0,3));}
    if(s.exclude&&s.exclude.length)f.replaceOf=DATA.filter((p)=>s.exclude.map((n)=>n.toLowerCase()).indexOf((p.full_name||p.name).toLowerCase())>-1).map((p)=>p.player_id);
    const srcs=(j.sources||[]).slice(0,3).map((x)=>({note:"source",url:x.url}));done();return showAsk(shown,f,j.answer||"",(j.news||[]).filter((n)=>n.url).concat(srcs));}
@@ -771,11 +777,12 @@ function followupsFor(f){
 function showAsk(q,f,say0,news){
 let L=f.ids?DATA.filter((p)=>f.ids.indexOf(p.player_id)>-1):DATA.filter((p)=>p.casualty_status==="FIT"&&p.matches>=(f.minMatches||(f.role?1:3)));
 if(f.replaceOf)L=L.filter((p)=>f.replaceOf.indexOf(p.player_id)<0);
-if(f.pos)L=L.filter((p)=>p.positions.indexOf(f.pos)>-1);if(f.team)L=L.filter((p)=>p.team===f.team);if(f.max)L=L.filter((p)=>p.current_price<=f.max);
+if(f.rank)L=L.slice().sort((a,b)=>f.rank.indexOf(a.player_id)-f.rank.indexOf(b.player_id));
+else{if(f.pos)L=L.filter((p)=>p.positions.indexOf(f.pos)>-1);if(f.team)L=L.filter((p)=>p.team===f.team);if(f.max)L=L.filter((p)=>p.current_price<=f.max);
 if(f.min)L=L.filter((p)=>p.current_price>=f.min);
 if(f.sym)L=L.filter((p)=>p.sym===f.sym);if(f.rising)L=L.filter((p)=>p.coach_call==="rising");
 if(f.role)L=L.slice().sort((a,b)=>(b.mins_3g-a.mins_3g)||(b.avg_score-a.avg_score));
-else if(f.cap)L=L.filter((p)=>p.cap).sort((a,b)=>a.cap-b.cap);else if(f.sort==="current_price")L=L.slice().sort((a,b)=>a.current_price-b.current_price);else L=L.slice().sort((a,b)=>(b[f.sort]-a[f.sort])||(b.avg_score-a.avg_score));
+else if(f.cap)L=L.filter((p)=>p.cap).sort((a,b)=>a.cap-b.cap);else if(f.sort==="current_price")L=L.slice().sort((a,b)=>a.current_price-b.current_price);else L=L.slice().sort((a,b)=>(b[f.sort]-a[f.sort])||(b.avg_score-a.avg_score));}
 let say=say0||"";
 if(!say0&&f.replacing){const who=f.replacing.map((p)=>p.name.split(". ").pop()).join(" & ");const club=f.team?CLUB[f.team][0]:"";const other=f.replacing.some((p)=>p.team!==f.team)&&f.team;
 say=`Who gets the game time at ${club||"their club"} if ${who} isn't playing. Ranked by minutes over the last 3 rounds`+(other?`. ${who} plays for ${CLUB[f.replacing[0].team][0]}, so this shows ${club}.`:".");}
@@ -876,7 +883,7 @@ if(bg)bg.addEventListener("touchmove",(e)=>{if(e.target===bg)e.preventDefault();
 function fitField(){const ck=document.querySelector(".cockpit");if(!ck)return;const nav=document.querySelector("nav");const navH=nav?nav.offsetHeight:0;const wide=innerWidth>=768;
 const room=()=>innerHeight-(wide?0:navH)-6;const bottom=(el)=>el.getBoundingClientRect().bottom+scrollY;
 const g=document.querySelector(".scg");
-if(g){let h=wide?80:84;g.style.setProperty("--h",h+"px");while(h>26&&bottom(g)>room()){h-=1;g.style.setProperty("--h",h+"px");}return;}
+if(g){let h=wide?80:84;const floor=wide?46:26;g.style.setProperty("--h",h+"px");while(h>floor&&bottom(g)>room()){h-=1;g.style.setProperty("--h",h+"px");}return;}
 const pt=document.querySelector(".cockpit .pitch");if(!pt)return;const dg=document.querySelector(".dugout");
 const em=document.querySelector(".emgs.open");if(em)em.style.display="none";
 let a=wide?84:96;const min=28;

@@ -2,13 +2,17 @@
 // Turns a plain-English question into a filter for the app, using Google Search grounding for current NRL news.
 // The app runs the filter itself; this worker only translates and returns news links.
 // Secret: GEMINI_API_KEY (`wrangler secret put GEMINI_API_KEY`), from aistudio.google.com.
-// Vars: ALLOWED_ORIGIN (https://mokedad.github.io), GEMINI_MODEL (default below; check it is still free-tier and supports search), SEASON (current season year, e.g. 2026; change each new season).
+// Vars: ALLOWED_ORIGIN (https://mokedad.github.io), GEMINI_MODEL (default below; check it is still free-tier and supports search), SEASON (current season year, default 2027; change each new season).
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 const SYSTEM = `You translate NRL Fantasy / SuperCoach questions into a filter for an app.
 You get the user's question, the list of players (compact arrays), the allowed position codes and club codes.
-Only use news from the season given in "season" and later. If the question is about an earlier season, say so in "answer" and leave the filter empty. Use Google Search ONLY when the question needs current news (injuries, suspensions, dropped, rested, new halves, team changes, byes). Prefer NRL.com and major NRL news sites. Use at most 3 searches.
+Tense decides the season:
+- Present or future wording ("is", "are", "currently", "now", "for now", "best cheapie to get", "who should I get", "who is"): use news from "season_now" (2027) and later. Use the player list's stats as the latest available, and say in "answer" that the stats are from last season when that matters.
+- Past wording ("was", "were", "did", "last season", "in 2026", "who had"): use "season_past" (2026) only.
+- Other earlier years: say in "answer" that this app only covers 2026 onward, and leave the filter empty.
+Use Google Search ONLY when the question needs current news (injuries, suspensions, dropped, rested, new halves, team changes, byes). Prefer NRL.com and major NRL news sites. Use at most 3 searches.
 Return ONLY one JSON object, no prose, no code fence, in this shape:
 {"filter":{"replace":null|"Full Name","pos":null|"CODE","team":null|"CODE","max":null|number_in_dollars,"min":null|number_in_dollars,"sort":"avg_score"|"avg_3g"|"mins_3g"|"current_price","role":true|false,"minMatches":number,"players":["Full Name"],"exclude":["Full Name"]},"answer":"one plain sentence answering the question","news":[{"player":"Full Name or empty","note":"one short line","url":"https://..."}]}
 Rules:
@@ -46,7 +50,8 @@ export default {
 
     const prompt = SYSTEM + "\n\n" + JSON.stringify({
       question: q,
-      season: env.SEASON || "2026",
+      season_now: env.SEASON || "2027",
+      season_past: "2026",
       positions: body.positions || [],
       clubs: body.clubs || [],
       columns: ["name", "club", "positions", "price", "avg_3g", "avg_score", "mins_3g", "matches", "status"],

@@ -368,6 +368,7 @@ section.sec.collapsed>:not(.sechead){display:none}
 .scg .scr{gap:calc(var(--h)*.16) calc(var(--h)*.2)}}
 /* Phone SuperCoach field: bench cards match the field cards */
 @media (max-width:767px){.scg .scb .scc,.scg .scbc .scc{width:var(--cw,65%);min-width:0}}
+.fbk{display:flex;align-items:center;gap:6px;margin:2px 0 14px;font-size:12px;color:#5B6B62}.fbk button{border:1px solid #D9E2DC;background:#fff;border-radius:999px;padding:3px 10px;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -748,12 +749,58 @@ function matchups(){if(!MU)return `<p class="note">Loading matchups…</p>`;cons
 return `<section class="sec"><div class="seg" style="grid-template-columns:1fr 1fr">${[2027,2026].map((y)=>`<button class="${yr===y?"on":""}" data-season="${y}">${y}${y===2027?" draw":" season"}</button>`).join("")}</div><div class="row" style="justify-content:center;gap:12px"><button class="x" data-mur="${RS[Math.max(0,i-1)]}" aria-label="Previous round" ${i<=0?"disabled style=opacity:.3":""}>‹</button><b class="num" style="font-size:22px;min-width:110px;text-align:center">${yr} · R${r}</b><button class="x" data-mur="${RS[Math.min(RS.length-1,i+1)]}" aria-label="Next round" ${i>=RS.length-1?"disabled style=opacity:.3":""}>›</button></div>${yr===2027&&MU.byeTeams2027&&(MU.byeTeams2027[r]||[]).length?`<div class="byes"><span class="lbl">BYE</span>${MU.byeTeams2027[r].map((c)=>clubTag(c)).join("")}</div>`:""}${secH("MATCHUPS","🆚","Points each club gives up to a position, vs what those players usually score. A Fantasy edge, not betting odds, and only a tiebreaker: it weakly carried over within 2026.")}
 ${games.map((g)=>`<div class="mu"><div class="row" style="gap:6px">${clubTag(g.home)}<span style="font-size:11px;color:#5B6B62">v</span>${clubTag(g.away)}</div>
 ${(g.home==="PER"||g.away==="PER")?`<span style="color:#5B6B62;font-weight:600">Bears game: neutral until 2027 trial data.</span>`:g.edges.length?g.edges.map((t)=>`<span style="color:${/ -\d/.test(t)?"#C0262D":"#16803C"}">${E(t)}</span>`).join(""):`<span style="color:#5B6B62;font-weight:600">No big edge either way.</span>`}</div>`).join("")}</section>`;}
+document.addEventListener("click",(e)=>{const b=e.target.closest("[data-fb]");if(!b)return;const m=st.convo[+b.dataset.fb];if(!m||m.fb)return;
+ m.fb=+b.dataset.v;render();if(!ASK_URL)return;
+ fetch(ASK_URL.replace(/\/?$/,"/")+"feedback",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({vote:m.fb,q:m.q,answer:m.say,game:st.game,mode:m.mode,players:(m.ids||[]).map((id)=>{const p=byId(id);return p?(p.full_name||p.name):"";}).filter(Boolean)})}).catch(()=>{});});
+// ---- Ask test set: open www.forty20.au/#asktest to run these against the live Worker ----
+// Each case is checked automatically where it can be; read the answers too. Uses your current game (Fantasy/SuperCoach) and team.
+const ASK_TESTS=[
+ {q:"how do bye rounds work?",want:"none"},
+ {q:"when should I make my trades each week?",want:"none"},
+ {q:"what's a breakeven?",want:"none"},
+ {q:"how does scoring work for tackles?",want:"none"},
+ {q:"is he worth it?",want:"clarify"},
+ {q:"compare Jojo Fifita and Phillip Sami",want:"has",names:["Jojo Fifita","Phillip Sami"]},
+ {q:"which one is better in your opinion?",prev:[{q:"compare Jojo Fifita and Phillip Sami",answer:"Fifita averaged 45.7, Sami 43.3.",players:["Jojo Fifita","Phillip Sami"]}],want:"pick",names:["Jojo Fifita","Phillip Sami"]},
+ {q:"who is better, Nathan Cleary or Cameron Munster?",want:"pick",names:["Nathan Cleary","Cameron Munster"]},
+ {q:"best value forward under $500k",want:"players",max:500000,pos:["MID","EDG","HOK"]},
+ {q:"cheap halves under 450k",want:"players",max:450000,pos:["HLF"]},
+ {q:"safest floor middles",want:"players",pos:["MID"]},
+ {q:"best cash cow centres",want:"players",pos:["CTR"]},
+ {q:"who was the top scoring hooker in 2026?",want:"players",pos:["HOK"]},
+ {q:"what about Terrell May?",prev:[{q:"safest floor middles",answer:"Two high-floor middles.",players:["Payne Haas","Patrick Carrigan"]}],want:"has",names:["Terrell May"]},
+ {q:"is Reece Walsh worth the price?",want:"has",names:["Reece Walsh"]},
+ {q:"Nathan Cleary got injured, who replaces him?",want:"replace"},
+ {q:"who should I captain this week?",want:"players"},
+ {q:"who should I sell from my team?",want:"any"},
+ {q:"how much cash do I have left?",want:"any"},
+ {q:"should I start with 2 or 3 premium halves?",want:"any"}];
+async function runAskTests(){const out=document.getElementById("app");const res=[];const nm=(n)=>String(n||"").toLowerCase();
+ const draw=()=>{out.innerHTML=`<div class="ask" style="padding:16px"><h2 class="num">ASK TEST SET · ${st.game.toUpperCase()}</h2><p class="note">${res.filter((r)=>r.ok===true).length} passed · ${res.filter((r)=>r.ok===false).length} failed · ${ASK_TESTS.length-res.length} to go. Each question uses your Ask quota. Read the answers too: the checks only catch the obvious.</p>${res.map((r,i)=>`<div class="box" style="margin:8px 0;border-left:4px solid ${r.ok===true?"#16803C":r.ok===false?"#C0262D":"#B9C5BC"}"><b>${i+1}. ${E(r.q)}</b> <span class="note">${E(r.why)}${r.mode?" · "+E(r.mode):""}</span><p class="ans" style="font-size:15px">${E(r.say||"")}</p><span class="note">${E((r.players||[]).join(", "))}</span></div>`).join("")}</div>`;};
+ draw();
+ for(const t of ASK_TESTS){let r={q:t.q,ok:null,why:"",players:[]};
+  try{const resp=await fetch(ASK_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q:t.q,history:t.prev||[],context:askContext(),positions:ASK_POS,clubs:Object.keys(CLUB),columns:ASK_COLS,players:askPack()})});
+   const j=await resp.json();const f=j.filter||{};r.say=j.clarify||j.answer;r.mode=j.mode;r.players=f.players||[];
+   const P=r.players.map((n)=>DATA.find((p)=>nm(p.full_name||p.name)===nm(n))).filter(Boolean);
+   if(!resp.ok){r.ok=false;r.why="error "+(j.error||resp.status);}
+   else if(t.want==="none"){r.ok=!r.players.length&&!j.clarify;r.why=r.ok?"no player cards":j.clarify?"asked instead of answering":"named players on a general question";}
+   else if(t.want==="clarify"){r.ok=!!j.clarify;r.why=r.ok?"asked to clarify":"did not ask which player";}
+   else if(t.want==="has"){r.ok=t.names.every((n)=>r.players.map(nm).indexOf(nm(n))>-1);r.why=r.ok?"right players":"missing "+t.names.join(" / ");}
+   else if(t.want==="pick"){r.ok=t.names.every((n)=>r.players.map(nm).indexOf(nm(n))>-1)&&/\d/.test(r.say||"");r.why=r.ok?"picked "+r.players[0]+" with stats":"no clear pick with stats";}
+   else if(t.want==="replace"){r.ok=!!f.replace&&(j.replacements||[]).length>0;r.why=r.ok?"ranked "+(j.replacements||[]).length+" picks":"no ranked replacements";}
+   else if(t.want==="players"){const okPos=!t.pos||P.every((p)=>p.positions.some((x)=>t.pos.indexOf(x)>-1));const okMax=!t.max||P.every((p)=>p.current_price<=t.max);
+    r.ok=r.players.length>0&&okPos&&okMax;r.why=!r.players.length?"no players":!okPos?"wrong position":!okMax?"over budget":"fits the brief";}
+   else{r.ok=!!r.say;r.why=r.ok?"answered":"no answer";}
+  }catch(e){r.ok=false;r.why="request failed";}
+  res.push(r);draw();await new Promise((ok)=>setTimeout(ok,2500));}}
+window.addEventListener("hashchange",()=>{if(location.hash==="#asktest"&&ASK_URL&&DATA.length)runAskTests();});
 function ask(){const quick=["Cash cows under $450k","Safest floor middles","Who should I sell?","Captain picks","Rising minutes"];
 let h=`<div class="ask">`;
 if(!st.convo.length)h+=`<div class="box" style="flex-direction:row;align-items:center;gap:10px"><span style="font-size:24px">💬</span><b class="num" style="font-size:22px">ASK THE ENGINE</b></div>`;
 for(const m of st.convo){if(m.pending){h+=`<div class="bub">${E(m.q)}</div><div class="thinking" role="status"><span></span><span></span><span></span><em>Checking news and filtering players…</em></div>`;continue;}
 const L=m.ids.map((id)=>DATA.find((p)=>p.player_id===id)).filter(Boolean);
-h+=`<div class="bub">${E(m.q)}</div>${m.say?`<p class="ans">${E(m.say)}</p>`:""}${(m.news&&m.news.length)?`<ul class="nws">${m.news.map((n)=>`<li>${n.player?`<b>${E(n.player)}</b> `:""}${E(n.note)} <a href="${E(n.url||"")}" target="_blank" rel="noopener">${n.url?"source ↗":""}</a></li>`).join("")}</ul>`:""}${m.answerOnly?"":`<span class="ftag">${E(m.filter)}</span>`}${L.map(card).join("")||(m.answerOnly?"":`<p class="note">Nothing matched. Try fewer words.</p>`)}`;}
+h+=`<div class="bub">${E(m.q)}</div>${m.say?`<p class="ans">${E(m.say)}</p>`:""}${(m.news&&m.news.length)?`<ul class="nws">${m.news.map((n)=>`<li>${n.player?`<b>${E(n.player)}</b> `:""}${E(n.note)} <a href="${E(n.url||"")}" target="_blank" rel="noopener">${n.url?"source ↗":""}</a></li>`).join("")}</ul>`:""}${m.answerOnly?"":`<span class="ftag">${E(m.filter)}</span>`}${L.map(card).join("")||(m.answerOnly?"":`<p class="note">Nothing matched. Try fewer words.</p>`)}`;
+if(m.say&&m.ai)h+=`<div class="fbk">${m.fb?`<span>${m.fb>0?"👍":"👎"} Thanks, noted</span>`:`<span>Good answer?</span><button data-fb="${st.convo.indexOf(m)}" data-v="1" aria-label="Good answer">👍</button><button data-fb="${st.convo.indexOf(m)}" data-v="-1" aria-label="Poor answer">👎</button>`}</div>`;}
 const last=st.convo[st.convo.length-1];
 const chips=!st.convo.length?["Cash cows under $450k","Who should I sell?"]:(last&&!last.pending&&last.followups?last.followups:[]);
 if(chips.length)h+=`<div class="nxt"><span class="lbl">Try next</span>${chips.map((q)=>`<button data-ask="${E(q)}">${E(q)}</button>`).join("")}</div>`;
@@ -761,22 +808,44 @@ h+=`</div>`;return h;}
 const ASK_URL="https://raspy-mountain-c302.clupomoke.workers.dev/";   // set to the Worker URL after deploying worker/ask-worker.js; empty = rules parser only
 const ASK_POS=["HOK","MID","EDG","HLF","CTR","WFB","FRF","HBK","FLB","SR","LK","PR","BR"];
 const ASK_COLS=["name","club","positions","price","avg_3g","avg_score","mins_3g","matches","status","breakeven","floor_5g","ppm","avg_mins","base_avg","price_change","tackles_pg","run_m_pg","kick_m_pg","line_breaks_pg","tries_pg","errors_pg","missed_tackles_pg"];
+// What Ask knows about the user's own game: their squad, cash and trades, plus a rules sheet built from FORMATS.
+function askContext(){const F=FORMATS[st.game];const T=loadTeam();const R=new Set(resIds(T));let tot=0;const players=[];
+ for(const x of slots()){const p=byId(T.s[x.id]);if(!p)continue;tot+=p.current_price||0;
+  players.push({name:p.full_name||p.name,club:p.team,slot:x.lab,on_field:!x.bench,scoring_bench:!!x.bench&&R.has(x.id),captain:T.c===p.player_id,vice:T.v===p.player_id,
+   price:p.current_price,season_avg:p.avg_score,last3_avg:p.avg_3g,breakeven:p.break_even,games:p.matches,status:p.casualty_status||"",bye_rounds:BYE_ROUNDS.filter((r)=>hasBye(p,r))});}
+ const used=(T.trades||[]).length;
+ const team={game:F.name,round_now:ROUND_NOW||"preseason",squad_size:F.squad,picked:players.length,team_value:tot,salary_cap:T.cap?T.cap*1000:null,cash_left:T.cap?T.cap*1000-tot:null,
+  trades_used:used,trades_left:tradesLeft(used,ROUND_NOW||1),players:players};
+ const lines=F.lines.map(([lab,el,n])=>`${lab} ${n}${el?" ("+el.join("/")+")":" (any position)"}`).join(", ");
+ const rules=[`Game: ${F.name}. Season 2027, the app is in preseason; 2027 official rules may differ, so say "check the official 2027 rules" when a rule decides the answer.`,
+  `Squad: ${F.squad} players. On field: ${lines}.`,
+  st.game==="supercoach"?"Bench: 12 position-locked bench spots. You name 4 reserves; the best 17 of the 18 named players score. The other 8 bench players do not score."
+   :"Bench: 4 interchange players who score and 4 emergencies who only cover a non-playing starter. The 17 starters plus interchange count.",
+  "Captain scores double; the vice-captain's score doubles instead if the captain doesn't play.",
+  st.game==="supercoach"?"Trades: 46 for the season (from the user's 2027 brief; 2026 was 40 plus boosts), 2 a round and 3 in bye rounds."
+   :"Trades: unlimited before the first lockout, then 2 a round in rounds 1-6, 3 in rounds 7-12, 4 from round 13; 44 for the season (36 usable to round 19), as of the last published guidelines.",
+  `Bye rounds the app plans for in 2027: ${BYE_ROUNDS.join(", ")}. Players with byes score 0 that round, so spread byes and keep enough non-bye players.`,
+  "Prices move each round from recent scores against the price. Breakeven (BE) is the score needed to hold price: above it the price rises, below it falls. Cash cows are cheap players scoring well above their BE; sell them when their BE catches up to their scoring. Rookies and cheap players with secure minutes make cash early; premiums with high floors win points.",
+  st.game==="supercoach"?"SuperCoach points (from 2026 data): try 17, try assist 12, last touch assist 4, goal 4, field goal 5 (2-pointer 10), tackle 1, missed tackle -1, tackle bust 2, forced drop-out 6, offload 4 (ineffective 2), line break 10, line-break assist 8, 40/20 10, hit-up 8m+ 2, hit-up under 8m 1, intercept 5, penalty -2, error -2, sin bin -8, kick dead -3. Base stats (tackles, hit-ups) give a high floor."
+   :"NRL Fantasy points (approximate, unofficial): try 8, try assist 5, goal 2, line break 4, line-break assist 2, tackle 1, missed tackle -2, tackle bust 2, offload about 4, 1 point per 10 run metres, about 1 point per 30 kick metres, error -2, penalty -2. Tackles and metres give a high floor; goal kickers and long kickers get a big base."].join("\n");
+ return {game:st.game,team:team,rules:rules};}
 function askPack(){return DATA.map((p)=>{const g=p.pg||{};return [p.full_name||p.name,p.team,(p.positions||[]).join("/"),p.current_price,p.avg_3g,p.avg_score,p.mins_3g,p.matches,p.casualty_status,p.break_even,p.min_5g,p.ppm,p.avg_mins,p.base_score,p.price_change,g.tck,g.run_m,g.kick_m,g.lb,g.t,g.err,g.mt];});}
 async function runAsk(q){q=(q||"").trim();if(!q)return;if(document.querySelector(".thinking"))return;
  const shown=q;const prev=st.convo.filter((m)=>!m.pending&&m.q).slice(-1)[0];
  if(prev&&(/^(what about|how about|what of|who about|and what|and )/i.test(q)||q.split(/\s+/).length<=3))q=prev.q+" | follow-up: "+q;
  // last few turns go to the Worker so it can resolve "which one", "him", "the two of them"
  const nm=(id)=>{const p=byId(id);return p?(p.full_name||p.name):null;};
- const history=st.convo.filter((m)=>!m.pending&&m.q).slice(-3).map((m)=>({q:m.q,answer:String(m.say||"").slice(0,400),players:(m.ids||[]).map(nm).filter(Boolean)}));
- const pid=Date.now();st.convo=st.convo.concat([{pid:pid,q:shown,pending:true}]).slice(-6);render();window.scrollTo(0,document.body.scrollHeight);
+ const history=st.convo.filter((m)=>!m.pending&&m.q).slice(-6).map((m)=>({q:m.q,answer:String(m.say||"").slice(0,800),players:(m.ids||[]).map(nm).filter(Boolean)}));
+ const pid=Date.now();st.convo=st.convo.concat([{pid:pid,q:shown,pending:true}]).slice(-8);render();window.scrollTo(0,document.body.scrollHeight);
  const done=()=>{st.convo=st.convo.filter((m)=>m.pid!==pid);};
  if(ASK_URL){try{
-  const r=await fetch(ASK_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q:shown,history:history,positions:ASK_POS,clubs:Object.keys(CLUB),columns:ASK_COLS,players:askPack()})});
+  const r=await fetch(ASK_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q:shown,history:history,context:askContext(),positions:ASK_POS,clubs:Object.keys(CLUB),columns:ASK_COLS,players:askPack()})});
   if(r.ok){const j=await r.json();const s=j.filter||{};const names=(s.players||[]).map((n)=>n.toLowerCase());
    const rp=s.replace?DATA.find((p)=>(p.full_name||p.name).toLowerCase()===String(s.replace).toLowerCase()):null;
    const f={label:["AI"],pos:s.pos||null,team:s.team||null,max:s.max||null,min:s.min||null,sort:s.sort||"avg_score",role:!!s.role,
      minMatches:s.minMatches||3,sym:null,rising:false,cap:false,replaceOf:null,replacing:null,
      ids:names.length?DATA.filter((p)=>names.indexOf((p.full_name||p.name).toLowerCase())>-1).map((p)=>p.player_id):null};
+   f.ai=true;f.mode=j.mode||"";
    // the model lists players best first (e.g. a comparison): keep its order
    if(f.ids&&f.ids.length&&f.ids.length<=5)f.rank=f.ids.slice().sort((a,b)=>names.indexOf((byId(a).full_name||byId(a).name).toLowerCase())-names.indexOf((byId(b).full_name||byId(b).name).toLowerCase()));
    // a clarifying question: show it with tappable replies, no player cards
@@ -788,6 +857,7 @@ async function runAsk(q){q=(q||"").trim();if(!q)return;if(document.querySelector
    if(rp){f.replaceOf=[rp.player_id];f.replacing=[rp];f.role=true;f.ids=null;f.pos=f.pos||rp.positions[0];f.team=left||f.team||rp.team;f.label=["replacing "+(rp.full_name||rp.name)];
      // the Worker's ranked picks (1st best chance, 2nd next in line, 3rd outside chance), in its order, with its answer
      const picks=(j.replacements||[]).map((x)=>DATA.find((p)=>(p.full_name||p.name).toLowerCase()===String(x.player||"").toLowerCase())).filter((p)=>p&&p.player_id!==rp.player_id);
+     f.ai=true;f.mode=j.mode||"";
      if(picks.length){f.ids=picks.map((p)=>p.player_id);f.rank=f.ids.slice();done();return showAsk(shown,f,j.answer||"",(j.news||[]).filter((n)=>n.url).slice(0,3));}
      done();return showAsk(shown,f,"",(j.news||[]).filter((n)=>n.url).slice(0,3));}
    if(s.exclude&&s.exclude.length)f.replaceOf=DATA.filter((p)=>s.exclude.map((n)=>n.toLowerCase()).indexOf((p.full_name||p.name).toLowerCase())>-1).map((p)=>p.player_id);
@@ -813,7 +883,7 @@ let say=say0||"";
 if(!say0&&f.replacing){const who=f.replacing.map((p)=>p.name.split(". ").pop()).join(" & ");const club=f.team?CLUB[f.team][0]:"";const other=f.replacing.some((p)=>p.team!==f.team)&&f.team;
 say=`Who gets the game time at ${club||"their club"} if ${who} isn't playing. Ranked by minutes over the last 3 rounds`+(other?`. ${who} plays for ${CLUB[f.replacing[0].team][0]}, so this shows ${club}.`:".");}
 else if(!say0&&f.role)say=`Ranked by minutes over the last 3 rounds${f.team?" for "+CLUB[f.team][0]:""}${f.pos?", "+f.pos:""}.`;
-st.convo=st.convo.concat([{q:q,filter:f.label.join(" · "),say:say,news:(news||[]).slice(0,3),followups:f.followups&&f.followups.length?f.followups:followupsFor(f),answerOnly:!!f.answerOnly,ids:L.slice(0,f.rank?Math.min(5,f.rank.length):3).map((p)=>p.player_id)}]).slice(-6);render();window.scrollTo(0,document.body.scrollHeight);}
+st.convo=st.convo.concat([{q:q,filter:f.label.join(" · "),say:say,news:(news||[]).slice(0,3),followups:f.followups&&f.followups.length?f.followups:followupsFor(f),answerOnly:!!f.answerOnly,ai:!!f.ai,mode:f.mode||"",ids:L.slice(0,f.rank?Math.min(5,f.rank.length):3).map((p)=>p.player_id)}]).slice(-8);render();window.scrollTo(0,document.body.scrollHeight);}
 function sheet(){const s=DATA.find((p)=>p.player_id===st.sel);if(!s)return"";const sy=SYM[s.sym||"NONE"];const h=s.health||{};
 const dot=({OUT:"#C0262D",RETURNING:"#C98A00"})[h.status]||"#16803C";const m=s.matchup;const w=st.watch.indexOf(s.player_id)>-1;
 const mb=m?({GOOD:["#DFF4E5","#16803C"],TOUGH:["#FCE3E3","#C0262D"]})[m.word]||["#EEF1EE","#3D5247"]:null;
@@ -1022,7 +1092,7 @@ document.addEventListener("keydown",(e)=>{if(e.target.id==="askq"&&e.key==="Ente
 document.addEventListener("touchmove",(e)=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
 // double-tap zoom is off via touch-action:manipulation, so fast taps are never swallowed
 document.addEventListener("contextmenu",(e)=>{if(!e.target.closest("input"))e.preventDefault();});
-fetch("players.json").then((r)=>r.json()).then((d)=>{DATA=FAN=d;DATA_GAME="fantasy";loadSC();buildPct();render();}).catch(()=>{document.getElementById("app").innerHTML="<main><p>Couldn't load players.json.</p></main>";});
+fetch("players.json").then((r)=>r.json()).then((d)=>{DATA=FAN=d;DATA_GAME="fantasy";loadSC();buildPct();render();if(location.hash==="#asktest"&&ASK_URL)runAskTests();}).catch(()=>{document.getElementById("app").innerHTML="<main><p>Couldn't load players.json.</p></main>";});
 fetch("matchups.json").then((r)=>r.json()).then((m)=>{MU=m;render();}).catch(()=>{});
 const applyColl=()=>{window.__quiet=Date.now()+600;document.querySelectorAll(".sechead").forEach((h)=>{const sec=h.parentElement,b=h.querySelector("[data-coll]");if(sec&&b)sec.classList.toggle("collapsed",collapsed(b.dataset.coll));});};
 const _appEl=document.getElementById("app");if(_appEl)new MutationObserver(applyColl).observe(_appEl,{childList:true});

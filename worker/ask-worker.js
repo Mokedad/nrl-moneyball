@@ -1,13 +1,16 @@
 // Moneyball Ask: Cloudflare Worker (Gemini), hardened.
 // Secret: GEMINI_API_KEY (`wrangler secret put GEMINI_API_KEY`).
-// Vars: ALLOWED_ORIGIN (https://www.forty20.au), SEASON (default "2027"), GEMINI_MODEL (optional),
+// Vars: ALLOWED_ORIGIN (https://www.forty20.au), SEASON (default "2027"), GEMINI_MODEL (optional, background jobs),
+//       ASK_MODEL (optional, the Ask chat model; default gemini-3.5-flash),
 //       ZT_URL (optional, ZeroTackle stats page; default is the 2026 page), WATCH_URLS (comma-separated news pages).
 // KV binding: STATUS (namespace NRL_TEAM_STATUS).
 // Cron (every 15 min): news watch, ZeroTackle points, hourly breakevens (deferred Tuesday 4-7pm Sydney),
 //   hourly SuperCoach rounds from nrlsupercoachstats.com (minute 30).
-// GET routes: /status, /points, /breakevens, /supercoach (optional ?year=2026).
+// GET routes: /status, /points, /breakevens, /supercoach (optional ?year=2026), /feedback.
+// POST routes: / (Ask), /feedback (thumbs up/down from the app).
 
-const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";   // background jobs (news, breakevens)
+const DEFAULT_ASK_MODEL = "gemini-3.5-flash";     // Ask chat: bigger model, free tier
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const API_REVISION = "2026-05-20";
 const MAX_LLM_PER_RUN = 6;        // Gemini calls per cron tick (free-tier subrequest limits)
@@ -54,18 +57,31 @@ function getSeasonConfig(env) {
   return { seasonNow, seasonPast, ztUrl: env.ZT_URL || ZT_URL_DEFAULT };
 }
 
-function buildSystemPrompt(seasonNow, seasonPast) {
-  return `You translate NRL Fantasy / SuperCoach questions into a filter for an app.
-You get the user's question, the recent conversation ("history": earlier questions, your answers and the players shown), the list of players (compact arrays, columns named in "columns"), the allowed position codes and club codes.
+function buildSystemPrompt(seasonNow, seasonPast, toolsMode) {
+  const intro = toolsMode
+    ? `You are Forty20's NRL Fantasy and SuperCoach assistant: a sharp, friendly analyst who knows the game well. "game" says which game the user is playing.
+You get the user's question, the recent conversation ("history": earlier questions, your answers and the players shown), the allowed position codes and club codes.
 
+Tools (use them; never guess a stat):
+- search_players: find players by position, club, price, name, sorted by average, form, minutes, value, breakeven gap or floor.
+- get_players: full stats for players you name, including per-game stats and recent round scores.
+- get_my_team: the user's own squad, cash, cap and trades. Use it for anything about "my team", "my squad", trades, captains, who to sell or upgrade.
+- get_rules: squad shape, scoring, trades, byes, price changes and breakevens for the selected game. Use it for rules and strategy questions.
+- google_search (when available): current news only (injuries, team lists, suspensions, new clubs).
+Think about what you need, call the tools, then write the final JSON. Players you name must come from tool results.
+`
+    : `You translate NRL Fantasy / SuperCoach questions into a filter for an app.
+You get the user's question, the recent conversation ("history": earlier questions, your answers and the players shown), the list of players (compact arrays, columns named in "columns"), the allowed position codes and club codes.
+`;
+  return intro + `
 Conversation (check this FIRST):
 - The question may follow on from "history". Words like "which one", "who's better", "him", "them", "both", "the first one", "in your opinion", "what about" refer to the players and topic of the most recent turn. Answer in that context; do not ask which players when history already shows them.
 - Ask a clarifying question ONLY when the question cannot be answered even with history, or a wrong guess would mislead (for example "is he worth it?" with no player in history). Then set "clarify" to one short question and "options" to 2 or 3 short tappable replies (each under 40 characters, written as the user would type them), and leave the filter empty. If a sensible default exists, answer instead of asking.
 
 Answer style:
-- "answer" is 2 to 4 short sentences in plain English, answering exactly what was asked.
+- "answer" is 2 to 4 short sentences in plain English (up to 6 for rules or strategy), answering exactly what was asked. Talk like a knowledgeable mate, not a report.
 - Judge players on the WHOLE season first (season average, games played, 5-game floor, minutes, base points), then use the last-3 average only as recent form. When you quote form, also quote the season number, e.g. "70.4 season average (60 over the last 3)".
-- Back each claim with a stat from the player list: per-game tackles, run metres, kick metres, line breaks, tries, errors, price, breakeven, points per minute.
+- Back each claim with a stat from the player data: per-game tackles, run metres, kick metres, line breaks, tries, errors, price, breakeven, points per minute.
 - Lead with the pros (why the pick is good). Mention a con only when it matters: minutes risk, injury or status, a high breakeven, a falling price, a short sample, a new club.
 - Name players ONLY when the question asks for players, names a player, or follows on from players in history. For general questions (rules, strategy, how scoring works, when to trade, bye planning) answer without naming players, set "show_players" to false and leave "filter.players" empty.
 - Do not default to the same star players. Pick the players that best fit the question's position, price, role and club, and do not repeat players from history unless the question is about them.
@@ -149,9 +165,11 @@ async function route(request, env, ctx, cors) {
     if (path === "/breakevens") return kvJson(await env.STATUS.get("be:data"), cors);
     if (path === "/points") return kvJson(await env.STATUS.get("zt:points"), cors);
     if (path === "/supercoach") return supercoachResponse(new URL(request.url).searchParams.get("year"), env, cors);
+    if (path === "/feedback") return kvJson(await env.STATUS.get("fb:log"), cors);
     return json({ error: "not found" }, 404, cors);
   }
   if (request.method !== "POST") return json({ error: "POST only" }, 405, cors);
+  if (path === "/feedback") return handleFeedback(request, env, cors);
   return handleAsk(request, env, ctx, cors);
 }
 
@@ -173,48 +191,233 @@ async function handleAsk(request, env, ctx, cors) {
   if (!q) return json({ error: "no question" }, 400, cors);
 
   const { seasonNow, seasonPast } = getSeasonConfig(env);
-  const prompt =
-    buildSystemPrompt(seasonNow, seasonPast) +
-    "\n\n" +
-    JSON.stringify({
-      question: q,
-      history: cleanHistory(body.history),
-      season_now: seasonNow,
-      season_past: seasonPast,
-      positions: body.positions || [],
-      clubs: body.clubs || [],
-      columns: Array.isArray(body.columns) && body.columns.length ? body.columns.slice(0, 24).map(String) : ["name", "club", "positions", "price", "avg_3g", "avg_score", "mins_3g", "matches", "status"],
-      players: rawPlayers,
-    });
+  const columns = Array.isArray(body.columns) && body.columns.length ? body.columns.slice(0, 30).map(String) : ["name", "club", "positions", "price", "avg_3g", "avg_score", "mins_3g", "matches", "status"];
+  const ctxData = {
+    players: rawPlayers.map((row) => rowToPlayer(row, columns)).filter((p) => p.name),
+    team: body.context && typeof body.context.team === "object" ? body.context.team : null,
+    rules: body.context && typeof body.context.rules === "string" ? body.context.rules.slice(0, 6000) : "",
+    game: body.context && body.context.game === "supercoach" ? "supercoach" : "fantasy",
+  };
+  const base = {
+    question: q,
+    game: ctxData.game,
+    history: cleanHistory(body.history),
+    season_now: seasonNow,
+    season_past: seasonPast,
+    positions: body.positions || [],
+    clubs: body.clubs || [],
+  };
+  const toolPrompt = buildSystemPrompt(seasonNow, seasonPast, true) + "\n\n" + JSON.stringify(base);
+  const legacyPrompt = buildSystemPrompt(seasonNow, seasonPast, false) + "\n\n" + JSON.stringify({ ...base, columns, players: rawPlayers });
 
-  const model = env.GEMINI_MODEL || DEFAULT_MODEL;
-  const callModel = (extra) =>
-    fetch(GEMINI_URL, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY, "Api-Revision": API_REVISION },
-      body: JSON.stringify({ model, input: prompt, tools: [{ type: "google_search" }], ...extra }),
-    });
+  // Tried in order until one works; the first that works is remembered for a day so later questions skip the failures.
+  // Free tier: Google Search is not available for the bigger Flash model, so the search modes fail there and fall through.
+  const model = env.ASK_MODEL || DEFAULT_ASK_MODEL;
+  const modes = [
+    { id: "tools+search", run: () => askWithTools(env, model, toolPrompt, ctxData, true, true) },
+    { id: "tools", run: () => askWithTools(env, model, toolPrompt, ctxData, false, true) },
+    { id: "tools-nothink", run: () => askWithTools(env, model, toolPrompt, ctxData, false, false) },
+    { id: "legacy+search", run: () => askOnce(env, model, legacyPrompt, true) },
+    { id: "legacy", run: () => askOnce(env, model, legacyPrompt, false) },
+    { id: "legacy-lite", run: () => askOnce(env, env.GEMINI_MODEL || DEFAULT_MODEL, legacyPrompt, false) },
+  ];
+  const remembered = await env.STATUS.get("ask:mode");
+  const order = remembered ? [...modes.filter((m) => m.id === remembered), ...modes.filter((m) => m.id !== remembered)] : modes;
 
-  // Higher thinking for Ask; if the API rejects the setting, retry once without it.
-  let r = await callModel({ generation_config: { thinking_level: "high" } });
-  if (r.status === 400) r = await callModel({});
-  if (!r.ok) return json({ error: "model error", status: r.status }, 502, cors);
-
-  const { text, sources } = readOutput(await r.json());
-  const parsed = extractJsonObject(text);
-  if (!parsed) return json({ error: "unparsed" }, 502, cors);
-
-  const out = sanitizeAskResponse(parsed, body, playerIndex);
-  out.sources = sources;
-  return json(out, 200, cors);
+  let lastStatus = 0;
+  for (const mode of order) {
+    const res = await mode.run();
+    if (res.error) {
+      lastStatus = res.status || 0;
+      if (res.status === 429) break;              // rate limited: trying more modes only burns more quota
+      continue;
+    }
+    const parsed = extractJsonObject(res.text);
+    if (!parsed) { lastStatus = 0; continue; }
+    if (mode.id !== remembered) ctx.waitUntil(env.STATUS.put("ask:mode", mode.id, { expirationTtl: 86400 }));
+    const out = sanitizeAskResponse(parsed, body, playerIndex);
+    out.sources = res.sources;
+    out.mode = mode.id;
+    return json(out, 200, cors);
+  }
+  if (remembered) ctx.waitUntil(env.STATUS.delete("ask:mode"));
+  return json({ error: lastStatus === 429 ? "busy" : "model error", status: lastStatus }, 502, cors);
 }
 
-// Last 3 turns of the conversation, trimmed, so follow-ups ("which one is better?") keep their context.
+// One call with the whole player list in the prompt (the older way; used when tool calling is unavailable).
+async function askOnce(env, model, prompt, withSearch) {
+  try {
+    const r = await fetch(GEMINI_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY, "Api-Revision": API_REVISION },
+      body: JSON.stringify({ model, input: prompt, ...(withSearch ? { tools: [{ type: "google_search" }] } : {}), generation_config: { thinking_level: "high" } }),
+    });
+    if (!r.ok) return { error: true, status: r.status };
+    return readOutput(await r.json());
+  } catch (e) {
+    return { error: true, status: 0 };
+  }
+}
+
+// Tool calling: the model asks for the players, team and rules it needs, then writes the answer.
+const ASK_TOOLS = [
+  {
+    type: "function",
+    name: "search_players",
+    description: "Find players matching filters. Returns up to `limit` players with season and form stats. Use this for any question that needs players you do not already know.",
+    parameters: {
+      type: "object",
+      properties: {
+        name: { type: "string", description: "Part of a player's name" },
+        positions: { type: "array", items: { type: "string" }, description: "Position codes, any of them" },
+        club: { type: "string", description: "Club code" },
+        max_price: { type: "number", description: "Dollars" },
+        min_price: { type: "number", description: "Dollars" },
+        min_games: { type: "number" },
+        sort_by: { type: "string", enum: ["avg_score", "avg_3g", "mins_3g", "price", "value", "breakeven_gap", "floor_5g", "ppm"], description: "value = points per $100k; breakeven_gap = last-3 average minus breakeven" },
+        limit: { type: "number", description: "1 to 12, default 8" },
+      },
+    },
+  },
+  {
+    type: "function",
+    name: "get_players",
+    description: "Full stats for up to 5 named players: season and recent averages, minutes, price, breakeven, per-game stats and recent round scores.",
+    parameters: { type: "object", properties: { names: { type: "array", items: { type: "string" } } }, required: ["names"] },
+  },
+  {
+    type: "function",
+    name: "get_my_team",
+    description: "The user's own squad in the selected game: players by position, captain, bench, team value, salary cap and cash left, trades used and left.",
+    parameters: { type: "object", properties: {} },
+  },
+  {
+    type: "function",
+    name: "get_rules",
+    description: "Rules for the selected game: squad shape, bench, scoring, trades, bye rounds, price changes and breakevens.",
+    parameters: { type: "object", properties: {} },
+  },
+];
+
+async function askWithTools(env, model, prompt, ctxData, withSearch, think) {
+  const tools = withSearch ? [...ASK_TOOLS, { type: "google_search" }] : ASK_TOOLS;
+  const gen = think ? { generation_config: { thinking_level: "high" } } : {};
+  let req = { model, input: prompt, tools, ...gen };
+  try {
+    for (let round = 0; round < 5; round++) {
+      const r = await fetch(GEMINI_URL, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY, "Api-Revision": API_REVISION },
+        body: JSON.stringify(req),
+      });
+      if (!r.ok) return { error: true, status: r.status };
+      const data = await r.json();
+      const calls = (data.steps || []).filter((st) => st.type === "function_call");
+      if (!calls.length || data.status === "completed") {
+        const out = readOutput(data);
+        if (out.text) return out;
+        if (!calls.length) return { error: true, status: 0 };
+      }
+      const results = calls.slice(0, 6).map((c) => ({
+        type: "function_result",
+        call_id: c.id,
+        name: c.name,
+        result: JSON.stringify(runAskTool(c.name, c.arguments || {}, ctxData)),
+      }));
+      req = { model, previous_interaction_id: data.id, input: results, tools, ...gen };
+    }
+    return { error: true, status: 0 };
+  } catch (e) {
+    return { error: true, status: 0 };
+  }
+}
+
+// The app sends players as arrays; this turns one into an object using the column names it sent.
+function rowToPlayer(row, columns) {
+  if (!Array.isArray(row)) return row && typeof row === "object" ? row : {};
+  const p = {};
+  columns.forEach((c, i) => { if (row[i] !== undefined && row[i] !== null && row[i] !== "") p[c] = row[i]; });
+  return p;
+}
+
+const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
+
+function brief(p) {
+  const out = { name: p.name, club: p.club, positions: p.positions, price: p.price, season_avg: p.avg_score, last3_avg: p.avg_3g, games: p.matches, mins_last3: p.mins_3g, breakeven: p.breakeven, floor_5g: p.floor_5g, status: p.status };
+  for (const k of Object.keys(out)) if (out[k] === undefined || out[k] === null || out[k] === "") delete out[k];
+  return out;
+}
+
+function runAskTool(name, args, ctxData) {
+  const players = ctxData.players;
+  if (name === "get_rules") return { game: ctxData.game, rules: ctxData.rules || "No rules sheet was sent; answer from general knowledge and say so." };
+  if (name === "get_my_team") return ctxData.team && Array.isArray(ctxData.team.players) && ctxData.team.players.length ? ctxData.team : { empty: true, note: "The user has not picked a team in this game yet." };
+  if (name === "get_players") {
+    const wanted = (Array.isArray(args.names) ? args.names : []).slice(0, 5).map((n) => normName(n));
+    const found = [];
+    for (const w of wanted) {
+      const hit = players.find((p) => normName(p.name) === w) || players.find((p) => normName(p.name).includes(w)) ||
+        players.find((p) => w.split(" ").pop() && normName(p.name).split(" ").pop() === w.split(" ").pop());
+      if (hit && !found.includes(hit)) found.push(hit);
+    }
+    return found.length ? found : { none: true, note: "No player with that name. Try search_players with part of the name." };
+  }
+  if (name === "search_players") {
+    let L = players.slice();
+    if (args.name) { const n = normName(args.name); L = L.filter((p) => normName(p.name).includes(n)); }
+    if (Array.isArray(args.positions) && args.positions.length) {
+      const want = args.positions.map((x) => String(x).toUpperCase());
+      L = L.filter((p) => String(p.positions || "").toUpperCase().split(/[\/,\s]+/).some((x) => want.includes(x)));
+    }
+    if (args.club) L = L.filter((p) => String(p.club || "").toUpperCase() === String(args.club).toUpperCase());
+    if (num(args.max_price) !== null) L = L.filter((p) => num(p.price) !== null && p.price <= args.max_price);
+    if (num(args.min_price) !== null) L = L.filter((p) => num(p.price) !== null && p.price >= args.min_price);
+    const minG = num(args.min_games) !== null ? args.min_games : 3;
+    L = L.filter((p) => (num(p.matches) || 0) >= minG);
+    const key = {
+      avg_score: (p) => num(p.avg_score) || 0,
+      avg_3g: (p) => num(p.avg_3g) || 0,
+      mins_3g: (p) => num(p.mins_3g) || 0,
+      price: (p) => num(p.price) || 0,
+      value: (p) => (num(p.price) ? (num(p.avg_score) || 0) / (p.price / 100000) : 0),
+      breakeven_gap: (p) => (num(p.avg_3g) || 0) - (num(p.breakeven) || 0),
+      floor_5g: (p) => num(p.floor_5g) || 0,
+      ppm: (p) => num(p.ppm) || 0,
+    }[args.sort_by] || ((p) => num(p.avg_score) || 0);
+    L.sort((a, b) => key(b) - key(a));
+    const limit = Math.max(1, Math.min(12, num(args.limit) || 8));
+    return { count: L.length, players: L.slice(0, limit).map(brief) };
+  }
+  return { error: "unknown tool" };
+}
+
+// Thumbs up / down from the app, kept as the last 300 entries so weak answers can be reviewed.
+async function handleFeedback(request, env, cors) {
+  let b;
+  try { b = await request.json(); } catch { return json({ error: "bad json" }, 400, cors); }
+  const vote = b.vote === 1 || b.vote === -1 ? b.vote : null;
+  if (!vote) return json({ error: "vote must be 1 or -1" }, 400, cors);
+  const entry = {
+    at: new Date().toISOString(),
+    vote,
+    game: b.game === "supercoach" ? "supercoach" : "fantasy",
+    q: String(b.q || "").slice(0, 300),
+    answer: String(b.answer || "").slice(0, 800),
+    players: (Array.isArray(b.players) ? b.players : []).slice(0, 5).map((x) => String(x).slice(0, 60)),
+    mode: String(b.mode || "").slice(0, 20),
+  };
+  const log = (await env.STATUS.get("fb:log", "json")) || [];
+  log.unshift(entry);
+  await env.STATUS.put("fb:log", JSON.stringify(log.slice(0, 300)));
+  return json({ ok: true }, 200, cors);
+}
+
+// Last 6 turns of the conversation, trimmed, so follow-ups ("which one is better?") keep their context.
 function cleanHistory(h) {
   if (!Array.isArray(h)) return [];
-  return h.slice(-3).map((t) => ({
+  return h.slice(-6).map((t) => ({
     q: String(t && t.q || "").slice(0, 300),
-    answer: String(t && t.answer || "").slice(0, 400),
+    answer: String(t && t.answer || "").slice(0, 800),
     players: (Array.isArray(t && t.players) ? t.players : []).slice(0, 5).map((n) => String(n).slice(0, 60)),
   }));
 }

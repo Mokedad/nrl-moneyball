@@ -51,3 +51,11 @@
 - Category columns are SuperCoach points; counts = points / unit (SC_UNIT). Estimated Fantasy = fitted weights (FAN_FROM_SC), hold-out error about 3 points a game on 2026.
 - App: `/supercoach` loads into `SCD`; in SuperCoach mode `applyGame()` swaps price, scores, BE, history; positions and notes stay Fantasy's. Players not on the site keep Fantasy numbers.
 - Unknown: whether the site blocks Cloudflare Worker requests. Check `sc:log` in KV and `/supercoach` after deploy.
+
+## Ask rebuild (5 Dec 2026, evening)
+- Model: Ask uses `ASK_MODEL` (default `gemini-3.5-flash`, free tier). Background jobs keep `GEMINI_MODEL` (flash-lite).
+- Tool calling: search_players, get_players, get_my_team, get_rules (data comes from the app's request), plus google_search when allowed. Free tier: Google Search is not available for 3.5 Flash, so that mode fails and falls through.
+- Fallback order: tools+search, tools, tools without thinking, legacy (full list in prompt) with and without search, legacy on flash-lite. The mode that works is kept in KV `ask:mode` for a day. A 429 stops the chain (reply `busy`).
+- App sends `context` (team, cash, trades, rules sheet from FORMATS), 6 turns of history. Thumbs up/down POST /feedback, read with GET /feedback (KV `fb:log`, last 300).
+- Test set: open www.forty20.au/#asktest (20 questions, uses Ask quota).
+- Not done: streaming answers.

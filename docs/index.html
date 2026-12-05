@@ -610,7 +610,7 @@ let cur="";for(const x of S){const p=byId(T.s[x.id]);if(p)tot+=p.current_price;
   lines.push(p?`  ${p.full_name||p.name}${T.c===p.player_id?" (C)":T.v===p.player_id?" (VC)":""} · ${((CLUB[p.team]||[p.team||""])[0]).toLowerCase().replace(/\b\w/g,(c)=>c.toUpperCase())} · ${k(p.current_price)}`:"  -");}
 const r=rateTeam(T);lines.push("",`Team value ${k(tot)}${T.cap?` · cap ${k(T.cap*1000)}`:""}${r!=null?` · Forty20 rating ${r}/10`:""}`);
 const sug=suggestions(T);if(sug.length){lines.push("","Trades to look at:");for(const g of sug)lines.push(`  OUT ${g.out.full_name||g.out.name} → IN ${g.in.full_name||g.in.name}`);}
-lines.push("","mokedad.github.io/nrl-moneyball");return lines.join("\n");}
+lines.push("","www.forty20.au");return lines.join("\n");}
 function muSheet(){return `<div class="sheetbg" data-close="1"><div class="sheet"><div class="grab"></div><div class="row" style="justify-content:flex-end"><button class="x" data-close="1" aria-label="Close">×</button></div>${matchups()}</div></div>`;}
 function cmpSheet(){const a=byId(st.cmpA);if(!a)return"";const b=byId(st.cmpB);
 if(!b){const q=(st.pq||"").toLowerCase();const L=DATA.filter((p)=>p.player_id!==a.player_id&&(q?words(p).indexOf(q)>-1:p.positions.some((x)=>a.positions.indexOf(x)>-1)&&Math.abs(p.current_price-a.current_price)<=150000)).sort((x,y)=>y.avg_3g-x.avg_3g).slice(0,q?30:8);
@@ -728,7 +728,7 @@ h+=`</div>`;return h;}
 const ASK_URL="https://raspy-mountain-c302.clupomoke.workers.dev/";   // set to the Worker URL after deploying worker/ask-worker.js; empty = rules parser only
 const ASK_POS=["HOK","MID","EDG","HLF","CTR","WFB","FRF","HBK","FLB","SR","LK","PR","BR"];
 function askPack(){return DATA.map((p)=>[p.full_name||p.name,p.team,(p.positions||[]).join("/"),p.current_price,p.avg_3g,p.avg_score,p.mins_3g,p.matches,p.casualty_status]);}
-async function runAsk(q){q=(q||"").trim();if(!q)return;
+async function runAsk(q){q=(q||"").trim();if(!q)return;if(document.querySelector(".thinking"))return;
  const pid=Date.now();st.convo=st.convo.concat([{pid:pid,q:q,pending:true}]).slice(-6);render();window.scrollTo(0,document.body.scrollHeight);
  const done=()=>{st.convo=st.convo.filter((m)=>m.pid!==pid);};
  if(ASK_URL){try{
@@ -971,9 +971,9 @@ document.addEventListener("touchmove",(e)=>{if(e.touches.length>1)e.preventDefau
 document.addEventListener("contextmenu",(e)=>{if(!e.target.closest("input"))e.preventDefault();});
 fetch("players.json").then((r)=>r.json()).then((d)=>{DATA=d;buildPct();render();}).catch(()=>{document.getElementById("app").innerHTML="<main><p>Couldn't load players.json.</p></main>";});
 fetch("matchups.json").then((r)=>r.json()).then((m)=>{MU=m;render();}).catch(()=>{});
-const applyColl=()=>{document.querySelectorAll(".sechead").forEach((h)=>{const sec=h.parentElement,b=h.querySelector("[data-coll]");if(sec&&b)sec.classList.toggle("collapsed",!!(st.coll&&st.coll[b.dataset.coll]));});};
+const applyColl=()=>{window.__quiet=Date.now()+600;document.querySelectorAll(".sechead").forEach((h)=>{const sec=h.parentElement,b=h.querySelector("[data-coll]");if(sec&&b)sec.classList.toggle("collapsed",!!(st.coll&&st.coll[b.dataset.coll]));});};
 const _appEl=document.getElementById("app");if(_appEl)new MutationObserver(applyColl).observe(_appEl,{childList:true});
-(()=>{let last=0;addEventListener("scroll",()=>{const y=Math.max(0,scrollY),d=y-last;if(Math.abs(d)<6&&y>60)return;if(y<60)document.body.classList.remove("navhide");else if(d>0)document.body.classList.add("navhide");else if(d<0)document.body.classList.remove("navhide");last=y;},{passive:true});})();
+(()=>{let last=0;addEventListener("scroll",()=>{if(Date.now()<(window.__quiet||0))return;const y=Math.max(0,scrollY),d=y-last;if(Math.abs(d)<6&&y>60)return;if(y<60)document.body.classList.remove("navhide");else if(d>0)document.body.classList.add("navhide");else if(d<0)document.body.classList.remove("navhide");last=y;},{passive:true});})();
 </script>
 </body>
 </html>

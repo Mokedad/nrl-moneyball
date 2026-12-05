@@ -34,3 +34,13 @@
 - App reads /status and shows badges and "changed since last visit".
 - Gemini free-tier daily limit for the chosen model not confirmed.
 - Worker not tested end to end (sandbox cannot reach workers.dev).
+
+## Updates (5 Dec 2026)
+- App renamed to Forty20. Domain: forty20.au (www.forty20.au is the main address; forty20.au redirects). GitHub Pages custom domain set in repo settings.
+- Home-screen icon is now 40/20 (docs/icon-*.png). Header brand text reads FORTY20.
+- Engine tab: every titled section collapses (chevron). 2027 prep and 2026 season views now also show the full All players list with search and filters.
+- Bottom nav and Ask bar hide on scroll down and return on scroll up. Horizontal swipes unchanged.
+- Ask: a second tap while an answer is pending is ignored. Scroll-hide is paused for a moment after each redraw.
+- Worker: hourly Outta Their League breakevens job (stored as be:data, served at /breakevens). Partial SuperCoach estimate (zt:points.sc) beside fantasy points. ALLOWED_ORIGIN must be a single origin (www.forty20.au).
+- WATCH_URLS: owner chose to keep extra sites in the list. Non-NRL statuses are saved as confirmed; check /status for odd entries. Fixtures key deleted until the 2027 draw (with kickoff times and type) is available.
+- Open: ZeroTackle permission for SuperCoach, 2027 scoring weights, full SuperCoach values (goals, 40/20, errors, penalties), NRL-2027 sheet (Fantasy and SuperCoach tabs) for per-round data, trade mark and ASIC checks, Apple/Google developer accounts after passport.

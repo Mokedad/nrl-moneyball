@@ -432,10 +432,24 @@ let FAN=[],SCD=null,DATA_GAME="fantasy";
 const scKey=(s)=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z]/g,"");
 function loadSC(){if(!ASK_URL)return;fetch(ASK_URL.replace(/\/?$/,"/")+"supercoach").then((r)=>r.ok?r.json():null).then((j)=>{
  if(!j||!j.players)return;const m={};for(const n of Object.keys(j.players))m[scKey(n)]=j.players[n];SCD={year:j.year,lastRd:j.lastRd,credit:j.credit,by:m};
- DATA_GAME="";applyGame();if(st.game==="supercoach")render();}).catch(()=>{});}
+ DATA_GAME="";applyGame();if(st.game==="supercoach"||EST_ROUNDS)render();}).catch(()=>{});}
 function scOf(p){return SCD&&SCD.by[scKey(p.full_name||p.name)]||null;}
-function applyGame(){const want=st.game==="supercoach"&&SCD?"supercoach":"fantasy";if(want===DATA_GAME)return;DATA_GAME=want;
- DATA=want==="fantasy"?FAN:FAN.map((p)=>{const s=scOf(p);if(!s||!s.g)return Object.assign({},p,{sc_missing:true});
+// Fantasy estimates: players.json holds YOUR engine's real Fantasy scores and always wins. Rounds the SuperCoach feed
+// has that players.json doesn't yet (a newer season, or rounds after your last update) are filled with the Worker's
+// ESTIMATED Fantasy score (about +/-3 a game), so the app stays current between your manual updates.
+// players.json season: a "season" field on the players if present, otherwise FAN_YEAR. Change FAN_YEAR to 2027
+// when players.json starts holding 2027 scores.
+const FAN_YEAR=2026;let EST_ROUNDS=0;
+function fanSeason(){return Number((FAN[0]&&FAN[0].season)||FAN_YEAR);}
+function fanMerge(p){const s=scOf(p);if(!s||!s.g)return p;
+ const real=SCD.year===fanSeason()?(p.h||[]).map((r)=>r.slice()):[];const last=real.reduce((m,r)=>Math.max(m,r[0]),0);
+ const est=s.h.filter((r)=>r[0]>last).map((r)=>[r[0],r[5],r[2],0,0,"est"]);if(!est.length)return p;
+ const h=real.concat(est);const sc=h.map((r)=>r[1]);const l3=h.slice(-3),l5=sc.slice(-5);const av=(a)=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:0;
+ EST_ROUNDS=Math.max(EST_ROUNDS,est.length);
+ return Object.assign({},p,{h,matches:h.length,avg_score:av(sc),avg_3g:av(l3.map((r)=>r[1])),mins_3g:av(l3.map((r)=>r[2])),min_5g:Math.min(...l5),
+  avg_mins:av(h.map((r)=>r[2])),cash_spread:Math.round((av(l3.map((r)=>r[1]))-(p.break_even||0))*10)/10,fan_est_rounds:est.length});}
+function applyGame(){const want=st.game==="supercoach"&&SCD?"supercoach":SCD?"fantasy-est":"fantasy";if(want===DATA_GAME)return;DATA_GAME=want;EST_ROUNDS=0;
+ DATA=want==="fantasy"?FAN:want==="fantasy-est"?FAN.map(fanMerge):FAN.map((p)=>{const s=scOf(p);if(!s||!s.g)return Object.assign({},p,{sc_missing:true});
   return Object.assign({},p,{current_price:s.price||p.current_price,price_change:s.spc||0,break_even:s.be,matches:s.g,avg_score:s.avg,avg_3g:s.a3,
    mins_3g:s.m3,avg_mins:s.am,min_5g:s.f5,ppm:s.ppm,base_score:s.base,base_pct:s.avg?Math.round(s.base/s.avg*1000)/1000:0,cash_spread:Math.round((s.a3-s.be)*10)/10,
    h:s.h.map((r)=>[r[0],r[1],r[2],r[3],1]),fan_est:s.fav});});
@@ -813,7 +827,7 @@ ${dpp.rows.map((r)=>`<div class="grid6"><b>${r.pos}</b><span>${r.games||0}</span
 return inT?`<button class="btn" data-gototeam="1" style="background:#E6F2EA;color:#0B5D3B;border-color:#BFDCC8">✓ In My Team</button>`:gone?`<button class="btn" disabled style="opacity:.5">Leaving the NRL · can't add</button>`:`<button class="btn" data-addteam="${s.player_id}" style="background:#0B5D3B;color:#fff;border-color:#0B5D3B">＋ Add to My Team</button>`;})()}
 <div class="row"><button class="btn" data-cmp="${s.player_id}">⇄ Compare</button><button class="btn" data-watch="${s.player_id}" style="${w?"background:#F5B700;border-color:#F5B700":""}"><span class="wi" style="display:inline-block">${w?"★":"☆"}</span> ${w?"Watching":"Watch"}</button><button class="btn" data-stats="1">${st.stats?"Hide stats":"Full stats"}</button></div></div>
 ${st.stats?`<div class="tiles">${[[Math.round(s.avg_score),"AVG"],[Math.round(s.avg_3g),"LAST 3"],[Math.round(s.mins_3g),"LAST-3 MINS"],[Math.round(s.base_pct*100)+"%","BASE %"],[s.min_5g,"5G FLOOR"],[s.break_even,"BREAKEVEN"],[Math.round(s.avg_mins),"MINS"],[s.ppm,"PTS/MIN"]].map((t)=>`<div><b class="num">${t[0]}</b><small>${t[1]}</small></div>`).join("")}</div>
-<div class="box"><span class="lbl">MATCH LOG · 2026</span><div class="log"><b>RND</b><b>PTS</b><b>MINS</b><b>BASE</b>${s.h.slice().reverse().map((r)=>`<span>R${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span><span>${r[4]?Math.round(r[3]):"–"}</span>`).join("")}</div></div>`:""}
+<div class="box"><span class="lbl">MATCH LOG · 2026</span><div class="log"><b>RND</b><b>PTS</b><b>MINS</b><b>BASE</b>${s.h.slice().reverse().map((r)=>`<span>R${r[0]}</span><span>${r[1]}${r[5]==="est"?"<sup title='Estimated from SuperCoach stats'>est</sup>":""}</span><span>${r[2]}</span><span>${r[4]?Math.round(r[3]):"–"}</span>`).join("")}</div></div>`:""}
 </div></div>`;}
 function legend(){return `<div class="sheetbg" data-close="1"><div class="sheet"><div class="row"><b class="num" style="font-size:26px">HOW TO READ IT</b><button class="x" data-close="1">×</button></div>
 ${LEG.map((l)=>`<div class="leg">${icon(SYM[l[0]],40)}<div><b style="color:${SYM[l[0]].c};font-size:13px;letter-spacing:.06em">${l[0]}</b><div class="note">${l[1]}</div></div></div>`).join("")}
@@ -915,7 +929,7 @@ const t=st.tab;let head=`<header><div class="brand"><div><b>FORTY<span>20</span>
 let ctrl="";if(t==="engine")ctrl=engineCtrl();
 head+=`</header>`;
 if(t==="matchups")st.tab="team";
-const body=st.tab==="engine"?(st.game==="supercoach"?(SCD?`<span class="hl" style="background:#EAF4EE;color:#0F5C36;margin-bottom:-6px">SuperCoach ${SCD.year} numbers · <a href="https://www.nrlsupercoachstats.com/" target="_blank" rel="noopener" style="color:inherit">nrlsupercoachstats.com</a></span>`:`<span class="hl" style="background:#FDF1C7;color:#6B4E00;margin-bottom:-6px">⚠️ Fantasy prices &amp; scores for now</span>`):"")+engine():t==="team"?team():t==="matchups"?matchups():ask();
+const body=st.tab==="engine"?(st.game!=="supercoach"&&EST_ROUNDS?`<span class="hl" style="background:#FDF1C7;color:#6B4E00;margin-bottom:-6px">Latest ${EST_ROUNDS>1?EST_ROUNDS+" rounds are":"round is"} estimated from SuperCoach stats (about ±3 pts) until your next update</span>`:"")+(st.game==="supercoach"?(SCD?`<span class="hl" style="background:#EAF4EE;color:#0F5C36;margin-bottom:-6px">SuperCoach ${SCD.year} numbers · <a href="https://www.nrlsupercoachstats.com/" target="_blank" rel="noopener" style="color:inherit">nrlsupercoachstats.com</a></span>`:`<span class="hl" style="background:#FDF1C7;color:#6B4E00;margin-bottom:-6px">⚠️ Fantasy prices &amp; scores for now</span>`):"")+engine():t==="team"?team():t==="matchups"?matchups():ask();
 const nav=`<nav>${[["team","My Team","M12 3l8 4v5c0 5-4 8-8 9c-4-1-8-4-8-9V7z"],["engine","Engine","M4 20V10M10 20V4M16 20v-7M22 20H2"],["ask","Ask","M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"]].map((n)=>`<button class="${t===n[0]?"on":""}" data-tab="${n[0]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${n[2]}"/></svg>${n[1]}</button>`).join("")}</nav>`;
 const askbar=t==="ask"?`<div class="askbar"><input id="askq" placeholder="e.g. cheap edge under 500k" autocomplete="off"><button data-send="1">Ask</button></div>`:"";
 const fid=document.activeElement&&document.activeElement.id;const hadFocus=fid==="q";

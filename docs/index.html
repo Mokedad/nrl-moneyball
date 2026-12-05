@@ -458,8 +458,6 @@ document.addEventListener("click",(e)=>{if(e.target.closest("[data-tipbtn]"))sho
 // SuperCoach numbers come from the Worker (/supercoach, built from nrlsupercoachstats.com). In SuperCoach mode the
 // player list swaps price, scores, breakeven and round history for SuperCoach ones; positions and notes stay as they are.
 let FAN=[],SCD=null,DATA_GAME="fantasy";
-function dedupePlayers(d){const full=d.filter((p)=>p.full_name);return d.filter((p)=>{if(p.full_name||!p.name||!p.team)return true;const m=/^(\w)\.\s+(.+)$/.exec(p.name);if(!m)return true;
- return !full.some((q)=>q.team===p.team&&q.full_name[0]===m[1]&&q.full_name.slice(q.full_name.indexOf(" ")+1)===m[2]);});}
 const scKey=(s)=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z]/g,"");
 function loadSC(){if(!ASK_URL)return;fetch(ASK_URL.replace(/\/?$/,"/")+"supercoach").then((r)=>r.ok?r.json():null).then((j)=>{
  if(!j||!j.players)return;const m={};for(const n of Object.keys(j.players))m[scKey(n)]=j.players[n];SCD={year:j.year,lastRd:j.lastRd,credit:j.credit,by:m};
@@ -1156,7 +1154,7 @@ document.addEventListener("keydown",(e)=>{if(e.target.id==="askq"&&e.key==="Ente
 document.addEventListener("touchmove",(e)=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
 // double-tap zoom is off via touch-action:manipulation, so fast taps are never swallowed
 document.addEventListener("contextmenu",(e)=>{if(!e.target.closest("input"))e.preventDefault();});
-fetch("players.json").then((r)=>r.json()).then((d)=>{d=dedupePlayers(d);DATA=FAN=d;DATA_GAME="fantasy";loadSC();buildPct();render();if(location.hash==="#asktest"&&ASK_URL)runAskTests();}).catch(()=>{document.getElementById("app").innerHTML="<main><p>Couldn't load players.json.</p></main>";});
+fetch("players.json").then((r)=>r.json()).then((d)=>{DATA=FAN=d;DATA_GAME="fantasy";loadSC();buildPct();render();if(location.hash==="#asktest"&&ASK_URL)runAskTests();}).catch(()=>{document.getElementById("app").innerHTML="<main><p>Couldn't load players.json.</p></main>";});
 fetch("matchups.json").then((r)=>r.json()).then((m)=>{MU=m;render();}).catch(()=>{});
 const applyColl=()=>{window.__quiet=Date.now()+600;document.querySelectorAll(".sechead").forEach((h)=>{const sec=h.parentElement,b=h.querySelector("[data-coll]");if(sec&&b)sec.classList.toggle("collapsed",collapsed(b.dataset.coll));});};
 const _appEl=document.getElementById("app");if(_appEl)new MutationObserver(applyColl).observe(_appEl,{childList:true});

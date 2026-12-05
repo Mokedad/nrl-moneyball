@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Moneyball · NRL Fantasy Engine</title>
+<title>Forty20 · NRL Fantasy Engine</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0B5D3B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Moneyball">
+<meta name="apple-mobile-web-app-title" content="Forty20">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0B5D3B">
@@ -600,11 +600,11 @@ ${swaps.length?`<div class="swaprow"><span class="lbl">⇄ SWAP</span>${swaps.ma
 <div class="row" style="gap:8px"><label class="search" style="border:1px solid #DCE3DC;flex:1;height:40px"><input id="pq" type="search" placeholder="${cur?"Trade in…":"Search players"}" value="${E(st.pq||"")}" autocomplete="off"></label>${cur&&left!=null?`<span class="fact" style="background:#E6F2EA;color:#0B5D3B">💰 ${k(Math.max(0,left))}</span>`:""}</div>
 <span class="lbl">${st.pAll||q?"ALL · BY LAST 3":"⭐ TOP 3"}</span>
 ${L.map((p)=>{const f=flagOf(p);const over=cur&&left!=null&&p.current_price>left;return `<button class="card" data-put="${p.player_id}" style="flex-direction:row;align-items:center;padding:8px 10px;gap:8px;${over?"opacity:.45":""}">${icon(SYM[p.sym||"NONE"],30)}<div style="flex:1;min-width:0"><div class="name" style="font-size:15px">${E(p.full_name||p.name)}</div><div class="meta">${clubTag(p.team)}${E(p.positions.join("/"))} · ${k(p.current_price)}${f?` · <b style="color:${f[1]}">${f[0]}</b>`:""}${over?` · <b style="color:#C0262D">can't afford</b>`:""}</div></div><div style="text-align:right"><b class="num" style="font-size:20px">${Math.round(p.avg_3g)}</b><div class="meta">LAST 3</div></div></button>`;}).join("")}${!st.pAll&&!q?`<button class="btn" data-pall="1" style="min-height:40px">Show all ${nAll}</button>`:""}</div></div>`;}
-function teamText(){const T=loadTeam();const F=FORMATS[st.game];const S=slots();let tot=0;const lines=[`MY ${F.name.toUpperCase()} TEAM · built with Moneyball`,""];
+function teamText(){const T=loadTeam();const F=FORMATS[st.game];const S=slots();let tot=0;const lines=[`MY ${F.name.toUpperCase()} TEAM · built with Forty20`,""];
 let cur="";for(const x of S){const p=byId(T.s[x.id]);if(p)tot+=p.current_price;
   const grp=x.bench?(resIds(T).indexOf(x.id)>-1?(F.openBench?"INTERCHANGE":"RESERVES (score)"):(F.openBench?"EMERGENCIES":"BENCH")):x.lab;if(grp!==cur){cur=grp;lines.push(grp);}
   lines.push(p?`  ${p.full_name||p.name}${T.c===p.player_id?" (C)":T.v===p.player_id?" (VC)":""} · ${((CLUB[p.team]||[p.team||""])[0]).toLowerCase().replace(/\b\w/g,(c)=>c.toUpperCase())} · ${k(p.current_price)}`:"  -");}
-const r=rateTeam(T);lines.push("",`Team value ${k(tot)}${T.cap?` · cap ${k(T.cap*1000)}`:""}${r!=null?` · Moneyball rating ${r}/10`:""}`);
+const r=rateTeam(T);lines.push("",`Team value ${k(tot)}${T.cap?` · cap ${k(T.cap*1000)}`:""}${r!=null?` · Forty20 rating ${r}/10`:""}`);
 const sug=suggestions(T);if(sug.length){lines.push("","Trades to look at:");for(const g of sug)lines.push(`  OUT ${g.out.full_name||g.out.name} → IN ${g.in.full_name||g.in.name}`);}
 lines.push("","mokedad.github.io/nrl-moneyball");return lines.join("\n");}
 function muSheet(){return `<div class="sheetbg" data-close="1"><div class="sheet"><div class="grab"></div><div class="row" style="justify-content:flex-end"><button class="x" data-close="1" aria-label="Close">×</button></div>${matchups()}</div></div>`;}
@@ -881,7 +881,7 @@ document.addEventListener("touchstart",(e)=>{box=e.target.closest(".tipbox");if(
 document.addEventListener("touchend",(e)=>{if(!box)return;const t=e.changedTouches[0];const dx=t.clientX-x0,dy=t.clientY-y0;const el=box;box=null;
 if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){el.classList.add(dx>0?"gone-r":"gone-l");setTimeout(()=>{const id=el.dataset.tbox;set(id==="BYENOTE"?{byeNoteOff:true}:{tip:null});},180);}},{passive:true});})();
 function render(){
-const t=st.tab;let head=`<header><div class="brand"><div><b>MONEY<span>BALL</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:auto;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
+const t=st.tab;let head=`<header><div class="brand"><div><b>FORTY<span>20</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:auto;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
 let ctrl="";if(t==="engine")ctrl=engineCtrl();
 head+=`</header>`;
 if(t==="matchups")st.tab="team";
@@ -938,7 +938,7 @@ if(d.clearteam)return set({clearArm:true});
 if(d.clearno)return set({clearArm:false});
 if(d.clearyes){if(ROUND_NOW!==0)return set({clearArm:false});try{if(localStorage.getItem("mb-cleared-"+st.game)==="1")return set({clearArm:false});localStorage.setItem("mb-cleared-"+st.game,"1");}catch(e){}
 const T0=loadTeam();saveTeam({s:{},c:null,v:null,cap:T0.cap,res:[],trades:[],v2:1});return set({clearArm:false,opt:false});}
-if(d.teamlink){const u=teamLink();if(navigator.share){navigator.share({title:"My Moneyball team (backup)",url:u}).catch(()=>{});return;}
+if(d.teamlink){const u=teamLink();if(navigator.share){navigator.share({title:"My Forty20 team (backup)",url:u}).catch(()=>{});return;}
 (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent="Link copied ✓";}).catch(()=>{prompt("Copy your team link:",u);});return;}
 if(d.copyteam||d.shareteam){const txt=teamText();
   if(d.shareteam&&navigator.share){navigator.share({title:"My "+FORMATS[st.game].name+" team",text:txt}).catch(()=>{});return;}

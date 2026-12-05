@@ -369,9 +369,12 @@ section.sec.collapsed>:not(.sechead){display:none}
 /* Phone SuperCoach field: bench cards match the field cards */
 @media (max-width:767px){.scg .scb .scc,.scg .scbc .scc{width:var(--cw,65%);min-width:0}}
 .fbk{display:flex;align-items:center;gap:6px;margin:2px 0 14px;font-size:12px;color:#5B6B62}.fbk button{border:1px solid #D9E2DC;background:#fff;border-radius:999px;padding:3px 10px;font-size:14px;cursor:pointer}
-.tipcard{background:#FFF8E1;border:1px solid #F2D58A;border-radius:14px;padding:14px 16px;margin:16px 0;color:#3D2E00}
-.tipcard .tc1{font-size:15px;margin-bottom:6px}.tipcard p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#5A4A1A}
 .tipbtn{display:inline-block;background:#F5B700;color:#10261C;font-weight:800;border-radius:999px;padding:9px 16px;text-decoration:none;font-size:14px}.tipbtn.off{background:#EFE6C8;color:#8A7A4A}
+@media (max-width:420px){header .help{margin-left:4px!important;width:28px!important;height:28px!important}header .help[data-tipbtn]{margin-left:auto!important;font-size:14px!important}header .game{width:124px!important}header .game button{font-size:9.5px!important;letter-spacing:.02em!important;padding-left:2px!important;padding-right:2px!important}}@media (max-width:370px){header .game{width:112px!important}header .game button{font-size:8.5px!important}}
+.tiptoast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-140%);opacity:0;z-index:80;width:min(440px,calc(100% - 20px));display:flex;align-items:center;gap:10px;background:#FFF8E1;border:1px solid #F2D58A;border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 10px 30px rgba(16,38,28,.18);transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s;color:#3D2E00}
+.tiptoast.in{transform:translate(-50%,0);opacity:1}.tiptoast.out{transform:translate(-50%,-140%);opacity:0}
+.tt-ic{font-size:24px}.tt-tx{flex:1;display:flex;flex-direction:column;font-size:13px;line-height:1.3}.tt-tx b{font-size:14px}
+.tiptoast .tipbtn{padding:8px 12px;font-size:13px;white-space:nowrap}.tt-x{border:0;background:transparent;font-size:22px;color:#8A7A4A;padding:0 4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -434,9 +437,20 @@ const k=(n)=>n>=1e6?"$"+(n/1e6).toFixed(2)+"m":"$"+Math.round(n/1000)+"k";
 let DATA=[],MU=null;
 // Tips: paste your Ko-fi or Buy Me a Coffee page here (e.g. "https://ko-fi.com/forty20"). Empty = button shows "coming soon".
 const TIP_URL="";
-function tipBox(){return `<div class="tipcard"><div class="tc1">☕ <b>Self-funded, built for coaches</b></div>
-<p>Forty20 has no company and no investors. It's one coach, the stats and the AI, built for coaches who back their own picks. It's free to use; if it helped your team, you can shout me a coffee to keep the stats and AI running.</p>
-${TIP_URL?`<a class="tipbtn" href="${E(TIP_URL)}" target="_blank" rel="noopener">Shout me a coffee</a>`:`<span class="tipbtn off">Tips coming soon</span>`}</div>`;}
+// Coffee toast: shows once a day from 3:30pm (device time), or when the coffee button in the header is tapped.
+// Swipe it sideways or tap x to close.
+function showTip(){if(document.querySelector(".tiptoast"))return;const d=document.createElement("div");d.className="tiptoast";d.setAttribute("role","status");
+ d.innerHTML=`<span class="tt-ic">☕</span><div class="tt-tx"><b>Enjoying Forty20?</b><span>It's free and self-funded. Shout me a coffee!</span></div>${TIP_URL?`<a class="tipbtn" href="${E(TIP_URL)}" target="_blank" rel="noopener">Shout a coffee</a>`:`<span class="tipbtn off">Soon</span>`}<button class="tt-x" aria-label="Close">×</button>`;
+ document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add("in"));
+ const close=()=>{d.classList.remove("in");d.classList.add("out");setTimeout(()=>d.remove(),250);};
+ d.querySelector(".tt-x").onclick=close;let x0=null,dx=0;
+ d.addEventListener("touchstart",(e)=>{x0=e.touches[0].clientX;dx=0;d.style.transition="none";},{passive:true});
+ d.addEventListener("touchmove",(e)=>{if(x0===null)return;dx=e.touches[0].clientX-x0;d.style.transform=`translate(calc(-50% + ${dx}px),0)`;d.style.opacity=String(Math.max(0,1-Math.abs(dx)/220));},{passive:true});
+ d.addEventListener("touchend",()=>{d.style.transition="";if(Math.abs(dx)>80)close();else{d.style.transform="";d.style.opacity="";}x0=null;});}
+function tipDue(){const n=new Date(),day=n.toDateString();let last="";try{last=localStorage.getItem("mb-tip-day")||"";}catch(e){}
+ if(last!==day&&(n.getHours()>15||(n.getHours()===15&&n.getMinutes()>=30))){try{localStorage.setItem("mb-tip-day",day);}catch(e){}showTip();}}
+setTimeout(tipDue,4000);setInterval(tipDue,60000);
+document.addEventListener("click",(e)=>{if(e.target.closest("[data-tipbtn]"))showTip();});
 // SuperCoach numbers come from the Worker (/supercoach, built from nrlsupercoachstats.com). In SuperCoach mode the
 // player list swaps price, scores, breakeven and round history for SuperCoach ones; positions and notes stay as they are.
 let FAN=[],SCD=null,DATA_GAME="fantasy";
@@ -752,7 +766,6 @@ const curated=!any&&(st.view==="2027"||st.view==="2026");
 if(curated)h+=st.view==="2027"?prep27(P):review26(P);
 h+=`${curated?`<section class="sec">${secH("ALL PLAYERS","👥","Every player for this view. Use search and filters above to narrow the list.")}`:""}<div class="sorts">${[["avg_score","Average"],["cash_spread","Cash gain"],["min_5g","Floor"],["current_price","$ High to Low"],["price_asc","$ Low to High"]].map((s)=>`<button class="${st.sort===s[0]?"on":""}" data-sort="${s[0]}">${s[1]}</button>`).join("")}</div>
 <div class="sec list">${P.slice().sort((a,b)=>{const asc=st.sort==="price_asc",kk=asc?"current_price":st.sort;return (asc?a[kk]-b[kk]:b[kk]-a[kk])||(b.avg_score-a.avg_score);}).slice(0,curated?300:80).map(row).join("")||`<p class="note">No players match.</p>`}</div>${curated?"</section>":""}`;
-h+=tipBox();
 return h;}
 function matchups(){if(!MU)return `<p class="note">Loading matchups…</p>`;const yr=st.muS||(MU.rounds2027?2027:2026);const SRC=yr===2027?MU.rounds2027:MU.rounds;const RS=Object.keys(SRC||{}).map(Number).sort((a,b)=>a-b);const r=st.muR||(yr===2027?RS[0]:MU.round);const games=(SRC||{})[r]||[];const i=RS.indexOf(r);
 return `<section class="sec"><div class="seg" style="grid-template-columns:1fr 1fr">${[2027,2026].map((y)=>`<button class="${yr===y?"on":""}" data-season="${y}">${y}${y===2027?" draw":" season"}</button>`).join("")}</div><div class="row" style="justify-content:center;gap:12px"><button class="x" data-mur="${RS[Math.max(0,i-1)]}" aria-label="Previous round" ${i<=0?"disabled style=opacity:.3":""}>‹</button><b class="num" style="font-size:22px;min-width:110px;text-align:center">${yr} · R${r}</b><button class="x" data-mur="${RS[Math.min(RS.length-1,i+1)]}" aria-label="Next round" ${i>=RS.length-1?"disabled style=opacity:.3":""}>›</button></div>${yr===2027&&MU.byeTeams2027&&(MU.byeTeams2027[r]||[]).length?`<div class="byes"><span class="lbl">BYE</span>${MU.byeTeams2027[r].map((c)=>clubTag(c)).join("")}</div>`:""}${secH("MATCHUPS","🆚","Points each club gives up to a position, vs what those players usually score. A Fantasy edge, not betting odds, and only a tiebreaker: it weakly carried over within 2026.")}
@@ -805,7 +818,7 @@ async function runAskTests(){const out=document.getElementById("app");const res=
 window.addEventListener("hashchange",()=>{if(location.hash==="#asktest"&&ASK_URL&&DATA.length)runAskTests();});
 function ask(){const quick=["Cash cows under $450k","Safest floor middles","Who should I sell?","Captain picks","Rising minutes"];
 let h=`<div class="ask">`;
-if(!st.convo.length)h+=`<div class="box" style="flex-direction:row;align-items:center;gap:10px"><span style="font-size:24px">💬</span><b class="num" style="font-size:22px">ASK THE ENGINE</b></div>${tipBox()}`;
+if(!st.convo.length)h+=`<div class="box" style="flex-direction:row;align-items:center;gap:10px"><span style="font-size:24px">💬</span><b class="num" style="font-size:22px">ASK THE ENGINE</b></div>`;
 for(const m of st.convo){if(m.pending){h+=`<div class="bub">${E(m.q)}</div><div class="thinking" role="status"><span></span><span></span><span></span><em>Checking news and filtering players…</em></div>`;continue;}
 const L=m.ids.map((id)=>DATA.find((p)=>p.player_id===id)).filter(Boolean);
 h+=`<div class="bub">${E(m.q)}</div>${m.say?`<p class="ans">${E(m.say)}</p>`:""}${(m.news&&m.news.length)?`<ul class="nws">${m.news.map((n)=>`<li>${n.player?`<b>${E(n.player)}</b> `:""}${E(n.note)} <a href="${E(n.url||"")}" target="_blank" rel="noopener">${n.url?"source ↗":""}</a></li>`).join("")}</ul>`:""}${m.answerOnly?"":`<span class="ftag">${E(m.filter)}</span>`}${L.map(card).join("")||(m.answerOnly?"":`<p class="note">Nothing matched. Try fewer words.</p>`)}`;
@@ -922,7 +935,7 @@ ${st.stats?`<div class="tiles">${[[Math.round(s.avg_score),"AVG"],[Math.round(s.
 </div></div>`;}
 function legend(){return `<div class="sheetbg" data-close="1"><div class="sheet"><div class="row"><b class="num" style="font-size:26px">HOW TO READ IT</b><button class="x" data-close="1">×</button></div>
 ${LEG.map((l)=>`<div class="leg">${icon(SYM[l[0]],40)}<div><b style="color:${SYM[l[0]].c};font-size:13px;letter-spacing:.06em">${l[0]}</b><div class="note">${l[1]}</div></div></div>`).join("")}
-<div class="box"><span class="note2"><b>Two numbers</b> on each card are the reason for the call.<br><b>Green / red bars</b>: better or worse than others at his position.<br><b>Floor</b>: his lowest score in the last 5.<br><b>My Team</b> doesn't log in to NRL Fantasy or SuperCoach. Plan here, Share it, then make the moves in the official app.<br><b>👑 C #1</b>: captaincy rank, safest floor first.<br><b>🆚 Bulldogs +4</b>: that club gives up 4 more points than usual to his position.<br><b>INT</b> bench players score; <b>EMG</b> only cover a player who doesn't play.<br><b>Ask</b> uses AI (Google Gemini) with the engine's stats; answers can be wrong, so check before you trade.</span></div>${tipBox()}</div></div>`;}
+<div class="box"><span class="note2"><b>Two numbers</b> on each card are the reason for the call.<br><b>Green / red bars</b>: better or worse than others at his position.<br><b>Floor</b>: his lowest score in the last 5.<br><b>My Team</b> doesn't log in to NRL Fantasy or SuperCoach. Plan here, Share it, then make the moves in the official app.<br><b>👑 C #1</b>: captaincy rank, safest floor first.<br><b>🆚 Bulldogs +4</b>: that club gives up 4 more points than usual to his position.<br><b>INT</b> bench players score; <b>EMG</b> only cover a player who doesn't play.<br><b>Ask</b> uses AI (Google Gemini) with the engine's stats; answers can be wrong, so check before you trade.</span></div></div></div>`;}
 /* ---------- Motion: the 9 techniques ----------
  1 Pulse to confirm       pulse(): ring + scale on the thing that changed (trade, add, swap, watchlist)
  2 Expand the same element FLIP: the sheet grows out of the card you tapped
@@ -1018,7 +1031,7 @@ document.addEventListener("touchstart",(e)=>{box=e.target.closest(".tipbox");if(
 document.addEventListener("touchend",(e)=>{if(!box)return;const t=e.changedTouches[0];const dx=t.clientX-x0,dy=t.clientY-y0;const el=box;box=null;
 if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){el.classList.add(dx>0?"gone-r":"gone-l");setTimeout(()=>{const id=el.dataset.tbox;set(id==="BYENOTE"?{byeNoteOff:true}:{tip:null});},180);}},{passive:true});})();
 function render(){applyGame();if(st.tab==="ask")document.body.classList.remove("navhide");
-const t=st.tab;let head=`<header><div class="brand"><div><b>FORTY<span>20</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:auto;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
+const t=st.tab;let head=`<header><div class="brand"><div><b>FORTY<span>20</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-tipbtn="1" aria-label="Shout me a coffee" style="margin-left:auto;display:grid;place-items:center;font-size:17px">☕</button><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:8px;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
 let ctrl="";if(t==="engine")ctrl=engineCtrl();
 head+=`</header>`;
 if(t==="matchups")st.tab="team";

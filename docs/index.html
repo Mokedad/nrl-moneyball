@@ -69,7 +69,7 @@ nav button.on{color:#0B5D3B}nav button.on::before{content:"";width:28px;height:3
 .log{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 6px;font-size:13px}.log b{font-size:10px;color:#5B6B62}
 .ask{display:flex;flex-direction:column;gap:12px}.bub{align-self:flex-end;background:#0B5D3B;color:#fff;border-radius:14px 14px 4px 14px;padding:9px 12px;max-width:85%;font-weight:600}
 .filter{font-size:11px;font-weight:800;color:#5B6B62;letter-spacing:.04em}
-.askbar{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom)*.4);left:50%;transform:translateX(-50%);width:100%;max-width:480px;padding:8px 12px;background:#F3F5F0;display:flex;gap:8px;z-index:6}
+.askbar{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom)*.6);left:50%;transform:translateX(-50%);width:100%;max-width:480px;padding:8px 12px;background:#F3F5F0;display:flex;gap:8px;z-index:6}
 .askbar input{flex:1;height:44px;border-radius:22px;border:1px solid #DCE3DC;padding:0 16px;font:inherit;font-size:15px}
 .askbar button{height:44px;border-radius:22px;border:0;background:#0B5D3B;color:#fff;font-weight:800;padding:0 18px}
 .foot{font-size:11px;color:#5B6B62;text-align:center}
@@ -361,7 +361,7 @@ main.swl{animation:swl .22s ease-out}main.swr{animation:swr .22s ease-out}
 header{padding-top:calc(env(safe-area-inset-top)*1 + 10px)!important}
 .coll{margin-left:auto;background:none;border:0;font-size:20px;line-height:1;color:#5B6B62;padding:4px 8px;cursor:pointer}
 nav{transition:transform .22s ease}.askbar{transition:transform .22s ease}
-body.navhide nav{transform:translate(-50%,120%)}body.navhide .askbar{transform:translate(-50%,160%)}
+body.navhide nav{transform:translate(-50%,120%)}body.navhide .askbar{transform:translateX(-50%)} /* Ask bar stays pinned when the nav hides */
 section.sec.collapsed>:not(.sechead){display:none}
 /* Laptop SuperCoach field: compact tiles, height-led, about 2.4x as wide as tall */
 @media (min-width:768px){.scg .scc,.scg .scr .scc,.scg .scb .scc,.scg .scbc .scc{width:calc(var(--h)*2.4);max-width:none;min-width:0}
@@ -920,7 +920,7 @@ const nav=`<nav>${[["team","My Team","M12 3l8 4v5c0 5-4 8-8 9c-4-1-8-4-8-9V7z"],
 const askbar=t==="ask"?`<div class="askbar"><input id="askq" placeholder="e.g. cheap edge under 500k" autocomplete="off"><button data-send="1">Ask</button></div>`:"";
 const fid=document.activeElement&&document.activeElement.id;const hadFocus=fid==="q";
 const ov=overlayKey();const staged=ov?" staged":"";
-document.getElementById("app").innerHTML=`<div class="stagewrap${staged}">`+head+`<main style="${t==="ask"?"padding-bottom:150px":""}">${ctrl}${body}</main></div>`+askbar+nav+(st.addFor&&!st.sel?outPicker():"")+(st.pick&&!st.sel?picker():"")+(st.sel?sheet():"")+(st.legend?legend():"")+(st.mu&&!st.sel?muSheet():"")+(st.filt&&!st.sel?filterSheet():"")+(st.cmpA&&!st.sel?cmpSheet():"");
+document.getElementById("app").innerHTML=`<div class="stagewrap${staged}">`+head+`<main style="${t==="ask"?"padding-bottom:175px":""}">${ctrl}${body}</main></div>`+askbar+nav+(st.addFor&&!st.sel?outPicker():"")+(st.pick&&!st.sel?picker():"")+(st.sel?sheet():"")+(st.legend?legend():"")+(st.mu&&!st.sel?muSheet():"")+(st.filt&&!st.sel?filterSheet():"")+(st.cmpA&&!st.sel?cmpSheet():"");
 document.body.classList.toggle("wide",st.tab==="team");afterRender(ov);fitField();
 document.body.style.overflow=st.sel||st.legend||st.pick||st.addFor||st.mu||st.filt||st.cmpA?"hidden":"";
 if(hadFocus||fid==="pq"){const q=document.getElementById(fid);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}}

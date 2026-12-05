@@ -357,6 +357,7 @@ main.swl{animation:swl .22s ease-out}main.swr{animation:swr .22s ease-out}
  .emgbar{display:none}.dh2{display:block;margin-top:4px}.strip{padding:8px 12px}}
 .thinking{display:flex;align-items:center;gap:6px;margin:6px 0 12px;color:#5B6B62;font-size:14px}.thinking span{width:7px;height:7px;border-radius:50%;background:#0B5D3B;animation:tk 1s infinite ease-in-out}.thinking span:nth-child(2){animation-delay:.15s}.thinking span:nth-child(3){animation-delay:.3s}.thinking em{font-style:normal;margin-left:6px;font-weight:600}@keyframes tk{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 .ans{font-size:16px;font-weight:700;color:#10261C;margin:4px 0 8px;line-height:1.35}.nws{margin:0 0 8px;padding:0;list-style:none;font-size:13px;color:#33413A}.nws li{padding:6px 0;border-top:1px solid #E6ECE6}.nws a{color:#0B5D3B;font-weight:700;text-decoration:none;white-space:nowrap}.ftag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:#5B6B62;background:#EEF2EE;border-radius:999px;padding:3px 9px;margin:2px 0 10px}
+.nxt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.nxt .lbl{width:100%;font-size:11px;font-weight:700;letter-spacing:.06em;color:#5B6B62;text-transform:uppercase}.nxt button{border:1px solid #DCE3DC;background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;color:#10261C;cursor:pointer}.nxt button:active{background:#EEF2EE}
 </style>
 </head>
 <body>
@@ -714,8 +715,10 @@ if(!st.convo.length)h+=`<div class="box" style="flex-direction:row;align-items:c
 for(const m of st.convo){if(m.pending){h+=`<div class="bub">${E(m.q)}</div><div class="thinking" role="status"><span></span><span></span><span></span><em>Checking news and filtering players…</em></div>`;continue;}
 const L=m.ids.map((id)=>DATA.find((p)=>p.player_id===id)).filter(Boolean);
 h+=`<div class="bub">${E(m.q)}</div>${m.say?`<p class="ans">${E(m.say)}</p>`:""}${(m.news&&m.news.length)?`<ul class="nws">${m.news.map((n)=>`<li>${n.player?`<b>${E(n.player)}</b> `:""}${E(n.note)} <a href="${E(n.url||"")}" target="_blank" rel="noopener">${n.url?"source ↗":""}</a></li>`).join("")}</ul>`:""}<span class="ftag">${E(m.filter)}</span>${L.map(card).join("")||`<p class="note">Nothing matched. Try fewer words.</p>`}`;}
-h+=`<div class="chips" style="margin:0;padding:0;flex-wrap:wrap">${quick.map((q)=>`<button class="chip" style="border-color:#DCE3DC" data-ask="${E(q)}">${E(q)}</button>`).join("")}</div>
-</div>`;return h;}
+const last=st.convo[st.convo.length-1];
+const chips=!st.convo.length?["Cash cows under $450k","Who should I sell?"]:(last&&!last.pending&&last.followups?last.followups:[]);
+if(chips.length)h+=`<div class="nxt"><span class="lbl">Try next</span>${chips.map((q)=>`<button data-ask="${E(q)}">${E(q)}</button>`).join("")}</div>`;
+h+=`</div>`;return h;}
 const ASK_URL="https://raspy-mountain-c302.clupomoke.workers.dev/";   // set to the Worker URL after deploying worker/ask-worker.js; empty = rules parser only
 const ASK_POS=["HOK","MID","EDG","HLF","CTR","WFB","FRF","HBK","FLB","SR","LK","PR","BR"];
 function askPack(){return DATA.map((p)=>[p.full_name||p.name,p.team,(p.positions||[]).join("/"),p.current_price,p.avg_3g,p.avg_score,p.mins_3g,p.matches,p.casualty_status]);}
@@ -735,6 +738,12 @@ async function runAsk(q){q=(q||"").trim();if(!q)return;
    const srcs=(j.sources||[]).slice(0,3).map((x)=>({note:"source",url:x.url}));done();return showAsk(q,f,j.answer||"",(j.news||[]).filter((n)=>n.url).concat(srcs));}
  }catch(e){}}
  const f=parse(q,DATA);done();return showAsk(q,f,"",[]);}
+function followupsFor(f){
+ const k=(n)=>"$"+Math.round(n/1000)+"k";
+ if(f.replacing&&f.replacing.length){const t=f.team||f.replacing[0].team;const c=CLUB[t]?CLUB[t][0].toLowerCase():"their club";return [`Who else plays ${f.pos||"there"} at ${c}?`,`Captain picks at ${c}`];}
+ if(f.max)return [`Captain picks under ${k(f.max)}`,"Rising minutes"];
+ if(f.sym||f.cap)return ["Who should I sell?","Safest floor middles"];
+ return ["Who should I sell?","Cash cows under $450k"];}
 function showAsk(q,f,say0,news){
 let L=f.ids?DATA.filter((p)=>f.ids.indexOf(p.player_id)>-1):DATA.filter((p)=>p.casualty_status==="FIT"&&p.matches>=(f.minMatches||(f.role?1:3)));
 if(f.replaceOf)L=L.filter((p)=>f.replaceOf.indexOf(p.player_id)<0);
@@ -747,7 +756,7 @@ let say=say0||"";
 if(!say0&&f.replacing){const who=f.replacing.map((p)=>p.name.split(". ").pop()).join(" & ");const club=f.team?CLUB[f.team][0]:"";const other=f.replacing.some((p)=>p.team!==f.team)&&f.team;
 say=`Who gets the game time at ${club||"their club"} if ${who} isn't playing. Ranked by minutes over the last 3 rounds`+(other?`. ${who} plays for ${CLUB[f.replacing[0].team][0]}, so this shows ${club}.`:".");}
 else if(!say0&&f.role)say=`Ranked by minutes over the last 3 rounds${f.team?" for "+CLUB[f.team][0]:""}${f.pos?", "+f.pos:""}.`;
-st.convo=st.convo.concat([{q:q,filter:f.label.join(" · "),say:say,news:(news||[]).slice(0,3),ids:L.slice(0,3).map((p)=>p.player_id)}]).slice(-6);render();window.scrollTo(0,document.body.scrollHeight);}
+st.convo=st.convo.concat([{q:q,filter:f.label.join(" · "),say:say,news:(news||[]).slice(0,3),followups:followupsFor(f),ids:L.slice(0,3).map((p)=>p.player_id)}]).slice(-6);render();window.scrollTo(0,document.body.scrollHeight);}
 function sheet(){const s=DATA.find((p)=>p.player_id===st.sel);if(!s)return"";const sy=SYM[s.sym||"NONE"];const h=s.health||{};
 const dot=({OUT:"#C0262D",RETURNING:"#C98A00"})[h.status]||"#16803C";const m=s.matchup;const w=st.watch.indexOf(s.player_id)>-1;
 const mb=m?({GOOD:["#DFF4E5","#16803C"],TOUGH:["#FCE3E3","#C0262D"]})[m.word]||["#EEF1EE","#3D5247"]:null;

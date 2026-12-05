@@ -708,8 +708,8 @@ const any=st.pos!=="ALL"||st.max||st.clubs.length||st.wOnly||st.q;
 let h="";
 const curated=!any&&(st.view==="2027"||st.view==="2026");
 if(curated)h+=st.view==="2027"?prep27(P):review26(P);
-h+=`${curated?`<section class="sec">${secH("ALL PLAYERS","👥","Every player for this view. Use search and filters above to narrow the list.")}`:""}<div class="sorts">${[["avg_score","Average"],["cash_spread","Cash gain"],["min_5g","Floor"]].map((s)=>`<button class="${st.sort===s[0]?"on":""}" data-sort="${s[0]}">${s[1]}</button>`).join("")}</div>
-<div class="sec list">${P.slice().sort((a,b)=>(b[st.sort]-a[st.sort])||(b.avg_score-a.avg_score)).slice(0,curated?300:80).map(row).join("")||`<p class="note">No players match.</p>`}</div>${curated?"</section>":""}`;
+h+=`${curated?`<section class="sec">${secH("ALL PLAYERS","👥","Every player for this view. Use search and filters above to narrow the list.")}`:""}<div class="sorts">${[["avg_score","Average"],["cash_spread","Cash gain"],["min_5g","Floor"],["current_price","$ High to Low"],["price_asc","$ Low to High"]].map((s)=>`<button class="${st.sort===s[0]?"on":""}" data-sort="${s[0]}">${s[1]}</button>`).join("")}</div>
+<div class="sec list">${P.slice().sort((a,b)=>{const asc=st.sort==="price_asc",kk=asc?"current_price":st.sort;return (asc?a[kk]-b[kk]:b[kk]-a[kk])||(b.avg_score-a.avg_score);}).slice(0,curated?300:80).map(row).join("")||`<p class="note">No players match.</p>`}</div>${curated?"</section>":""}`;
 return h;}
 function matchups(){if(!MU)return `<p class="note">Loading matchups…</p>`;const yr=st.muS||(MU.rounds2027?2027:2026);const SRC=yr===2027?MU.rounds2027:MU.rounds;const RS=Object.keys(SRC||{}).map(Number).sort((a,b)=>a-b);const r=st.muR||(yr===2027?RS[0]:MU.round);const games=(SRC||{})[r]||[];const i=RS.indexOf(r);
 return `<section class="sec"><div class="seg" style="grid-template-columns:1fr 1fr">${[2027,2026].map((y)=>`<button class="${yr===y?"on":""}" data-season="${y}">${y}${y===2027?" draw":" season"}</button>`).join("")}</div><div class="row" style="justify-content:center;gap:12px"><button class="x" data-mur="${RS[Math.max(0,i-1)]}" aria-label="Previous round" ${i<=0?"disabled style=opacity:.3":""}>‹</button><b class="num" style="font-size:22px;min-width:110px;text-align:center">${yr} · R${r}</b><button class="x" data-mur="${RS[Math.min(RS.length-1,i+1)]}" aria-label="Next round" ${i>=RS.length-1?"disabled style=opacity:.3":""}>›</button></div>${yr===2027&&MU.byeTeams2027&&(MU.byeTeams2027[r]||[]).length?`<div class="byes"><span class="lbl">BYE</span>${MU.byeTeams2027[r].map((c)=>clubTag(c)).join("")}</div>`:""}${secH("MATCHUPS","🆚","Points each club gives up to a position, vs what those players usually score. A Fantasy edge, not betting odds, and only a tiebreaker: it weakly carried over within 2026.")}
@@ -729,7 +729,9 @@ const ASK_URL="https://raspy-mountain-c302.clupomoke.workers.dev/";   // set to 
 const ASK_POS=["HOK","MID","EDG","HLF","CTR","WFB","FRF","HBK","FLB","SR","LK","PR","BR"];
 function askPack(){return DATA.map((p)=>[p.full_name||p.name,p.team,(p.positions||[]).join("/"),p.current_price,p.avg_3g,p.avg_score,p.mins_3g,p.matches,p.casualty_status]);}
 async function runAsk(q){q=(q||"").trim();if(!q)return;if(document.querySelector(".thinking"))return;
- const pid=Date.now();st.convo=st.convo.concat([{pid:pid,q:q,pending:true}]).slice(-6);render();window.scrollTo(0,document.body.scrollHeight);
+ const shown=q;const prev=st.convo.filter((m)=>!m.pending&&m.q).slice(-1)[0];
+ if(prev&&(/^(what about|how about|what of|who about|and what|and )/i.test(q)||q.split(/\s+/).length<=3))q=prev.q+" | follow-up: "+q;
+ const pid=Date.now();st.convo=st.convo.concat([{pid:pid,q:shown,pending:true}]).slice(-6);render();window.scrollTo(0,document.body.scrollHeight);
  const done=()=>{st.convo=st.convo.filter((m)=>m.pid!==pid);};
  if(ASK_URL){try{
   const r=await fetch(ASK_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q:q,positions:ASK_POS,clubs:Object.keys(CLUB),players:askPack()})});
@@ -738,12 +740,14 @@ async function runAsk(q){q=(q||"").trim();if(!q)return;if(document.querySelector
    const f={label:["AI"],pos:s.pos||null,team:s.team||null,max:s.max||null,min:s.min||null,sort:s.sort||"avg_score",role:!!s.role,
      minMatches:s.minMatches||3,sym:null,rising:false,cap:false,replaceOf:null,replacing:null,
      ids:names.length?DATA.filter((p)=>names.indexOf((p.full_name||p.name).toLowerCase())>-1).map((p)=>p.player_id):null};
-   if(rp){f.replaceOf=[rp.player_id];f.replacing=[rp];f.role=true;f.ids=null;f.pos=f.pos||rp.positions[0];f.team=f.team||rp.team;f.label=["replacing "+(rp.full_name||rp.name)];
-     done();return showAsk(q,f,"",(j.news||[]).filter((n)=>n.url).slice(0,3));}
+   const named=(code)=>{const w=((CLUB[code]||[""])[0]||"").toLowerCase().split(/\s+/).pop().replace(/s$/,"");return !!w&&w.length>2&&q.toLowerCase().indexOf(w)>-1;};
+   const left=rp&&rp.move&&rp.move.from&&named(rp.move.from)&&!(rp.move.to&&named(rp.move.to))?rp.move.from:null;
+   if(rp){f.replaceOf=[rp.player_id];f.replacing=[rp];f.role=true;f.ids=null;f.pos=f.pos||rp.positions[0];f.team=left||f.team||rp.team;f.label=["replacing "+(rp.full_name||rp.name)];
+     done();return showAsk(shown,f,"",(j.news||[]).filter((n)=>n.url).slice(0,3));}
    if(s.exclude&&s.exclude.length)f.replaceOf=DATA.filter((p)=>s.exclude.map((n)=>n.toLowerCase()).indexOf((p.full_name||p.name).toLowerCase())>-1).map((p)=>p.player_id);
-   const srcs=(j.sources||[]).slice(0,3).map((x)=>({note:"source",url:x.url}));done();return showAsk(q,f,j.answer||"",(j.news||[]).filter((n)=>n.url).concat(srcs));}
+   const srcs=(j.sources||[]).slice(0,3).map((x)=>({note:"source",url:x.url}));done();return showAsk(shown,f,j.answer||"",(j.news||[]).filter((n)=>n.url).concat(srcs));}
  }catch(e){}}
- const f=parse(q,DATA);done();return showAsk(q,f,"",[]);}
+ const f=parse(q,DATA);done();return showAsk(shown,f,"",[]);}
 function followupsFor(f){
  const k=(n)=>"$"+Math.round(n/1000)+"k";
  if(f.replacing&&f.replacing.length){const t=f.team||f.replacing[0].team;const c=CLUB[t]?CLUB[t][0].toLowerCase():"their club";return [`Who else plays ${f.pos||"there"} at ${c}?`,`Captain picks at ${c}`];}

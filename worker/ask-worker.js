@@ -60,15 +60,18 @@ export default {
     });
 
     const model = env.GEMINI_MODEL || DEFAULT_MODEL;
-    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    const callModel = (extra) => fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
       method: "POST",
       headers: {
         "content-type": "application/json",
         "x-goog-api-key": env.GEMINI_API_KEY,
         "Api-Revision": "2026-05-20",
       },
-      body: JSON.stringify({ model, input: prompt, tools: [{ type: "google_search" }] }),
+      body: JSON.stringify({ model, input: prompt, tools: [{ type: "google_search" }], ...extra }),
     });
+    // think harder for Ask; if the API rejects the setting, fall back to the plain request
+    let r = await callModel({ generation_config: { thinking_level: "high" } });
+    if (r.status === 400) r = await callModel({});
     if (!r.ok) return json({ error: "model error", status: r.status }, 502, cors);
 
     const data = await r.json();

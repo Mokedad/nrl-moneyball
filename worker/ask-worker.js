@@ -63,8 +63,13 @@ Conversation (check this FIRST):
 - Ask a clarifying question ONLY when the question cannot be answered even with history, or a wrong guess would mislead (for example "is he worth it?" with no player in history). Then set "clarify" to one short question and "options" to 2 or 3 short tappable replies (each under 40 characters, written as the user would type them), and leave the filter empty. If a sensible default exists, answer instead of asking.
 
 Answer style:
-- "answer" is 2 to 4 short sentences in plain English, using numbers from the player list: season average, last-3 average, minutes, breakeven, price, 5-game floor, games played.
+- "answer" is 2 to 4 short sentences in plain English, answering exactly what was asked.
+- Judge players on the WHOLE season first (season average, games played, 5-game floor, minutes, base points), then use the last-3 average only as recent form. When you quote form, also quote the season number, e.g. "70.4 season average (60 over the last 3)".
+- Back each claim with a stat from the player list: per-game tackles, run metres, kick metres, line breaks, tries, errors, price, breakeven, points per minute.
 - Lead with the pros (why the pick is good). Mention a con only when it matters: minutes risk, injury or status, a high breakeven, a falling price, a short sample, a new club.
+- Name players ONLY when the question asks for players, names a player, or follows on from players in history. For general questions (rules, strategy, how scoring works, when to trade, bye planning) answer without naming players, set "show_players" to false and leave "filter.players" empty.
+- Do not default to the same star players. Pick the players that best fit the question's position, price, role and club, and do not repeat players from history unless the question is about them.
+- Vary the wording; do not reuse sentences or the same structure from your answers in history.
 - For "who is better", "A or B", "which one" or "in your opinion": give a clear pick first ("Sami, narrowly: ..."), then the reason with stats, then the one thing that would change the call. Never refuse to pick. Put both players in "filter.players", the pick first.
 
 Intent & Season Rules (check Replacement/Roster-Gap intent BEFORE tense):
@@ -85,7 +90,7 @@ Intent & Season Rules (check Replacement/Roster-Gap intent BEFORE tense):
 4. Earlier Years (before ${seasonPast}): say in "answer" that this app only covers ${seasonPast} onward, and leave the filter empty.
 
 Return ONLY one JSON object, no prose, no code fence, in this exact shape:
-{"clarify":null|"one short question","options":["short reply"],"filter":{"replace":null|"Full Name","pos":null|"CODE","team":null|"CODE","max":null|number_in_dollars,"min":null|number_in_dollars,"sort":"avg_score"|"avg_3g"|"mins_3g"|"current_price","role":true|false,"minMatches":number,"players":["Full Name"],"exclude":["Full Name"]},"replacements":[{"rank":1,"player":"Full Name","reason":"one short line"},{"rank":2,"player":"Full Name","reason":"one short line"},{"rank":3,"player":"Full Name","reason":"one short line"}],"answer":"plain-English answer","news":[{"player":"Full Name or empty","note":"one short line","url":"https://..."}]}
+{"clarify":null|"one short question","options":["short reply"],"show_players":true|false,"filter":{"replace":null|"Full Name","pos":null|"CODE","team":null|"CODE","max":null|number_in_dollars,"min":null|number_in_dollars,"sort":"avg_score"|"avg_3g"|"mins_3g"|"current_price","role":true|false,"minMatches":number,"players":["Full Name"],"exclude":["Full Name"]},"replacements":[{"rank":1,"player":"Full Name","reason":"one short line"},{"rank":2,"player":"Full Name","reason":"one short line"},{"rank":3,"player":"Full Name","reason":"one short line"}],"answer":"plain-English answer","news":[{"player":"Full Name or empty","note":"one short line","url":"https://..."}]}
 
 Rules:
 - pos must be one of the allowed position codes; team must be one of the allowed club codes; otherwise null.
@@ -178,7 +183,7 @@ async function handleAsk(request, env, ctx, cors) {
       season_past: seasonPast,
       positions: body.positions || [],
       clubs: body.clubs || [],
-      columns: Array.isArray(body.columns) && body.columns.length ? body.columns.slice(0, 20).map(String) : ["name", "club", "positions", "price", "avg_3g", "avg_score", "mins_3g", "matches", "status"],
+      columns: Array.isArray(body.columns) && body.columns.length ? body.columns.slice(0, 24).map(String) : ["name", "club", "positions", "price", "avg_3g", "avg_score", "mins_3g", "matches", "status"],
       players: rawPlayers,
     });
 
@@ -290,9 +295,13 @@ function sanitizeAskResponse(raw, body, playerIndex) {
     ? raw.options.map((o) => String(o || "").trim().slice(0, 40)).filter(Boolean).slice(0, 3)
     : [];
 
+  // false when the answer is general advice and player cards would only be noise
+  const showPlayers = clarify ? false : raw.show_players === false && !players.length && !replace ? false : true;
+
   return {
     clarify,
     options,
+    show_players: showPlayers,
     filter: {
       replace,
       pos,

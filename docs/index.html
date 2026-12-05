@@ -751,26 +751,36 @@ let h=`<div class="ask">`;
 if(!st.convo.length)h+=`<div class="box" style="flex-direction:row;align-items:center;gap:10px"><span style="font-size:24px">💬</span><b class="num" style="font-size:22px">ASK THE ENGINE</b></div>`;
 for(const m of st.convo){if(m.pending){h+=`<div class="bub">${E(m.q)}</div><div class="thinking" role="status"><span></span><span></span><span></span><em>Checking news and filtering players…</em></div>`;continue;}
 const L=m.ids.map((id)=>DATA.find((p)=>p.player_id===id)).filter(Boolean);
-h+=`<div class="bub">${E(m.q)}</div>${m.say?`<p class="ans">${E(m.say)}</p>`:""}${(m.news&&m.news.length)?`<ul class="nws">${m.news.map((n)=>`<li>${n.player?`<b>${E(n.player)}</b> `:""}${E(n.note)} <a href="${E(n.url||"")}" target="_blank" rel="noopener">${n.url?"source ↗":""}</a></li>`).join("")}</ul>`:""}<span class="ftag">${E(m.filter)}</span>${L.map(card).join("")||`<p class="note">Nothing matched. Try fewer words.</p>`}`;}
+h+=`<div class="bub">${E(m.q)}</div>${m.say?`<p class="ans">${E(m.say)}</p>`:""}${(m.news&&m.news.length)?`<ul class="nws">${m.news.map((n)=>`<li>${n.player?`<b>${E(n.player)}</b> `:""}${E(n.note)} <a href="${E(n.url||"")}" target="_blank" rel="noopener">${n.url?"source ↗":""}</a></li>`).join("")}</ul>`:""}${m.answerOnly?"":`<span class="ftag">${E(m.filter)}</span>`}${L.map(card).join("")||(m.answerOnly?"":`<p class="note">Nothing matched. Try fewer words.</p>`)}`;}
 const last=st.convo[st.convo.length-1];
 const chips=!st.convo.length?["Cash cows under $450k","Who should I sell?"]:(last&&!last.pending&&last.followups?last.followups:[]);
 if(chips.length)h+=`<div class="nxt"><span class="lbl">Try next</span>${chips.map((q)=>`<button data-ask="${E(q)}">${E(q)}</button>`).join("")}</div>`;
 h+=`</div>`;return h;}
 const ASK_URL="https://raspy-mountain-c302.clupomoke.workers.dev/";   // set to the Worker URL after deploying worker/ask-worker.js; empty = rules parser only
 const ASK_POS=["HOK","MID","EDG","HLF","CTR","WFB","FRF","HBK","FLB","SR","LK","PR","BR"];
-function askPack(){return DATA.map((p)=>[p.full_name||p.name,p.team,(p.positions||[]).join("/"),p.current_price,p.avg_3g,p.avg_score,p.mins_3g,p.matches,p.casualty_status]);}
+const ASK_COLS=["name","club","positions","price","avg_3g","avg_score","mins_3g","matches","status","breakeven","floor_5g","ppm"];
+function askPack(){return DATA.map((p)=>[p.full_name||p.name,p.team,(p.positions||[]).join("/"),p.current_price,p.avg_3g,p.avg_score,p.mins_3g,p.matches,p.casualty_status,p.break_even,p.min_5g,p.ppm]);}
 async function runAsk(q){q=(q||"").trim();if(!q)return;if(document.querySelector(".thinking"))return;
  const shown=q;const prev=st.convo.filter((m)=>!m.pending&&m.q).slice(-1)[0];
  if(prev&&(/^(what about|how about|what of|who about|and what|and )/i.test(q)||q.split(/\s+/).length<=3))q=prev.q+" | follow-up: "+q;
+ // last few turns go to the Worker so it can resolve "which one", "him", "the two of them"
+ const nm=(id)=>{const p=byId(id);return p?(p.full_name||p.name):null;};
+ const history=st.convo.filter((m)=>!m.pending&&m.q).slice(-3).map((m)=>({q:m.q,answer:String(m.say||"").slice(0,400),players:(m.ids||[]).map(nm).filter(Boolean)}));
  const pid=Date.now();st.convo=st.convo.concat([{pid:pid,q:shown,pending:true}]).slice(-6);render();window.scrollTo(0,document.body.scrollHeight);
  const done=()=>{st.convo=st.convo.filter((m)=>m.pid!==pid);};
  if(ASK_URL){try{
-  const r=await fetch(ASK_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q:q,positions:ASK_POS,clubs:Object.keys(CLUB),players:askPack()})});
+  const r=await fetch(ASK_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q:shown,history:history,positions:ASK_POS,clubs:Object.keys(CLUB),columns:ASK_COLS,players:askPack()})});
   if(r.ok){const j=await r.json();const s=j.filter||{};const names=(s.players||[]).map((n)=>n.toLowerCase());
    const rp=s.replace?DATA.find((p)=>(p.full_name||p.name).toLowerCase()===String(s.replace).toLowerCase()):null;
    const f={label:["AI"],pos:s.pos||null,team:s.team||null,max:s.max||null,min:s.min||null,sort:s.sort||"avg_score",role:!!s.role,
      minMatches:s.minMatches||3,sym:null,rising:false,cap:false,replaceOf:null,replacing:null,
      ids:names.length?DATA.filter((p)=>names.indexOf((p.full_name||p.name).toLowerCase())>-1).map((p)=>p.player_id):null};
+   // the model lists players best first (e.g. a comparison): keep its order
+   if(f.ids&&f.ids.length&&f.ids.length<=5)f.rank=f.ids.slice().sort((a,b)=>names.indexOf((byId(a).full_name||byId(a).name).toLowerCase())-names.indexOf((byId(b).full_name||byId(b).name).toLowerCase()));
+   // a clarifying question: show it with tappable replies, no player cards
+   if(j.clarify){f.ids=[];f.rank=null;f.answerOnly=true;f.followups=(j.options||[]).slice(0,3);done();return showAsk(shown,f,j.clarify,[]);}
+   // an answer with no players and no filter: show the answer only, not a default list
+   if(!names.length&&!s.replace&&!s.pos&&!s.team&&!s.max&&!s.min&&!s.role&&j.answer){f.ids=[];f.answerOnly=true;}
    const named=(code)=>{const w=((CLUB[code]||[""])[0]||"").toLowerCase().split(/\s+/).pop().replace(/s$/,"");return !!w&&w.length>2&&q.toLowerCase().indexOf(w)>-1;};
    const left=rp&&rp.move&&rp.move.from&&named(rp.move.from)&&!(rp.move.to&&named(rp.move.to))?rp.move.from:null;
    if(rp){f.replaceOf=[rp.player_id];f.replacing=[rp];f.role=true;f.ids=null;f.pos=f.pos||rp.positions[0];f.team=left||f.team||rp.team;f.label=["replacing "+(rp.full_name||rp.name)];
@@ -801,7 +811,7 @@ let say=say0||"";
 if(!say0&&f.replacing){const who=f.replacing.map((p)=>p.name.split(". ").pop()).join(" & ");const club=f.team?CLUB[f.team][0]:"";const other=f.replacing.some((p)=>p.team!==f.team)&&f.team;
 say=`Who gets the game time at ${club||"their club"} if ${who} isn't playing. Ranked by minutes over the last 3 rounds`+(other?`. ${who} plays for ${CLUB[f.replacing[0].team][0]}, so this shows ${club}.`:".");}
 else if(!say0&&f.role)say=`Ranked by minutes over the last 3 rounds${f.team?" for "+CLUB[f.team][0]:""}${f.pos?", "+f.pos:""}.`;
-st.convo=st.convo.concat([{q:q,filter:f.label.join(" · "),say:say,news:(news||[]).slice(0,3),followups:followupsFor(f),ids:L.slice(0,3).map((p)=>p.player_id)}]).slice(-6);render();window.scrollTo(0,document.body.scrollHeight);}
+st.convo=st.convo.concat([{q:q,filter:f.label.join(" · "),say:say,news:(news||[]).slice(0,3),followups:f.followups&&f.followups.length?f.followups:followupsFor(f),answerOnly:!!f.answerOnly,ids:L.slice(0,f.rank?Math.min(5,f.rank.length):3).map((p)=>p.player_id)}]).slice(-6);render();window.scrollTo(0,document.body.scrollHeight);}
 function sheet(){const s=DATA.find((p)=>p.player_id===st.sel);if(!s)return"";const sy=SYM[s.sym||"NONE"];const h=s.health||{};
 const dot=({OUT:"#C0262D",RETURNING:"#C98A00"})[h.status]||"#16803C";const m=s.matchup;const w=st.watch.indexOf(s.player_id)>-1;
 const mb=m?({GOOD:["#DFF4E5","#16803C"],TOUGH:["#FCE3E3","#C0262D"]})[m.word]||["#EEF1EE","#3D5247"]:null;

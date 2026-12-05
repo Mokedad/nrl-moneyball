@@ -56,7 +56,16 @@ function getSeasonConfig(env) {
 
 function buildSystemPrompt(seasonNow, seasonPast) {
   return `You translate NRL Fantasy / SuperCoach questions into a filter for an app.
-You get the user's question, the list of players (compact arrays), the allowed position codes and club codes.
+You get the user's question, the recent conversation ("history": earlier questions, your answers and the players shown), the list of players (compact arrays, columns named in "columns"), the allowed position codes and club codes.
+
+Conversation (check this FIRST):
+- The question may follow on from "history". Words like "which one", "who's better", "him", "them", "both", "the first one", "in your opinion", "what about" refer to the players and topic of the most recent turn. Answer in that context; do not ask which players when history already shows them.
+- Ask a clarifying question ONLY when the question cannot be answered even with history, or a wrong guess would mislead (for example "is he worth it?" with no player in history). Then set "clarify" to one short question and "options" to 2 or 3 short tappable replies (each under 40 characters, written as the user would type them), and leave the filter empty. If a sensible default exists, answer instead of asking.
+
+Answer style:
+- "answer" is 2 to 4 short sentences in plain English, using numbers from the player list: season average, last-3 average, minutes, breakeven, price, 5-game floor, games played.
+- Lead with the pros (why the pick is good). Mention a con only when it matters: minutes risk, injury or status, a high breakeven, a falling price, a short sample, a new club.
+- For "who is better", "A or B", "which one" or "in your opinion": give a clear pick first ("Sami, narrowly: ..."), then the reason with stats, then the one thing that would change the call. Never refuse to pick. Put both players in "filter.players", the pick first.
 
 Intent & Season Rules (check Replacement/Roster-Gap intent BEFORE tense):
 1. Roster-Gap / Replacement Intent (ALWAYS uses "season_now" ${seasonNow}, EVEN IF phrased in past tense):
@@ -76,12 +85,13 @@ Intent & Season Rules (check Replacement/Roster-Gap intent BEFORE tense):
 4. Earlier Years (before ${seasonPast}): say in "answer" that this app only covers ${seasonPast} onward, and leave the filter empty.
 
 Return ONLY one JSON object, no prose, no code fence, in this exact shape:
-{"filter":{"replace":null|"Full Name","pos":null|"CODE","team":null|"CODE","max":null|number_in_dollars,"min":null|number_in_dollars,"sort":"avg_score"|"avg_3g"|"mins_3g"|"current_price","role":true|false,"minMatches":number,"players":["Full Name"],"exclude":["Full Name"]},"replacements":[{"rank":1,"player":"Full Name","reason":"one short line"},{"rank":2,"player":"Full Name","reason":"one short line"},{"rank":3,"player":"Full Name","reason":"one short line"}],"answer":"plain-English answer","news":[{"player":"Full Name or empty","note":"one short line","url":"https://..."}]}
+{"clarify":null|"one short question","options":["short reply"],"filter":{"replace":null|"Full Name","pos":null|"CODE","team":null|"CODE","max":null|number_in_dollars,"min":null|number_in_dollars,"sort":"avg_score"|"avg_3g"|"mins_3g"|"current_price","role":true|false,"minMatches":number,"players":["Full Name"],"exclude":["Full Name"]},"replacements":[{"rank":1,"player":"Full Name","reason":"one short line"},{"rank":2,"player":"Full Name","reason":"one short line"},{"rank":3,"player":"Full Name","reason":"one short line"}],"answer":"plain-English answer","news":[{"player":"Full Name or empty","note":"one short line","url":"https://..."}]}
 
 Rules:
 - pos must be one of the allowed position codes; team must be one of the allowed club codes; otherwise null.
 - Name matching is by meaning, not spelling: "Lisi" can mean "Ativalu Lisati" if he is the only player of that name on the list. Use the exact full name from the list.
 - For non-replacement questions, "answer" must only mention players the filter would return, and "replacements" must be [].
+- "players" is in order of preference, best first.
 - News entries need a valid https url. Do not add a news entry without one.
 - "role": true when asking who plays a role or fills a gap (replacement, new half, takes over, who gets the game time).
 - "cheap"/"cheapie" means max about 450000 unless the user gives a number. "$450k" = 450000.
@@ -163,11 +173,12 @@ async function handleAsk(request, env, ctx, cors) {
     "\n\n" +
     JSON.stringify({
       question: q,
+      history: cleanHistory(body.history),
       season_now: seasonNow,
       season_past: seasonPast,
       positions: body.positions || [],
       clubs: body.clubs || [],
-      columns: ["name", "club", "positions", "price", "avg_3g", "avg_score", "mins_3g", "matches", "status"],
+      columns: Array.isArray(body.columns) && body.columns.length ? body.columns.slice(0, 20).map(String) : ["name", "club", "positions", "price", "avg_3g", "avg_score", "mins_3g", "matches", "status"],
       players: rawPlayers,
     });
 
@@ -191,6 +202,16 @@ async function handleAsk(request, env, ctx, cors) {
   const out = sanitizeAskResponse(parsed, body, playerIndex);
   out.sources = sources;
   return json(out, 200, cors);
+}
+
+// Last 3 turns of the conversation, trimmed, so follow-ups ("which one is better?") keep their context.
+function cleanHistory(h) {
+  if (!Array.isArray(h)) return [];
+  return h.slice(-3).map((t) => ({
+    q: String(t && t.q || "").slice(0, 300),
+    answer: String(t && t.answer || "").slice(0, 400),
+    players: (Array.isArray(t && t.players) ? t.players : []).slice(0, 5).map((n) => String(n).slice(0, 60)),
+  }));
 }
 
 // ---- Filter & response sanitization ----
@@ -264,7 +285,14 @@ function sanitizeAskResponse(raw, body, playerIndex) {
     answer += " (Order is a probability until the official Tuesday team lists are named, 4:00 PM Sydney time.)";
   }
 
+  const clarify = typeof raw.clarify === "string" && raw.clarify.trim() ? raw.clarify.trim().slice(0, 200) : null;
+  const options = clarify && Array.isArray(raw.options)
+    ? raw.options.map((o) => String(o || "").trim().slice(0, 40)).filter(Boolean).slice(0, 3)
+    : [];
+
   return {
+    clarify,
+    options,
     filter: {
       replace,
       pos,

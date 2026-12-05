@@ -30,7 +30,7 @@ Rules:
 export default {
   // cron trigger: news watch (see runWatch)
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(Promise.all([runWatch(event, env), runPoints(event, env)]));
+    ctx.waitUntil(Promise.all([runWatch(event, env), runPoints(event, env), runBreakevens(event, env)]));
   },
   async fetch(request, env) {
     const cors = {
@@ -40,6 +40,7 @@ export default {
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     if (request.method === "GET" && new URL(request.url).pathname === "/status") return statusResponse(env, cors);
+    if (request.method === "GET" && new URL(request.url).pathname === "/breakevens") return new Response((await env.STATUS.get("be:data")) || "{}", { headers: { ...cors, "content-type": "application/json", "cache-control": "no-store" } });
     if (request.method === "GET" && new URL(request.url).pathname === "/points") return new Response((await env.STATUS.get("zt:points")) || "{}", { headers: { ...cors, "content-type": "application/json", "cache-control": "no-store" } });
     if (request.method !== "POST") return json({ error: "POST only" }, 405, cors);
 
@@ -215,6 +216,10 @@ async function statusResponse(env, cors) {
 const ZT_URL = "https://www.zerotackle.com/nrl/2026-player-stats/";   // regular season only
 const ZT_WEIGHTS = { T: 8, TA: 5, LB: 4, LBA: 2, TB: 3, OL: 2, TK: 1, MT: -2, ER: -2, PE: -2 };
 const ZT_RUN_METRES_PER = 10;   // 1 point per 10 run metres (ARM column)
+// Partial SuperCoach 2026 weights (unofficial table; SC Playbook confirms try assist 12 and line break assist 8).
+// Not scored yet: goals, 40/20, forced drop-outs, try contributions, run counts (8m+ / under 8m), errors, penalties, sin bins.
+// "OL" is approximate: offload to hand (4) is used for all offloads.
+const SC_WEIGHTS = { T: 17, TA: 12, LB: 10, LBA: 8, TB: 2, OL: 4, TK: 1, MT: -1 };
 
 async function runPoints(event, env) {
   const now = Date.now();
@@ -244,8 +249,9 @@ async function runPoints(event, env) {
     if (gained > 1) warnings.push(`${row.name}: ${gained} games since last check`);
     const game = diff(row, before);
     const pts = scorePts(game) / gained;                    // per game
+    const sc = scoreSc(game) / gained;                      // partial SuperCoach, per game
     const acc = points[row.name] || { pts: 0, games: 0 };
-    points[row.name] = { pts: acc.pts + pts * gained, games: acc.games + gained, last: now };
+    points[row.name] = { pts: acc.pts + pts * gained, sc: (acc.sc || 0) + sc * gained, games: acc.games + gained, last: now };
     newGames += gained;
   }
   await env.STATUS.put("zt:snap", JSON.stringify(snap));
@@ -282,9 +288,57 @@ function diff(now, before) {
   return d;
 }
 
+function scoreSc(d) {
+  let p = 0;
+  for (const k of Object.keys(SC_WEIGHTS)) p += (d[k] || 0) * SC_WEIGHTS[k];
+  return p;
+}
+
 function scorePts(d) {
   let p = 0;
   for (const k of Object.keys(ZT_WEIGHTS)) p += (d[k] || 0) * ZT_WEIGHTS[k];
   p += Math.floor((d.ARM || 0) / ZT_RUN_METRES_PER);
   return p;
+}
+
+
+// Outta Their League breakevens (current round). Hourly, Gemini only when the page text changes.
+// Attribution: the page is "© Outta Their League"; the app shows the source link with the data.
+const BE_URL = "https://www.outtatheirleague.com.au/breakevens";
+const BE_CREDIT = "Breakevens: Outta Their League (outtatheirleague.com.au)";
+
+async function runBreakevens(event, env) {
+  const now = new Date(event.scheduledTime || Date.now());
+  if (now.getUTCMinutes() !== 0) return { ran: false };   // hourly only
+  const text = await pageText(BE_URL);
+  if (!text) return { ran: true, error: "fetch failed" };
+  const fp = await sha256(text);
+  if ((await env.STATUS.get("hash:" + BE_URL)) === fp) return { ran: true, changed: false };
+  await env.STATUS.put("hash:" + BE_URL, fp);
+  const rows = await askGeminiBreakevens(text.slice(0, 40000), env);
+  if (!rows) return { ran: true, changed: true, error: "extract failed" };   // keeps the last good data
+  const clean = rows.filter((r) => r && r.player && Number.isFinite(Number(r.be)))
+    .map((r) => ({ player: String(r.player), pos: r.pos ? String(r.pos) : "", price: r.price ? String(r.price) : "", be: Number(r.be) }));
+  await env.STATUS.put("be:data", JSON.stringify({ source: BE_URL, credit: BE_CREDIT, fetched: now.toISOString(), rows: clean }));
+  return { ran: true, changed: true, rows: clean.length };
+}
+
+async function askGeminiBreakevens(pageText, env) {
+  const prompt = `Read this Outta Their League breakevens page text. Return ONLY a JSON array, no prose, one object per player listed in the lists or tables:
+[{"player":"J. Sullivan","pos":"HLF","price":"254k","be":12}]
+Keep the names exactly as shown. "be" is the integer breakeven (may be negative). Do not invent players or numbers.
+
+PAGE TEXT:
+${pageText}`;
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY, "Api-Revision": "2026-05-20" },
+    body: JSON.stringify({ model: env.GEMINI_MODEL || "gemini-3.5-flash-lite", input: prompt }),
+  });
+  if (!r.ok) return null;
+  const data = await r.json();
+  const text = (data.steps || []).filter((s) => s.type === "model_output")
+    .flatMap((s) => s.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
+  const a = text.indexOf("["), z = text.lastIndexOf("]");
+  try { const v = JSON.parse(text.slice(a, z + 1)); return Array.isArray(v) ? v : null; } catch { return null; }
 }

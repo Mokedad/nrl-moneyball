@@ -359,6 +359,10 @@ main.swl{animation:swl .22s ease-out}main.swr{animation:swr .22s ease-out}
 .ans{font-size:16px;font-weight:700;color:#10261C;margin:4px 0 8px;line-height:1.35}.nws{margin:0 0 8px;padding:0;list-style:none;font-size:13px;color:#33413A}.nws li{padding:6px 0;border-top:1px solid #E6ECE6}.nws a{color:#0B5D3B;font-weight:700;text-decoration:none;white-space:nowrap}.ftag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:#5B6B62;background:#EEF2EE;border-radius:999px;padding:3px 9px;margin:2px 0 10px}
 .nxt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.nxt .lbl{width:100%;font-size:11px;font-weight:700;letter-spacing:.06em;color:#5B6B62;text-transform:uppercase}.nxt button{border:1px solid #DCE3DC;background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;color:#10261C;cursor:pointer}.nxt button:active{background:#EEF2EE}
 header{padding-top:calc(env(safe-area-inset-top)*1 + 10px)!important}
+.coll{margin-left:auto;background:none;border:0;font-size:20px;line-height:1;color:#5B6B62;padding:4px 8px;cursor:pointer}
+nav{transition:transform .22s ease}.askbar{transition:transform .22s ease}
+body.navhide nav{transform:translate(-50%,120%)}body.navhide .askbar{transform:translate(-50%,160%)}
+section.sec.collapsed>:not(.sechead){display:none}
 </style>
 </head>
 <body>
@@ -631,7 +635,9 @@ function words(p){return [p.name,p.full_name||""].concat(p.aka||[]).join(" ").to
 function pool(){const q=st.q.trim().toLowerCase();return DATA.filter((p)=>(st.pos==="ALL"||p.positions.indexOf(st.pos)>-1)&&(!st.max||p.current_price<st.max)&&(!st.clubs.length||st.clubs.indexOf(p.team)>-1)&&(!(st.syms||[]).length||st.syms.indexOf(p.sym||"NONE")>-1)&&(st.plays||[]).every((r)=>p.team&&!hasBye(p,r))&&(!st.wOnly||st.watch.indexOf(p.player_id)>-1)&&
 (!q||q.split(/\s+/).every((w)=>words(p).indexOf(w)>-1)||((CLUB[p.team]||[""])[0]).toLowerCase().indexOf(q)>-1||p.positions.join(" ").toLowerCase().indexOf(q)>-1||(p.sym||"").toLowerCase().indexOf(q)>-1));}
 function mrow(p,val,lab){const s=SYM[p.sym||"NONE"];return `<button class="card" data-open="${p.player_id}" style="flex-direction:row;align-items:center;padding:10px 12px">${icon(s,34)}<div style="flex:1;min-width:0"><div class="name" style="font-size:15px">${E(p.full_name||p.name)}</div><div class="meta">${clubTag(p.team)}${p.move?p.move.leaves?`<span class="out" style="background:#5B6B62">LEAVING NRL</span>`:`<span class="out" style="background:#6B3FB5">NEW CLUB</span>`:""}${E(p.positions.join("/"))} · ${k(p.current_price)}</div></div><div style="text-align:right"><b class="num" style="font-size:22px">${val}</b><div class="meta" style="justify-content:flex-end">${lab}</div></div></button>`;}
-const secH=(t,ic,tip)=>{const open=st.tip===t;return `<div class="sechead" style="align-items:center;justify-content:flex-start;gap:8px"><span style="font-size:20px;line-height:1">${ic}</span><h2 class="num" style="font-size:22px;white-space:nowrap">${t}</h2><button class="info ${open?"on":""}" data-tip="${t}" aria-label="What is ${t}?" aria-expanded="${open}">i</button></div>${open?`<div class="tipbox">${tip}</div>`:""}`;};
+const collapsed=(k)=>!!(st.coll&&st.coll[k]);
+const collH=(t,ic,tip)=>secH(t,ic,tip);
+const secH=(t,ic,tip)=>{const open=st.tip===t;return `<div class="sechead" style="align-items:center;justify-content:flex-start;gap:8px"><span style="font-size:20px;line-height:1">${ic}</span><h2 class="num" style="font-size:22px;white-space:nowrap">${t}</h2><button class="info ${open?"on":""}" data-tip="${t}" aria-label="What is ${t}?" aria-expanded="${open}">i</button><button class="coll" data-coll="${t}" aria-expanded="${!collapsed(t)}" aria-label="Show or hide ${t}">${collapsed(t)?"▸":"▾"}</button></div>${open?`<div class="tipbox">${tip}</div>`:""}`;};
 const avail=(p)=>!(p.move&&p.move.leaves);
 function review26(P){const reg=P.filter((p)=>p.matches>=10);let h="";
 const caps=P.filter((p)=>p.cap).sort((a,b)=>a.cap-b.cap);
@@ -647,9 +653,9 @@ function prep27(P){const A=P.filter((p)=>avail(p)&&p.casualty_status==="FIT");le
 
 const ok=(p)=>p.sym!=="SIREN";const pr=(p)=>Math.max(est27(p)||0,p.current_price);
 const must=[];for(const [g,n] of [["HOK",1],["MID",2],["EDG",1],["HLF",1],["CTR",1],["WFB",1]])must.push(...A.filter((p)=>ok(p)&&p.positions.indexOf(g)>-1&&p.matches>=8&&must.indexOf(p)<0).sort((a,b)=>b.avg_score-a.avg_score).slice(0,n));
-h+=`<section class="sec">${secH("MUST-HAVES","⭐","Best average at each position. Price is the engine's 2027 estimate.")}${must.map((p)=>mrow(p,k(est27(p)||p.current_price),"EST. 2027")).join("")}</section>`;
+h+=`<section class="sec">${collH("MUST-HAVES","⭐","Best average at each position. Price is the engine's 2027 estimate.")}${must.map((p)=>mrow(p,k(est27(p)||p.current_price),"EST. 2027")).join("")}</section>`;
 const cows=A.filter((p)=>ok(p)&&pr(p)<=400000&&p.mins_3g>=45&&p.matches>=3).sort((a,b)=>(b.coach_call==="rising")-(a.coach_call==="rising")||b.avg_3g-a.avg_3g).slice(0,6);
-h+=`<section class="sec">${secH("CASH COWS","🐮","Cheap players getting big or rising minutes. Bench them and watch the price grow.")}${cows.map((p)=>mrow(p,Math.round(p.avg_3g),p.coach_call==="rising"?"L3 · MINS UP":"LAST 3")).join("")}</section>`;
+h+=`<section class="sec">${collH("CASH COWS","🐮","Cheap players getting big or rising minutes. Bench them and watch the price grow.")}${cows.map((p)=>mrow(p,Math.round(p.avg_3g),p.coach_call==="rising"?"L3 · MINS UP":"LAST 3")).join("")}</section>`;
 const midv=A.filter((p)=>ok(p)&&pr(p)>400000&&pr(p)<=575000&&p.matches>=5&&p.mins_3g>=50).sort((a,b)=>b.avg_3g/pr(b)-a.avg_3g/pr(a)).slice(0,5);
 h+=`<section class="sec">${secH("MID-PRICE VALUE","💎","$401k–$575k players scoring well for their price. Good stepping stones before you upgrade to a gun.")}${midv.map((p)=>mrow(p,Math.round(p.avg_3g),k(pr(p))+" · L3")).join("")}</section>`;
 const nc=A.filter((p)=>p.move&&!p.move.leaves&&p.matches>=5).sort((a,b)=>b.avg_score-a.avg_score).slice(0,6);
@@ -700,11 +706,10 @@ const P=pool(),fit=P.filter((p)=>p.casualty_status==="FIT"&&!(p.move&&p.move.lea
 const pick=(sym,key,n)=>fit.filter((p)=>p.sym===sym&&p.matches>=3).sort((a,b)=>b[key]-a[key]).slice(0,n);
 const any=st.pos!=="ALL"||st.max||st.clubs.length||st.wOnly||st.q;
 let h="";
-if(st.view==="2027"&&!st.q&&!st.wOnly){h+=prep27(P);}
-else if(st.view==="2026"&&!st.q&&!st.wOnly){h+=review26(P);
-}else{
-h+=`<div class="sorts">${[["avg_score","Average"],["cash_spread","Cash gain"],["min_5g","Floor"]].map((s)=>`<button class="${st.sort===s[0]?"on":""}" data-sort="${s[0]}">${s[1]}</button>`).join("")}</div>
-<div class="sec list">${P.slice().sort((a,b)=>(b[st.sort]-a[st.sort])||(b.avg_score-a.avg_score)).slice(0,80).map(row).join("")||`<p class="note">No players match.</p>`}</div>`;}
+const curated=!any&&(st.view==="2027"||st.view==="2026");
+if(curated)h+=st.view==="2027"?prep27(P):review26(P);
+h+=`${curated?`<section class="sec">${secH("ALL PLAYERS","👥","Every player for this view. Use search and filters above to narrow the list.")}`:""}<div class="sorts">${[["avg_score","Average"],["cash_spread","Cash gain"],["min_5g","Floor"]].map((s)=>`<button class="${st.sort===s[0]?"on":""}" data-sort="${s[0]}">${s[1]}</button>`).join("")}</div>
+<div class="sec list">${P.slice().sort((a,b)=>(b[st.sort]-a[st.sort])||(b.avg_score-a.avg_score)).slice(0,curated?300:80).map(row).join("")||`<p class="note">No players match.</p>`}</div>${curated?"</section>":""}`;
 return h;}
 function matchups(){if(!MU)return `<p class="note">Loading matchups…</p>`;const yr=st.muS||(MU.rounds2027?2027:2026);const SRC=yr===2027?MU.rounds2027:MU.rounds;const RS=Object.keys(SRC||{}).map(Number).sort((a,b)=>a-b);const r=st.muR||(yr===2027?RS[0]:MU.round);const games=(SRC||{})[r]||[];const i=RS.indexOf(r);
 return `<section class="sec"><div class="seg" style="grid-template-columns:1fr 1fr">${[2027,2026].map((y)=>`<button class="${yr===y?"on":""}" data-season="${y}">${y}${y===2027?" draw":" season"}</button>`).join("")}</div><div class="row" style="justify-content:center;gap:12px"><button class="x" data-mur="${RS[Math.max(0,i-1)]}" aria-label="Previous round" ${i<=0?"disabled style=opacity:.3":""}>‹</button><b class="num" style="font-size:22px;min-width:110px;text-align:center">${yr} · R${r}</b><button class="x" data-mur="${RS[Math.min(RS.length-1,i+1)]}" aria-label="Next round" ${i>=RS.length-1?"disabled style=opacity:.3":""}>›</button></div>${yr===2027&&MU.byeTeams2027&&(MU.byeTeams2027[r]||[]).length?`<div class="byes"><span class="lbl">BYE</span>${MU.byeTeams2027[r].map((c)=>clubTag(c)).join("")}</div>`:""}${secH("MATCHUPS","🆚","Points each club gives up to a position, vs what those players usually score. A Fantasy edge, not betting odds, and only a tiebreaker: it weakly carried over within 2026.")}
@@ -894,7 +899,7 @@ document.getElementById("app").innerHTML=`<div class="stagewrap${staged}">`+head
 document.body.classList.toggle("wide",st.tab==="team");afterRender(ov);fitField();
 document.body.style.overflow=st.sel||st.legend||st.pick||st.addFor||st.mu||st.filt||st.cmpA?"hidden":"";
 if(hadFocus||fid==="pq"){const q=document.getElementById(fid);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}}
-document.addEventListener("click",(e)=>{const b=e.target.closest("[data-tipx],[data-byerd],[data-teamlink],[data-capedit],[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-clearyes],[data-clearno],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
+document.addEventListener("click",(e)=>{const cb=e.target.closest("[data-coll]");if(cb){const c=Object.assign({},st.coll||{});c[cb.dataset.coll]=!c[cb.dataset.coll];return set({coll:c});}const b=e.target.closest("[data-tipx],[data-byerd],[data-teamlink],[data-capedit],[data-opt],[data-emg],[data-swopen],[data-res],[data-plays],[data-season],[data-sym],[data-cmp],[data-cmpwith],[data-mur],[data-sugslot],[data-tip],[data-filt],[data-unpill],[data-mu],[data-shareteam],[data-autofill],[data-addteam],[data-tradeout],[data-gototeam],[data-pall],[data-swap],[data-confirmtrade],[data-canceltrade],[data-undo],[data-game],[data-slot],[data-put],[data-setc],[data-setv],[data-remove],[data-copyteam],[data-clearteam],[data-clearyes],[data-clearno],[data-open],[data-close],[data-tab],[data-view],[data-pos],[data-max],[data-club],[data-sort],[data-wonly],[data-clear],[data-legend],[data-watch],[data-stats],[data-ask],[data-send]");if(!b)return;const d=b.dataset;
 if(d.close!==undefined&&(e.target===b||b.classList.contains("x")))return closeOverlay(st.sel&&st.pick?{sel:null}:{sel:null,legend:false,stats:false,pick:null,pq:"",tradeIn:null,pAll:false,addFor:null,mu:false,filt:false,cmpA:null,cmpB:null});
 if(d.capedit){st.capEdit=true;render();const c=document.getElementById("capin");if(c){c.focus();c.select();}return;}
 if(d.byerd){const r=+d.byerd;return set({byeRd:st.byeRd===r?null:r,byeNoteOff:false});}
@@ -966,6 +971,9 @@ document.addEventListener("touchmove",(e)=>{if(e.touches.length>1)e.preventDefau
 document.addEventListener("contextmenu",(e)=>{if(!e.target.closest("input"))e.preventDefault();});
 fetch("players.json").then((r)=>r.json()).then((d)=>{DATA=d;buildPct();render();}).catch(()=>{document.getElementById("app").innerHTML="<main><p>Couldn't load players.json.</p></main>";});
 fetch("matchups.json").then((r)=>r.json()).then((m)=>{MU=m;render();}).catch(()=>{});
+const applyColl=()=>{document.querySelectorAll(".sechead").forEach((h)=>{const sec=h.parentElement,b=h.querySelector("[data-coll]");if(sec&&b)sec.classList.toggle("collapsed",!!(st.coll&&st.coll[b.dataset.coll]));});};
+const _appEl=document.getElementById("app");if(_appEl)new MutationObserver(applyColl).observe(_appEl,{childList:true});
+(()=>{let last=0;addEventListener("scroll",()=>{const y=Math.max(0,scrollY),d=y-last;if(Math.abs(d)<6&&y>60)return;if(y<60)document.body.classList.remove("navhide");else if(d>0)document.body.classList.add("navhide");else if(d<0)document.body.classList.remove("navhide");last=y;},{passive:true});})();
 </script>
 </body>
 </html>

@@ -44,3 +44,10 @@
 - Worker: hourly Outta Their League breakevens job (stored as be:data, served at /breakevens). Partial SuperCoach estimate (zt:points.sc) beside fantasy points. ALLOWED_ORIGIN must be a single origin (www.forty20.au).
 - WATCH_URLS: owner chose to keep extra sites in the list. Non-NRL statuses are saved as confirmed; check /status for odd entries. Fixtures key deleted until the 2027 draw (with kickoff times and type) is available.
 - Open: ZeroTackle permission for SuperCoach, 2027 scoring weights, full SuperCoach values (goals, 40/20, errors, penalties), NRL-2027 sheet (Fantasy and SuperCoach tabs) for per-round data, trade mark and ASIC checks, Apple/Google developer accounts after passport.
+
+## SuperCoach data (5 Dec 2026)
+- Source: nrlsupercoachstats.com table JSON (`stats.php?year=YYYY&grid_id=list1`, filtered by `Rd`). robots.txt allows all; no terms found. Credited in the app.
+- Worker job `runSupercoach` (hourly at minute 30): stores one round per season per run in KV `sc:<year>:r:<rd>`, rebuilds `sc:<year>:summary`, state in `sc:<year>:state`. Re-reads the newest round for 4 days because rounds fill in game by game. 2026 backfills in about a day.
+- Category columns are SuperCoach points; counts = points / unit (SC_UNIT). Estimated Fantasy = fitted weights (FAN_FROM_SC), hold-out error about 3 points a game on 2026.
+- App: `/supercoach` loads into `SCD`; in SuperCoach mode `applyGame()` swaps price, scores, BE, history; positions and notes stay Fantasy's. Players not on the site keep Fantasy numbers.
+- Unknown: whether the site blocks Cloudflare Worker requests. Check `sc:log` in KV and `/supercoach` after deploy.

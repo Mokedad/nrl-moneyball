@@ -423,6 +423,20 @@ return f;}
 const E=(s)=>String(s==null?"":s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const k=(n)=>n>=1e6?"$"+(n/1e6).toFixed(2)+"m":"$"+Math.round(n/1000)+"k";
 let DATA=[],MU=null;
+// SuperCoach numbers come from the Worker (/supercoach, built from nrlsupercoachstats.com). In SuperCoach mode the
+// player list swaps price, scores, breakeven and round history for SuperCoach ones; positions and notes stay as they are.
+let FAN=[],SCD=null,DATA_GAME="fantasy";
+const scKey=(s)=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z]/g,"");
+function loadSC(){if(!ASK_URL)return;fetch(ASK_URL.replace(/\/?$/,"/")+"supercoach").then((r)=>r.ok?r.json():null).then((j)=>{
+ if(!j||!j.players)return;const m={};for(const n of Object.keys(j.players))m[scKey(n)]=j.players[n];SCD={year:j.year,lastRd:j.lastRd,credit:j.credit,by:m};
+ DATA_GAME="";applyGame();if(st.game==="supercoach")render();}).catch(()=>{});}
+function scOf(p){return SCD&&SCD.by[scKey(p.full_name||p.name)]||null;}
+function applyGame(){const want=st.game==="supercoach"&&SCD?"supercoach":"fantasy";if(want===DATA_GAME)return;DATA_GAME=want;
+ DATA=want==="fantasy"?FAN:FAN.map((p)=>{const s=scOf(p);if(!s||!s.g)return Object.assign({},p,{sc_missing:true});
+  return Object.assign({},p,{current_price:s.price||p.current_price,price_change:s.spc||0,break_even:s.be,matches:s.g,avg_score:s.avg,avg_3g:s.a3,
+   mins_3g:s.m3,avg_mins:s.am,min_5g:s.f5,ppm:s.ppm,base_score:s.base,base_pct:s.avg?Math.round(s.base/s.avg*1000)/1000:0,cash_spread:Math.round((s.a3-s.be)*10)/10,
+   h:s.h.map((r)=>[r[0],r[1],r[2],r[3],1]),fan_est:s.fav});});
+ buildPct();}
 let st={view:"2027",tab:"team",pos:"ALL",max:0,clubs:[],q:"",wOnly:false,sort:"avg_score",sel:null,stats:false,legend:false,convo:[],watch:[],game:"fantasy",pick:null,pq:""};
 try{const c=JSON.parse(localStorage.getItem("mb-clubs")||"[]");if(Array.isArray(c))st.clubs=c.filter((x)=>CLUB[x]);}catch(e){}
 try{const g=localStorage.getItem("mb-game");if(g==="supercoach")st.game=g;}catch(e){}
@@ -573,7 +587,7 @@ let h=`<section class="sec cockpit"><div class="strip">
 ${capRow}<div class="s2"><div class="sc">${byes}${byes?`<button class="info" data-tip="BYES" aria-label="What are bye rounds?">i</button>`:""}${filled<S.length?`<button class="mini go" data-autofill="1">🚀 ${S.length-filled}</button>`:""}${sug.length?`<button class="mini sw${st.swOpen?" on":""}" data-swopen="1">🔁 ${sug.length}</button>`:""}${st.game==="supercoach"?`<button class="mini warn" data-tip="SCW" aria-label="SuperCoach data note">⚠️</button>`:""}</div>
 <button class="optb${st.opt?" on":""}" data-opt="1" aria-expanded="${!!st.opt}">OPTIONS <i>▾</i></button></div>
 ${st.opt?`<div class="opts"><span class="saved">✓ Saved on this device · <button data-teamlink="1">🔗 Back up as a link</button></span><button data-shareteam="1">↗ Share</button><button data-copyteam="1">⧉ Copy</button>${clearBtn}</div>`:""}</div>
-${st.tip==="SCW"?`<div class="tipbox tb" data-tbox="SCW">SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers. Squad, bench and trade rules are SuperCoach's.<button class="tbx" data-tipx="SCW" aria-label="Close tip">×</button></div>`:""}
+${st.tip==="SCW"?`<div class="tipbox tb" data-tbox="SCW">${SCD?`SuperCoach prices, scores and breakevens are from ${SCD.year} (to round ${SCD.lastRd}), via nrlsupercoachstats.com. Players it doesn't list keep NRL Fantasy numbers.`:`SuperCoach prices and scores aren't loaded yet, so this uses NRL Fantasy numbers.`} Squad, bench and trade rules are SuperCoach's.<button class="tbx" data-tipx="SCW" aria-label="Close tip">×</button></div>`:""}
 ${st.tip==="BYES"?`<div class="tipbox tb" data-tbox="BYES">2027 Origin bye rounds: how many of your ${F.squad} can score (max ${F.scoreN}). Under 13 (red) costs 1 to 1.5 off your rating.<button class="tbx" data-tipx="BYES" aria-label="Close tip">×</button></div>`:""}
 ${st.byeRd&&!st.byeNoteOff?`<div class="tipbox tb" data-tbox="BYENOTE">R${st.byeRd} byes: faded players with the BYE tag can't score that round. Origin byes are provisional until the draw is locked, so check before you trade.<button class="tbx" data-tipx="BYENOTE" aria-label="Close tip">×</button></div>`:""}
 ${st.swOpen&&sug.length?`<div class="sug">${sug.map((g)=>`<button class="card" data-sugslot="${g.slot}" data-sugin="${g.in.player_id}" style="flex-direction:row;align-items:center;padding:8px 10px;gap:8px"><span style="flex:1;min-width:0;font-size:13px;font-weight:700"><span style="color:#C0262D">${E(sur(g.out))}</span> → <span style="color:#16803C">${E(sur(g.in))}</span></span><span class="num" style="font-size:18px;font-weight:800;color:${g.in.avg_3g>=g.out.avg_3g?"#16803C":"#5B6B62"}">${g.in.avg_3g>=g.out.avg_3g?"+":""}${Math.round(g.in.avg_3g-g.out.avg_3g)}</span></button>`).join("")}</div>`:""}
@@ -889,12 +903,12 @@ const m=document.querySelector("main");if(m){m.classList.remove("swl","swr");voi
 document.addEventListener("touchstart",(e)=>{box=e.target.closest(".tipbox");if(!box||e.touches.length!==1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
 document.addEventListener("touchend",(e)=>{if(!box)return;const t=e.changedTouches[0];const dx=t.clientX-x0,dy=t.clientY-y0;const el=box;box=null;
 if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){el.classList.add(dx>0?"gone-r":"gone-l");setTimeout(()=>{const id=el.dataset.tbox;set(id==="BYENOTE"?{byeNoteOff:true}:{tip:null});},180);}},{passive:true});})();
-function render(){
+function render(){applyGame();
 const t=st.tab;let head=`<header><div class="brand"><div><b>FORTY<span>20</span></b><div class="sub" style="display:flex;align-items:center;gap:6px;white-space:nowrap">NRL FANTASY ENGINE <span class="badge">2027 PRESEASON</span></div></div><button class="help" data-mu="1" aria-label="Matchups" style="margin-left:auto;display:grid;place-items:center;font:800 14px Inter,sans-serif;color:#fff;letter-spacing:.02em">VS</button><button class="help" data-legend="1" aria-label="What the symbols mean" style="margin-left:8px">?</button></div><div class="game"><button class="${st.game==="fantasy"?"on":""}" data-game="fantasy">FANTASY</button><button class="${st.game==="supercoach"?"on":""}" data-game="supercoach">SUPERCOACH</button></div>`;
 let ctrl="";if(t==="engine")ctrl=engineCtrl();
 head+=`</header>`;
 if(t==="matchups")st.tab="team";
-const body=st.tab==="engine"?(st.game==="supercoach"?`<span class="hl" style="background:#FDF1C7;color:#6B4E00;margin-bottom:-6px">⚠️ Fantasy prices &amp; scores for now</span>`:"")+engine():t==="team"?team():t==="matchups"?matchups():ask();
+const body=st.tab==="engine"?(st.game==="supercoach"?(SCD?`<span class="hl" style="background:#EAF4EE;color:#0F5C36;margin-bottom:-6px">SuperCoach ${SCD.year} numbers · <a href="https://www.nrlsupercoachstats.com/" target="_blank" rel="noopener" style="color:inherit">nrlsupercoachstats.com</a></span>`:`<span class="hl" style="background:#FDF1C7;color:#6B4E00;margin-bottom:-6px">⚠️ Fantasy prices &amp; scores for now</span>`):"")+engine():t==="team"?team():t==="matchups"?matchups():ask();
 const nav=`<nav>${[["team","My Team","M12 3l8 4v5c0 5-4 8-8 9c-4-1-8-4-8-9V7z"],["engine","Engine","M4 20V10M10 20V4M16 20v-7M22 20H2"],["ask","Ask","M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"]].map((n)=>`<button class="${t===n[0]?"on":""}" data-tab="${n[0]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${n[2]}"/></svg>${n[1]}</button>`).join("")}</nav>`;
 const askbar=t==="ask"?`<div class="askbar"><input id="askq" placeholder="e.g. cheap edge under 500k" autocomplete="off"><button data-send="1">Ask</button></div>`:"";
 const fid=document.activeElement&&document.activeElement.id;const hadFocus=fid==="q";
@@ -973,7 +987,7 @@ document.addEventListener("keydown",(e)=>{if(e.target.id==="askq"&&e.key==="Ente
 document.addEventListener("touchmove",(e)=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
 // double-tap zoom is off via touch-action:manipulation, so fast taps are never swallowed
 document.addEventListener("contextmenu",(e)=>{if(!e.target.closest("input"))e.preventDefault();});
-fetch("players.json").then((r)=>r.json()).then((d)=>{DATA=d;buildPct();render();}).catch(()=>{document.getElementById("app").innerHTML="<main><p>Couldn't load players.json.</p></main>";});
+fetch("players.json").then((r)=>r.json()).then((d)=>{DATA=FAN=d;DATA_GAME="fantasy";loadSC();buildPct();render();}).catch(()=>{document.getElementById("app").innerHTML="<main><p>Couldn't load players.json.</p></main>";});
 fetch("matchups.json").then((r)=>r.json()).then((m)=>{MU=m;render();}).catch(()=>{});
 const applyColl=()=>{window.__quiet=Date.now()+600;document.querySelectorAll(".sechead").forEach((h)=>{const sec=h.parentElement,b=h.querySelector("[data-coll]");if(sec&&b)sec.classList.toggle("collapsed",collapsed(b.dataset.coll));});};
 const _appEl=document.getElementById("app");if(_appEl)new MutationObserver(applyColl).observe(_appEl,{childList:true});

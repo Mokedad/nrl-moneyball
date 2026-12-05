@@ -364,8 +364,10 @@ nav{transition:transform .22s ease}.askbar{transition:transform .22s ease}
 body.navhide nav{transform:translate(-50%,120%)}body.navhide .askbar{transform:translateX(-50%)} /* Ask bar stays pinned when the nav hides */
 section.sec.collapsed>:not(.sechead){display:none}
 /* Laptop SuperCoach field: compact tiles, height-led, about 2.4x as wide as tall */
-@media (min-width:768px){.scg .scc,.scg .scr .scc,.scg .scb .scc,.scg .scbc .scc{width:calc(var(--h)*2.4);max-width:none;min-width:0}
+@media (min-width:768px){.scg .scc,.scg .scr .scc,.scg .scb .scc,.scg .scbc .scc{width:134px;max-width:none;min-width:0}
 .scg .scr{gap:calc(var(--h)*.16) calc(var(--h)*.2)}}
+/* Phone SuperCoach field: bench cards match the field cards */
+@media (max-width:767px){.scg .scb .scc,.scg .scbc .scc{width:var(--cw,65%);min-width:0}}
 </style>
 </head>
 <body>
@@ -907,7 +909,9 @@ if(bg)bg.addEventListener("touchmove",(e)=>{if(e.target===bg)e.preventDefault();
 function fitField(){const ck=document.querySelector(".cockpit");if(!ck)return;const nav=document.querySelector("nav");const navH=nav?nav.offsetHeight:0;const wide=innerWidth>=768;
 const room=()=>innerHeight-(wide?0:navH)-6;const bottom=(el)=>el.getBoundingClientRect().bottom+scrollY;
 const g=document.querySelector(".scg");
-if(g){let h=wide?80:84;const floor=wide?56:26;g.style.setProperty("--h",h+"px");while(h>floor&&bottom(g)>room()){h-=1;g.style.setProperty("--h",h+"px");}return;}
+if(g){let h=wide?80:84;const floor=wide?62:34;g.style.setProperty("--h",h+"px");while(h>floor&&bottom(g)>room()){h-=1;g.style.setProperty("--h",h+"px");}
+ // phone: bench cards take the field cards' width, so both are the same rectangle
+ const fc=[...g.querySelectorAll(".scr .scc,.scfc .scc")].find((e)=>e.offsetParent!==null);if(!wide&&fc)g.style.setProperty("--cw",fc.getBoundingClientRect().width+"px");return;}
 const pt=document.querySelector(".cockpit .pitch");if(!pt)return;const dg=document.querySelector(".dugout");
 const em=document.querySelector(".emgs.open");if(em)em.style.display="none";
 let a=wide?84:96;const min=28;

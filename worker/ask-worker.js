@@ -10,9 +10,13 @@ const SYSTEM = `You translate NRL Fantasy / SuperCoach questions into a filter f
 You get the user's question, the list of players (compact arrays), the allowed position codes and club codes.
 Use Google Search ONLY when the question needs current news (injuries, suspensions, dropped, rested, new halves, team changes, byes). Prefer NRL.com and major NRL news sites. Use at most 3 searches.
 Return ONLY one JSON object, no prose, no code fence, in this shape:
-{"filter":{"pos":null|"CODE","team":null|"CODE","max":null|number_in_dollars,"min":null|number_in_dollars,"sort":"avg_score"|"avg_3g"|"mins_3g"|"current_price","role":true|false,"minMatches":number,"players":["Full Name"],"exclude":["Full Name"]},"answer":"one plain sentence answering the question","news":[{"player":"Full Name or empty","note":"one short line"}]}
+{"filter":{"replace":null|"Full Name","pos":null|"CODE","team":null|"CODE","max":null|number_in_dollars,"min":null|number_in_dollars,"sort":"avg_score"|"avg_3g"|"mins_3g"|"current_price","role":true|false,"minMatches":number,"players":["Full Name"],"exclude":["Full Name"]},"answer":"one plain sentence answering the question","news":[{"player":"Full Name or empty","note":"one short line","url":"https://..."}]}
 Rules:
 - pos must be one of the allowed position codes; team must be one of the allowed club codes; otherwise null.
+- "replace": set to the exact full name of a player the user names when they ask who replaces, follows or takes over from that player, or who the next option is if that player leaves or no longer plays. Then set role true and leave pos and team null (the app uses that player's own position and club), and leave players empty.
+- Name matching is by meaning, not spelling: "Lisi" can mean "Ativalu Lisati" if he is the only player of that name on the list. Use the full name from the list.
+- "answer" must only mention players that the filter would return; for a replacement question keep it to one short sentence without naming other players.
+- News entries are only useful with a url. Do not add a news entry without one.
 - "role": true when the user asks who plays a role (replacement, new half, takes over, who gets the game time). Sort by mins_3g then.
 - "cheap"/"cheapie" means max about 450000 unless the user gives a number. "$450k" = 450000.
 - players must be exact names from the list. exclude = players the question says to leave out (e.g. the one being replaced).
@@ -22,7 +26,7 @@ Rules:
 export default {
   // cron trigger: news watch (see runWatch)
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(runWatch(event, env));
+    ctx.waitUntil(Promise.all([runWatch(event, env), runPoints(event, env)]));
   },
   async fetch(request, env) {
     const cors = {
@@ -32,6 +36,7 @@ export default {
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     if (request.method === "GET" && new URL(request.url).pathname === "/status") return statusResponse(env, cors);
+    if (request.method === "GET" && new URL(request.url).pathname === "/points") return new Response((await env.STATUS.get("zt:points")) || "{}", { headers: { ...cors, "content-type": "application/json", "cache-control": "no-store" } });
     if (request.method !== "POST") return json({ error: "POST only" }, 405, cors);
 
     let body;
@@ -194,4 +199,86 @@ function sydneyParts(d) {
 async function statusResponse(env, cors) {
   const body = (await env.STATUS.get("status")) || "{}";
   return new Response(body, { headers: { ...cors, "content-type": "application/json", "cache-control": "no-store" } });
+}
+
+// ---- Points from ZeroTackle regular-season stats (season totals; new games found by diffing) ----
+// ESTIMATE: weights are the last published NRL Fantasy list (2021). Kick metres, forced drop-outs,
+// 40/20s and goals are not in the ZeroTackle table, so these points are NOT the official score.
+// Finals are excluded (fixture.type "final") and Origin fixtures are skipped (fixture.type "origin").
+
+const ZT_URL = "https://www.zerotackle.com/nrl/2026-player-stats/";   // regular season only
+const ZT_WEIGHTS = { T: 8, TA: 5, LB: 4, LBA: 2, TB: 3, OL: 2, TK: 1, MT: -2, ER: -2, PE: -2 };
+const ZT_RUN_METRES_PER = 10;   // 1 point per 10 run metres (ARM column)
+
+async function runPoints(event, env) {
+  const now = Date.now();
+  const fixtures = JSON.parse((await env.STATUS.get("fixtures")) || "[]");
+  // only check in the window after a club (not Origin, not finals) match has finished
+  const due = fixtures.some((f) => {
+    if (f.type === "origin" || f.type === "final") return false;
+    const t = Date.parse(f.kickoff);
+    return now >= t + 120 * 60e3 && now <= t + 360 * 60e3;
+  });
+  if (!due) return { ran: false };
+
+  const html = await (await fetch(ZT_URL, { headers: { "user-agent": "Mozilla/5.0 Moneyball" } })).text();
+  const table = parseZtTable(html);
+  if (!table.length) { await env.STATUS.put("zt:log", JSON.stringify({ at: now, error: "no rows parsed" })); return { ran: true, parsed: 0 }; }
+
+  const prev = JSON.parse((await env.STATUS.get("zt:snap")) || "{}");
+  const points = JSON.parse((await env.STATUS.get("zt:points")) || "{}");
+  const snap = {};
+  let newGames = 0, warnings = [];
+  for (const row of table) {
+    snap[row.name] = row;
+    const before = prev[row.name];
+    const gained = before ? row.GP - before.GP : row.GP;   // first run: count everything once as a baseline below
+    if (!before) continue;                                  // baseline run: store totals only
+    if (gained <= 0) continue;
+    if (gained > 1) warnings.push(`${row.name}: ${gained} games since last check`);
+    const game = diff(row, before);
+    const pts = scorePts(game) / gained;                    // per game
+    const acc = points[row.name] || { pts: 0, games: 0 };
+    points[row.name] = { pts: acc.pts + pts * gained, games: acc.games + gained, last: now };
+    newGames += gained;
+  }
+  await env.STATUS.put("zt:snap", JSON.stringify(snap));
+  await env.STATUS.put("zt:points", JSON.stringify(points));
+  await env.STATUS.put("zt:log", JSON.stringify({ at: now, parsed: table.length, newGames, warnings }));
+  return { ran: true, parsed: table.length, newGames, warnings };
+}
+
+// Read the table by its header names, so column order changes do not break it.
+function parseZtTable(html) {
+  const rows = html.match(/<tr[\s\S]*?<\/tr>/gi) || [];
+  const cell = (r) => (r.match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi) || []).map((c) => c.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+  let head = null, out = [];
+  for (const r of rows) {
+    const c = cell(r);
+    if (!head) {
+      if (c.indexOf("GP") > -1 && c.indexOf("TK") > -1) head = c;
+      continue;
+    }
+    if (c.length < head.length - 2) continue;
+    const at = (k) => head.indexOf(k);
+    const name = c[at("Player")] || c[0];
+    if (!name) continue;
+    const n = (k) => Number(String(c[at(k)] || "0").replace(/[^0-9-]/g, "")) || 0;
+    out.push({ name, GP: n("GP"), T: n("T"), AR: n("AR"), ARM: n("ARM"), LB: n("LB"), LBA: n("LBA"), TA: n("TA"), OL: n("OL"), TK: n("TK"), MT: n("MT"), TB: n("TB"), PE: n("PE"), ER: n("ER") });
+  }
+  return out;
+}
+
+// Stats added since the last snapshot.
+function diff(now, before) {
+  const d = {};
+  for (const k of ["T", "TA", "LB", "LBA", "TB", "OL", "TK", "MT", "ER", "PE", "ARM"]) d[k] = now[k] - before[k];
+  return d;
+}
+
+function scorePts(d) {
+  let p = 0;
+  for (const k of Object.keys(ZT_WEIGHTS)) p += (d[k] || 0) * ZT_WEIGHTS[k];
+  p += Math.floor((d.ARM || 0) / ZT_RUN_METRES_PER);
+  return p;
 }

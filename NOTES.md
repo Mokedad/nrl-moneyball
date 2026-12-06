@@ -64,3 +64,9 @@
 - Forty20 stays free for now. Sponsor plan to be worked out later (weekly feature sponsor, sponsored Forty20 league, tip button). No betting ads.
 - Before opening Ask to the public: per-user daily cap (about 3 a day on Flash-Lite), a global daily cap in the Worker, engine answers simple filter questions without AI, Google Cloud budget alert. Optional Season Pass later (bigger model, fair-use cap ~30 a day, A$29-39).
 - Cost estimates (unmeasured): ~1.3 US cents per question on Flash-Lite, ~4.5 US cents on the bigger Flash at 2027 prices.
+
+## New season switch (salary caps)
+- `SEASON` in docs/index.html: `{year:2027,fantasy:{cap:0},supercoach:{cap:0}}`. Caps are in $k (11950 = $11.95m). 0 = off.
+- Once a cap is set and pushed, each saved team is checked once (`T.season`): cap applied, trades reset, notice shown.
+- Over the cap: "Fix it for me" removes the fewest players needed (one player who clears the gap if possible, worst $/point first), with Undo. "I'll do it myself" leaves a red banner with a Fix it button until under.
+- Fantasy prices come from players.json (manual). SuperCoach check waits until the Worker's SuperCoach data is loaded.

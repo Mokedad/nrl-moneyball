@@ -432,9 +432,9 @@ body.dragging{user-select:none;-webkit-user-select:none}.dragsrc{opacity:.35}
 @media (prefers-reduced-motion:reduce){#moke b{opacity:1}#moke .mk-star{opacity:1}}
 
 /* phone frame: one column, phone width on any screen */
-html,body{background:#DFE5DE}
-.app{max-width:480px;box-shadow:0 0 40px rgba(16,38,28,.08)}
-body.wide .app{max-width:480px}
+html,body{background:#F3F5F0}
+.app{max-width:none;width:100%;min-height:100vh;min-height:100dvh;box-shadow:none}
+body.wide .app{max-width:none}
 
 /* header */
 header{background:linear-gradient(135deg,#0B5D3B 0%,#0F6F48 55%,#0A4F33 100%)!important;border-bottom:0;border-radius:0 0 20px 20px;box-shadow:0 8px 20px -12px rgba(16,38,28,.7)}
@@ -494,6 +494,12 @@ main{padding-bottom:calc(84px + max(10px,env(safe-area-inset-bottom)))}
 
 
 
+/* fill the whole phone screen: no side bands, no gap at the bottom, a little tighter */
+nav{max-width:none}
+.askbar,.sheet{max-width:none}
+.gmenu{right:10px}
+main{gap:12px;padding-top:10px}
+body.wide main{padding-top:6px}
 </style>
 </head>
 <body>
@@ -1250,13 +1256,16 @@ if(em)em.style.display="";}
 let fitT;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitField,120);});
 
 // Swipes: header, stats bar, field and bench flip Fantasy <-> SuperCoach;
-// Engine lists, Ask and the nav bar move between My Team / Engine / Ask.
+// a long swipe anywhere else (most of the screen width) moves between My Team / Engine / Ask.
+// Sideways-scrolling rows and the screen edges (Safari's own back swipe) are left alone.
 (function(){let sx=0,sy=0,t0=0,zone=null;const TABS=["team","engine","ask"];
 document.addEventListener("touchstart",(e)=>{zone=null;if(e.touches.length!==1||overlayKey())return;const el=e.target;
-if(el.closest("input,textarea,select,.chips,.sc,.swaprow,.sheetbg,.tabs,.qstrip,.psort,.sorts,[data-noswipe],.tipbox"))return;
-const t=e.touches[0];zone=el.closest("header,.cockpit")?"game":(el.closest("nav")||(el.closest("main")&&t.clientY>innerHeight*0.5))?"tab":null;sx=t.clientX;sy=t.clientY;t0=Date.now();},{passive:true});
+if(el.closest("input,textarea,select,.chips,.sc,.swaprow,.sheetbg,.tabs,.qstrip,.psort,.sorts,.etabs,[data-noswipe],.tipbox"))return;
+for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+4){const o=getComputedStyle(n).overflowX;if(o==="auto"||o==="scroll")return;}}
+const t=e.touches[0];if(t.clientX<28||t.clientX>innerWidth-28)return;
+zone=el.closest("header,.cockpit")?"game":el.closest("main,nav,.askbar")?"tab":null;sx=t.clientX;sy=t.clientY;t0=Date.now();},{passive:true});
 document.addEventListener("touchend",(e)=>{if(!zone)return;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;const z=zone;zone=null;
-if(Date.now()-t0>700||Math.abs(dx)<(z==="tab"?110:60)||Math.abs(dx)<Math.abs(dy)*2)return;const dir=dx<0?1:-1;
+if(Date.now()-t0>(z==="tab"?900:700)||Math.abs(dx)<(z==="tab"?Math.max(140,innerWidth*0.42):60)||Math.abs(dx)<Math.abs(dy)*2)return;const dir=dx<0?1:-1;
 if(z==="game"){const g=dir>0?"supercoach":"fantasy";if(g===st.game)return;const b=document.querySelector(`[data-game="${g}"]`);if(b)b.click();}
 else{const i=TABS.indexOf(st.tab)+dir;if(i<0||i>=TABS.length)return;set({tab:TABS[i],sel:null});}
 const m=document.querySelector("main");if(m){m.classList.remove("swl","swr");void m.offsetWidth;m.classList.add(dir>0?"swl":"swr");}},{passive:true});})();

@@ -8,7 +8,7 @@
   if (window.MokeKit) return;
   var d = document, RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var STAR = "M0 -9 L2.4 -2.6 L9 -2.2 L3.8 2 L5.6 8.6 L0 4.8 L-5.6 8.6 L-3.8 2 L-9 -2.2 L-2.4 -2.6Z";
-  var INTRO_MS = 2250, FADE_MS = 700, MAX_WAIT = 6000;
+  var INTRO_MS = 3100, FADE_MS = 750, MAX_WAIT = 7000;
 
   function el(tag, attrs, html){ var n = d.createElement(tag); for (var k in attrs||{}) n.setAttribute(k, attrs[k]); if (html != null) n.innerHTML = html; return n; }
 

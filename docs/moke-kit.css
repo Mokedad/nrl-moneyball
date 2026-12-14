@@ -8,7 +8,7 @@
 #mk-intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;
   background:radial-gradient(120% 90% at 50% 38%,var(--mk-night2) 0%,#0a1233 45%,var(--mk-night) 100%);
   touch-action:none;-webkit-user-select:none;user-select:none;cursor:default;
-  transition:opacity .7s var(--mk-ease),filter .7s var(--mk-ease),transform .7s var(--mk-ease)}
+  transition:opacity .75s var(--mk-ease),filter .75s var(--mk-ease),transform .75s var(--mk-ease)}
 #mk-intro::before{content:"";position:absolute;inset:-20%;opacity:.55;pointer-events:none;
   background:radial-gradient(1px 1px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 18%,#fff6 50%,transparent 51%),
   radial-gradient(1px 1px at 64% 72%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 28% 80%,#fff4 50%,transparent 51%),
@@ -22,12 +22,12 @@
 #mk-intro .mk-trail{fill:none;stroke:url(#mkTrailG);stroke-width:2;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;opacity:.95}
 #mk-intro .mk-s{opacity:0;transform-box:fill-box;transform-origin:center}
 #mk-intro .mk-halo{opacity:0;transform-box:fill-box;transform-origin:center}
-/* timeline (2.9 s): word in .0-.6, pause .6-1.0, star travels 1.0-1.8, lights up 1.8-2.25, fade 2.25-2.95 */
-#mk-intro.go .mk-word{animation:mkWord .6s var(--mk-ease) forwards}
-#mk-intro.go .mk-trail{animation:mkTrail .8s 1s var(--mk-ease) forwards,mkTrailOut .5s 1.85s ease forwards}
-#mk-intro.go .mk-s{animation:mkStarIn .2s 1s ease forwards,mkStarLit .5s 1.8s var(--mk-spring) forwards}
-#mk-intro.go .mk-halo{animation:mkHalo .7s 1.8s var(--mk-ease) forwards}
-#mk-intro.go .mk-bloom{animation:mkBloom .9s 1.8s var(--mk-ease) forwards}
+/* timeline (3.9 s): word in .0-.7, pause .7-1.4, star travels 1.4-2.5, lights up 2.5-3.1, fade 3.1-3.85 */
+#mk-intro.go .mk-word{animation:mkWord .7s var(--mk-ease) forwards}
+#mk-intro.go .mk-trail{animation:mkTrail 1.1s 1.4s var(--mk-ease) forwards,mkTrailOut .5s 2.55s ease forwards}
+#mk-intro.go .mk-s{animation:mkStarIn .2s 1.4s ease forwards,mkStarLit .6s 2.5s var(--mk-spring) forwards}
+#mk-intro.go .mk-halo{animation:mkHalo .8s 2.5s var(--mk-ease) forwards}
+#mk-intro.go .mk-bloom{animation:mkBloom 1s 2.5s var(--mk-ease) forwards}
 #mk-intro.out{opacity:0;filter:blur(8px);transform:scale(1.04);pointer-events:none}
 @keyframes mkWord{to{opacity:1;filter:blur(0);transform:none}}
 @keyframes mkTrail{to{stroke-dashoffset:0}}
@@ -39,8 +39,8 @@
 @media (prefers-reduced-motion:reduce){
   #mk-intro .mk-word{filter:none;transform:none}
   #mk-intro.go .mk-trail{animation:none;stroke-dashoffset:0;opacity:0}
-  #mk-intro.go .mk-s{animation:mkStarIn .4s 1s ease forwards}
-  #mk-intro.go .mk-halo,#mk-intro.go .mk-bloom{animation:mkStarIn .6s 1.8s ease forwards}
+  #mk-intro.go .mk-s{animation:mkStarIn .4s 1.4s ease forwards}
+  #mk-intro.go .mk-halo,#mk-intro.go .mk-bloom{animation:mkStarIn .6s 2.5s ease forwards}
   #mk-intro.out{filter:none;transform:none}
 }
 

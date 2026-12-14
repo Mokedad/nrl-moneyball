@@ -28,7 +28,8 @@
       '</svg>');
     // block every tap for the whole intro: it always plays in full
     ["click","pointerdown","touchstart","keydown"].forEach(function(t){ root.addEventListener(t, function(e){ e.stopPropagation(); if (t !== "touchstart") e.preventDefault(); }, {passive: t === "touchstart"}); });
-    (d.body || d.documentElement).appendChild(root);
+    if (opts.into){ root.style.position = "absolute"; root.style.borderRadius = "inherit"; var cs = getComputedStyle(opts.into); if (cs.position === "static") opts.into.style.position = "relative"; opts.into.appendChild(root); }
+    else (d.body || d.documentElement).appendChild(root);
     function keyBlock(e){ if (d.getElementById("mk-intro")){ e.stopPropagation(); e.preventDefault(); } else window.removeEventListener("keydown", keyBlock, true); }
     window.addEventListener("keydown", keyBlock, true);
     var t0 = Date.now(), resolveFn, p = new Promise(function(r){ resolveFn = r; });
@@ -43,7 +44,7 @@
       setTimeout(function(){
         root.classList.add("out");
         // the app behind settles in as the intro fades, so it reads as one move (Web Animations: leaves the app's own CSS animations alone)
-        if (!RM && d.body && d.body.animate) Array.prototype.forEach.call(d.body.children, function(c){ if (c !== root && c.tagName !== "SCRIPT" && c.tagName !== "STYLE") try { c.animate([{opacity:0, transform:"scale(.985)"},{opacity:1, transform:"none"}], {duration:FADE_MS + 50, easing:"cubic-bezier(.2,.8,.2,1)"}); } catch(e){} });
+        if (!RM && d.body && d.body.animate) Array.prototype.forEach.call((opts.into || d.body).children, function(c){ if (c !== root && c.tagName !== "SCRIPT" && c.tagName !== "STYLE") try { c.animate([{opacity:0, transform:"scale(.985)"},{opacity:1, transform:"none"}], {duration:FADE_MS + 50, easing:"cubic-bezier(.2,.8,.2,1)"}); } catch(e){} });
         setTimeout(function(){ root.remove(); resolveFn(); try { window.dispatchEvent(new Event("mk-intro-done")); } catch(e){} }, FADE_MS + 60);
       }, wait);
     });
@@ -52,7 +53,7 @@
 
   /* ---------- Scroll motion ---------- */
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("mk-in"); io.unobserve(e.target); if (e.target.hasAttribute("data-mk-count")) count(e.target); } });
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("mk-in"); io.unobserve(e.target); if (e.target.hasAttribute("data-mk-count")) count(e.target); Array.prototype.forEach.call(e.target.querySelectorAll("[data-mk-count]"), count); } });
   }, {rootMargin: "0px 0px -8% 0px", threshold: .08}) : null;
   function nodes(x){ return typeof x === "string" ? d.querySelectorAll(x) : (x && x.length != null ? x : [x]); }
   function reveal(sel, kind, stagger){
@@ -137,7 +138,9 @@
     return { done: function(){ o.classList.add("mk-gone"); setTimeout(function(){ o.remove(); }, 360); } };
   }
 
-  window.MokeKit = { intro:intro, reveal:reveal, count:count, shrink:shrink, busy:busy, done:done, shake:shake, pop:pop, toast:toast, hold:hold, slide:slide, menu:menu, closeMenu:closeMenu, loading:loading };
+  function replayIntro(opts){ if (introState && d.getElementById("mk-intro")) return introState.promise; introState = null; return intro(opts); }
+
+  window.MokeKit = { intro:intro, replayIntro:replayIntro, reveal:reveal, count:count, shrink:shrink, busy:busy, done:done, shake:shake, pop:pop, toast:toast, hold:hold, slide:slide, menu:menu, closeMenu:closeMenu, loading:loading };
   d.documentElement.classList.add("mk-polish");
   if (d.documentElement.getAttribute("data-mk-intro") !== "manual" && d.documentElement.getAttribute("data-mk-intro") !== "off"){
     if (d.body) intro(); else d.addEventListener("DOMContentLoaded", function(){ intro(); });

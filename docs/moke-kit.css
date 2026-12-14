@@ -1,0 +1,144 @@
+/* MOKE kit v1 (Dec 2026): intro, motion, buttons, menu, loading, login. Dependency free. */
+:root{
+  --mk-night:#060a1c;--mk-night2:#101a4a;--mk-ink:#f5f6ff;--mk-star:#fff6d6;--mk-glow:#ffd76a;
+  --mk-ease:cubic-bezier(.2,.8,.2,1);--mk-spring:cubic-bezier(.34,1.56,.64,1);
+  --mk-r:16px;--mk-pill:999px;
+}
+/* ---------- Intro: pause, star, star lights up, fade into the app ---------- */
+#mk-intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 38%,var(--mk-night2) 0%,#0a1233 45%,var(--mk-night) 100%);
+  touch-action:none;-webkit-user-select:none;user-select:none;cursor:default;
+  transition:opacity .7s var(--mk-ease),filter .7s var(--mk-ease),transform .7s var(--mk-ease)}
+#mk-intro::before{content:"";position:absolute;inset:-20%;opacity:.55;pointer-events:none;
+  background:radial-gradient(1px 1px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 18%,#fff6 50%,transparent 51%),
+  radial-gradient(1px 1px at 64% 72%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 28% 80%,#fff4 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 88% 58%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 40% 40%,#fff3 50%,transparent 51%)}
+#mk-intro .mk-bloom{position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,226,150,.28),rgba(255,226,150,.08) 35%,transparent 70%)}
+#mk-intro .mk-word{position:relative;color:var(--mk-ink);font:700 clamp(34px,10vw,46px)/1 ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",system-ui,sans-serif;
+  letter-spacing:-.02em;opacity:0;filter:blur(10px);transform:translateY(6px);white-space:nowrap}
+#mk-intro .mk-word i{font-style:normal;font-weight:400;opacity:.78;margin-left:.22em}
+#mk-intro svg{position:absolute;left:50%;top:50%;width:min(360px,92vw);height:auto;transform:translate(-50%,-58%);overflow:visible;pointer-events:none}
+#mk-intro .mk-trail{fill:none;stroke:url(#mkTrailG);stroke-width:2;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;opacity:.95}
+#mk-intro .mk-s{opacity:0;transform-box:fill-box;transform-origin:center}
+#mk-intro .mk-halo{opacity:0;transform-box:fill-box;transform-origin:center}
+/* timeline (2.9 s): word in .0-.6, pause .6-1.0, star travels 1.0-1.8, lights up 1.8-2.25, fade 2.25-2.95 */
+#mk-intro.go .mk-word{animation:mkWord .6s var(--mk-ease) forwards}
+#mk-intro.go .mk-trail{animation:mkTrail .8s 1s var(--mk-ease) forwards,mkTrailOut .5s 1.85s ease forwards}
+#mk-intro.go .mk-s{animation:mkStarIn .2s 1s ease forwards,mkStarLit .5s 1.8s var(--mk-spring) forwards}
+#mk-intro.go .mk-halo{animation:mkHalo .7s 1.8s var(--mk-ease) forwards}
+#mk-intro.go .mk-bloom{animation:mkBloom .9s 1.8s var(--mk-ease) forwards}
+#mk-intro.out{opacity:0;filter:blur(8px);transform:scale(1.04);pointer-events:none}
+@keyframes mkWord{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes mkTrail{to{stroke-dashoffset:0}}
+@keyframes mkTrailOut{to{opacity:0}}
+@keyframes mkStarIn{to{opacity:1}}
+@keyframes mkStarLit{0%{transform:scale(1);opacity:1}55%{transform:scale(1.9)}100%{transform:scale(1.35);opacity:1}}
+@keyframes mkHalo{0%{opacity:0;transform:scale(.3)}40%{opacity:1}100%{opacity:.55;transform:scale(1)}}
+@keyframes mkBloom{0%{opacity:0;transform:scale(.6)}50%{opacity:1}100%{opacity:.6;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  #mk-intro .mk-word{filter:none;transform:none}
+  #mk-intro.go .mk-trail{animation:none;stroke-dashoffset:0;opacity:0}
+  #mk-intro.go .mk-s{animation:mkStarIn .4s 1s ease forwards}
+  #mk-intro.go .mk-halo,#mk-intro.go .mk-bloom{animation:mkStarIn .6s 1.8s ease forwards}
+  #mk-intro.out{filter:none;transform:none}
+}
+
+/* ---------- Scroll motion (data-mk="rise|zoom|blur|tilt|mask|stack") ---------- */
+[data-mk]{transition:opacity .7s var(--mk-ease),transform .7s var(--mk-ease),filter .7s var(--mk-ease),clip-path .8s var(--mk-ease);transition-delay:var(--mk-d,0s)}
+[data-mk]:not(.mk-in){opacity:0}
+[data-mk=rise]:not(.mk-in){transform:translateY(22px)}
+[data-mk=zoom]:not(.mk-in){transform:scale(.92)}
+[data-mk=blur]:not(.mk-in){filter:blur(10px);transform:translateY(8px)}
+[data-mk=tilt]:not(.mk-in){transform:perspective(800px) rotateX(14deg) translateY(18px)}
+[data-mk=mask]:not(.mk-in){opacity:1;clip-path:inset(0 0 100% 0 round var(--mk-r))}
+[data-mk=mask].mk-in{clip-path:inset(0 0 0 0 round var(--mk-r))}
+.mk-stack{position:sticky;top:calc(var(--mk-stack-top,72px) + var(--mk-i,0) * 10px)}
+html.mk-scrolled .mk-shrink{padding-top:6px!important;padding-bottom:6px!important;box-shadow:0 6px 20px -12px rgba(10,20,60,.35)}
+.mk-shrink{transition:padding .35s var(--mk-ease),box-shadow .35s var(--mk-ease),backdrop-filter .35s}
+@media (prefers-reduced-motion:reduce){[data-mk]{transition:opacity .3s linear!important;transform:none!important;filter:none!important;clip-path:none!important}}
+
+/* ---------- Animated background (eased gradient, no WebGL) ---------- */
+.mk-aurora{position:relative;isolation:isolate;overflow:hidden}
+.mk-aurora::before,.mk-aurora::after{content:"";position:absolute;z-index:-1;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(48px);opacity:.55;pointer-events:none;
+  background:radial-gradient(closest-side,var(--mk-a1,#6b8cff) 0%,color-mix(in srgb,var(--mk-a1,#6b8cff) 45%,transparent) 45%,transparent 100%);
+  top:-25%;left:-15%;animation:mkDrift 18s ease-in-out infinite alternate}
+.mk-aurora::after{background:radial-gradient(closest-side,var(--mk-a2,#ff7ab6) 0%,color-mix(in srgb,var(--mk-a2,#ff7ab6) 45%,transparent) 45%,transparent 100%);
+  top:auto;left:auto;bottom:-30%;right:-20%;animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes mkDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(18%,10%) scale(1.15)}100%{transform:translate(-6%,22%) scale(.95)}}
+@media (prefers-reduced-motion:reduce){.mk-aurora::before,.mk-aurora::after{animation:none}}
+
+/* ---------- Buttons ---------- */
+:where(button,[role=button],.btn,a.mk-pill){-webkit-tap-highlight-color:transparent;transition:scale .18s var(--mk-spring),box-shadow .2s,background-color .2s}
+:where(button,[role=button],.btn,a.mk-pill):active:not(:disabled){scale:.96}
+:where(button,a,[role=button],input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--mk-focus,#6b8cff);outline-offset:2px}
+.mk-pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--mk-pill);border:0;font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer;
+  background:var(--mk-btn,#111);color:var(--mk-btn-ink,#fff);box-shadow:0 8px 20px -10px color-mix(in srgb,var(--mk-btn,#111) 70%,transparent);white-space:nowrap}
+.mk-round{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:var(--mk-btn,#111);color:var(--mk-btn-ink,#fff)}
+.mk-glass{background:color-mix(in srgb,#fff 18%,transparent);border:1px solid color-mix(in srgb,#fff 35%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -12px rgba(0,0,30,.35)}
+.mk-busy{pointer-events:none;color:transparent!important;position:relative}
+.mk-busy::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--mk-btn-ink,#fff);border-right-color:transparent;animation:mkSpin .7s linear infinite}
+.mk-ok{position:relative;color:transparent!important;pointer-events:none}
+.mk-ok::after{content:"";position:absolute;inset:0;margin:auto;width:16px;height:9px;border:solid var(--mk-btn-ink,#fff);border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg);animation:mkCheck .3s var(--mk-spring)}
+@keyframes mkSpin{to{transform:rotate(1turn)}}
+@keyframes mkCheck{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
+.mk-shake{animation:mkShake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes mkShake{10%,90%{translate:-1px 0}20%,80%{translate:3px 0}30%,50%,70%{translate:-6px 0}40%,60%{translate:6px 0}}
+.mk-pop{animation:mkPop .45s var(--mk-spring)}
+@keyframes mkPop{0%{scale:1}35%{scale:1.35}100%{scale:1}}
+[data-mk-hold]{position:relative;overflow:hidden;isolation:isolate}
+[data-mk-hold]::before{content:"";position:absolute;inset:0;z-index:-1;background:currentColor;opacity:.18;transform-origin:left;transform:scaleX(var(--mk-fill,0))}
+.mk-slide{position:relative;width:min(220px,70vw);height:48px;border-radius:var(--mk-pill);background:color-mix(in srgb,var(--mk-btn,#111) 12%,transparent);display:grid;place-items:center;font-family:inherit;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--mk-btn,#111) 70%,transparent);touch-action:none;user-select:none}
+.mk-slide b{position:absolute;left:4px;top:4px;width:40px;height:40px;border-radius:50%;background:var(--mk-btn,#111);color:#fff;display:grid;place-items:center;transition:transform .3s var(--mk-spring)}
+.mk-switch{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:99px;background:#c9cbd6;position:relative;cursor:pointer;transition:background .25s}
+.mk-switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .35s var(--mk-spring)}
+.mk-switch:checked{background:var(--mk-btn,#2fbf71)}.mk-switch:checked::after{transform:translateX(18px)}
+.mk-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:2147482000;translate:-50% 0;padding:10px 16px;border-radius:var(--mk-pill);
+  background:rgba(20,22,35,.9);color:#fff;font:600 14px/1 -apple-system,system-ui,sans-serif;display:flex;gap:8px;align-items:center;animation:mkToast 1.8s var(--mk-ease) forwards;pointer-events:none}
+@keyframes mkToast{0%{opacity:0;transform:translateY(10px) scale(.96)}12%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(6px)}}
+
+/* ---------- Menu (2026 dropdown: header, icon rows, groups, log out apart) ---------- */
+.mk-menu{position:fixed;z-index:2147481000;min-width:220px;max-width:min(300px,calc(100vw - 24px));padding:6px;border-radius:18px;background:var(--mk-menu-bg,#fff);color:var(--mk-menu-ink,#15171f);
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 48px -12px rgba(16,24,64,.35);border:1px solid rgba(20,24,40,.08);transform-origin:var(--mk-o,top right);animation:mkMenu .22s var(--mk-spring)}
+.mk-menu.mk-closing{animation:mkMenuOut .16s ease forwards}
+@keyframes mkMenu{from{opacity:0;transform:scale(.92) translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes mkMenuOut{to{opacity:0;transform:scale(.96)}}
+.mk-menu .mk-mh{display:flex;gap:10px;align-items:center;padding:10px 10px 12px;border-bottom:1px solid rgba(20,24,40,.08);margin-bottom:4px}
+.mk-menu .mk-mh b{display:block;font-size:15px}.mk-menu .mk-mh small{opacity:.6;font-size:13px}
+.mk-menu button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 10px;border-radius:12px;font:500 15px/1.2 -apple-system,system-ui,sans-serif;cursor:pointer}
+.mk-menu button:hover,.mk-menu button:focus-visible{background:rgba(20,24,40,.06)}
+.mk-menu button svg{width:20px;height:20px;flex:none;opacity:.8}
+.mk-menu hr{border:0;border-top:1px solid rgba(20,24,40,.08);margin:4px 6px}
+.mk-menu button.mk-danger{color:#d6334a;background:rgba(214,51,74,.07);margin-top:2px}
+.mk-menu button[aria-checked=true]::after{content:"";margin-left:auto;width:12px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-2px)}
+
+/* ---------- Loading (blurred page, icon along a dotted arc, one short line) ---------- */
+.mk-loading{position:fixed;inset:0;z-index:2147480000;display:grid;place-items:center;background:color-mix(in srgb,var(--mk-load-bg,#fff) 55%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:mkFade .3s ease;color:var(--mk-load-ink,#1b1f33)}
+.mk-loading .mk-lw{display:grid;justify-items:center;gap:10px;text-align:center}
+.mk-loading svg{width:120px;height:60px;overflow:visible}
+.mk-loading .mk-dots{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:.1 9;opacity:.35}
+.mk-loading .mk-ico{offset-path:path("M10 50 Q60 -10 110 50");offset-rotate:auto;animation:mkTravel 1.6s var(--mk-ease) infinite}
+@keyframes mkTravel{from{offset-distance:0%}to{offset-distance:100%}}
+.mk-loading b{font:600 16px/1.2 -apple-system,system-ui,sans-serif}.mk-loading small{font:400 13px/1.3 -apple-system,system-ui,sans-serif;opacity:.6}
+.mk-loading.mk-gone{animation:mkFadeOut .35s ease forwards}
+@keyframes mkFade{from{opacity:0}}@keyframes mkFadeOut{to{opacity:0}}
+
+/* ---------- Login (sheet over a picture; labels above; compact pill; round sign-in marks) ---------- */
+.mk-login{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+.mk-login .mk-art{position:absolute;inset:0 0 40% 0;overflow:hidden}
+.mk-login .mk-sheet{position:relative;border-radius:28px 28px 0 0;background:var(--mk-sheet,#fff);padding:14px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px -20px rgba(10,20,60,.35);animation:mkSheet .55s var(--mk-ease) both}
+.mk-login .mk-sheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:rgba(20,24,40,.15);margin:0 auto 14px}
+.mk-login label{display:block;font:600 13px/1 -apple-system,system-ui,sans-serif;margin:12px 0 6px;opacity:.75}
+.mk-login input{width:100%;box-sizing:border-box;height:48px;border-radius:14px;border:1.5px solid rgba(20,24,40,.12);padding:0 14px;font:16px -apple-system,system-ui,sans-serif;background:transparent;color:inherit}
+.mk-login input:focus{border-color:var(--mk-btn,#1b2a6b);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--mk-btn,#1b2a6b) 15%,transparent)}
+.mk-login .mk-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.mk-login .mk-or{display:flex;gap:12px;justify-content:center;margin-top:16px}
+@keyframes mkSheet{from{transform:translateY(40px);opacity:0}}
+
+/* ---------- Polish defaults ---------- */
+.mk-polish{overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;hanging-punctuation:first}
+.mk-polish :where(h1,h2,h3){text-wrap:balance}
+.mk-polish :where(p,li){text-wrap:pretty}
+.mk-polish :where(code,kbd,.mk-num){font-variant-numeric:tabular-nums slashed-zero}

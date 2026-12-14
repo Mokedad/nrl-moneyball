@@ -1,0 +1,145 @@
+/* MOKE kit v1 (Dec 2026). Intro plays in full, no skip. Then the app settles in under it.
+   Use: MokeKit.intro({ready: promise|fn})  (auto-runs on load unless data-mk-intro="manual" on <html>)
+        MokeKit.reveal(selectorOrNodes, kind)   MokeKit.count(el)   MokeKit.shrink(el)
+        MokeKit.busy(btn) / MokeKit.done(btn) / MokeKit.shake(el) / MokeKit.pop(el) / MokeKit.toast(text)
+        MokeKit.menu(anchor, {title, sub, items:[{icon,label,on,checked,danger,sep}]})
+        MokeKit.loading(title, sub) -> {done()}   MokeKit.hold(el, ms, cb)   MokeKit.slide(el, cb) */
+(function(){
+  if (window.MokeKit) return;
+  var d = document, RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var STAR = "M0 -9 L2.4 -2.6 L9 -2.2 L3.8 2 L5.6 8.6 L0 4.8 L-5.6 8.6 L-3.8 2 L-9 -2.2 L-2.4 -2.6Z";
+  var INTRO_MS = 2250, FADE_MS = 700, MAX_WAIT = 6000;
+
+  function el(tag, attrs, html){ var n = d.createElement(tag); for (var k in attrs||{}) n.setAttribute(k, attrs[k]); if (html != null) n.innerHTML = html; return n; }
+
+  /* ---------- Intro ---------- */
+  var introState = null;
+  function intro(opts){
+    opts = opts || {};
+    if (introState) return introState.promise;
+    var root = el("div", {id:"mk-intro", role:"img", "aria-label":"MOKE Apps"},
+      '<div class="mk-bloom"></div><div class="mk-word">MOKE<i>Apps</i></div>' +
+      '<svg viewBox="0 0 360 120" aria-hidden="true"><defs>' +
+        '<linearGradient id="mkTrailG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff6d6" stop-opacity=".9"/></linearGradient>' +
+        '<radialGradient id="mkHaloG"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd76a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>' +
+        '<path class="mk-trail" d="M40 96 C 110 10, 250 4, 318 34"/>' +
+        '<circle class="mk-halo" cx="318" cy="34" r="34" fill="url(#mkHaloG)"/>' +
+        '<path class="mk-s" transform="translate(318 34)" d="' + STAR + '" fill="#fff6d6"/>' +
+      '</svg>');
+    // block every tap for the whole intro: it always plays in full
+    ["click","pointerdown","touchstart","keydown"].forEach(function(t){ root.addEventListener(t, function(e){ e.stopPropagation(); if (t !== "touchstart") e.preventDefault(); }, {passive: t === "touchstart"}); });
+    (d.body || d.documentElement).appendChild(root);
+    function keyBlock(e){ if (d.getElementById("mk-intro")){ e.stopPropagation(); e.preventDefault(); } else window.removeEventListener("keydown", keyBlock, true); }
+    window.addEventListener("keydown", keyBlock, true);
+    var t0 = Date.now(), resolveFn, p = new Promise(function(r){ resolveFn = r; });
+    introState = {promise: p, root: root};
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.add("go"); }); });
+
+    var ready = opts.ready;
+    var readyP = typeof ready === "function" ? new Promise(ready) : (ready && ready.then ? ready : new Promise(function(r){ if (d.readyState === "complete") r(); else window.addEventListener("load", r); }));
+    var capped = Promise.race([readyP.catch(function(){}), new Promise(function(r){ setTimeout(r, MAX_WAIT); })]);
+    capped.then(function(){
+      var wait = Math.max(0, INTRO_MS - (Date.now() - t0));
+      setTimeout(function(){
+        root.classList.add("out");
+        // the app behind settles in as the intro fades, so it reads as one move (Web Animations: leaves the app's own CSS animations alone)
+        if (!RM && d.body && d.body.animate) Array.prototype.forEach.call(d.body.children, function(c){ if (c !== root && c.tagName !== "SCRIPT" && c.tagName !== "STYLE") try { c.animate([{opacity:0, transform:"scale(.985)"},{opacity:1, transform:"none"}], {duration:FADE_MS + 50, easing:"cubic-bezier(.2,.8,.2,1)"}); } catch(e){} });
+        setTimeout(function(){ root.remove(); resolveFn(); try { window.dispatchEvent(new Event("mk-intro-done")); } catch(e){} }, FADE_MS + 60);
+      }, wait);
+    });
+    return p;
+  }
+
+  /* ---------- Scroll motion ---------- */
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("mk-in"); io.unobserve(e.target); if (e.target.hasAttribute("data-mk-count")) count(e.target); } });
+  }, {rootMargin: "0px 0px -8% 0px", threshold: .08}) : null;
+  function nodes(x){ return typeof x === "string" ? d.querySelectorAll(x) : (x && x.length != null ? x : [x]); }
+  function reveal(sel, kind, stagger){
+    var list = nodes(sel), i = 0;
+    Array.prototype.forEach.call(list, function(n){
+      if (!n || n.hasAttribute("data-mk")) return;
+      n.setAttribute("data-mk", kind || "rise");
+      if (stagger !== false) n.style.setProperty("--mk-d", Math.min(i++ * 0.05, .3) + "s");
+      if (io && !RM) io.observe(n); else n.classList.add("mk-in");
+    });
+  }
+  function count(n){
+    var target = parseFloat(n.getAttribute("data-mk-count") || n.textContent.replace(/[^0-9.\-]/g, ""));
+    if (!isFinite(target)) return;
+    var dec = (String(target).split(".")[1] || "").length, pre = n.getAttribute("data-mk-pre") || "", suf = n.getAttribute("data-mk-suf") || "";
+    if (RM){ n.textContent = pre + target.toFixed(dec) + suf; return; }
+    var t0 = performance.now(), dur = 900;
+    (function step(t){ var k = Math.min(1, (t - t0) / dur), v = target * (1 - Math.pow(1 - k, 3)); n.textContent = pre + v.toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  function shrink(elm){
+    if (elm) nodes(elm)[0] && nodes(elm)[0].classList.add("mk-shrink");
+    var on = false;
+    function f(){ var s = (window.scrollY || d.documentElement.scrollTop) > 24; if (s !== on){ on = s; d.documentElement.classList.toggle("mk-scrolled", s); } }
+    window.addEventListener("scroll", f, {passive:true}); f();
+  }
+
+  /* ---------- Buttons ---------- */
+  function busy(b){ b.classList.remove("mk-ok"); b.classList.add("mk-busy"); b.setAttribute("aria-busy","true"); }
+  function done(b, ms){ b.classList.remove("mk-busy"); b.removeAttribute("aria-busy"); b.classList.add("mk-ok"); setTimeout(function(){ b.classList.remove("mk-ok"); }, ms || 1200); }
+  function replay(n, c){ n.classList.remove(c); void n.offsetWidth; n.classList.add(c); setTimeout(function(){ n.classList.remove(c); }, 600); }
+  function shake(n){ replay(n, "mk-shake"); if (navigator.vibrate) try { navigator.vibrate(30); } catch(e){} }
+  function pop(n){ replay(n, "mk-pop"); }
+  function toast(text){ var t = el("div", {"class":"mk-toast", role:"status"}); t.textContent = text; d.body.appendChild(t); setTimeout(function(){ t.remove(); }, 1900); }
+  function hold(n, ms, cb){
+    ms = ms || 900; var raf, t0;
+    function stop(){ cancelAnimationFrame(raf); n.style.setProperty("--mk-fill", 0); }
+    n.addEventListener("pointerdown", function(){ t0 = performance.now(); (function f(t){ var k = Math.min(1, ((t||t0) - t0) / ms); n.style.setProperty("--mk-fill", k); if (k >= 1){ stop(); pop(n); cb && cb(); } else raf = requestAnimationFrame(f); })(); });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(e){ n.addEventListener(e, stop); });
+  }
+  function slide(n, cb){
+    var knob = n.querySelector("b"), x0 = null, max = 0;
+    n.addEventListener("pointerdown", function(e){ x0 = e.clientX; max = n.clientWidth - knob.offsetWidth - 8; knob.style.transition = "none"; n.setPointerCapture(e.pointerId); });
+    n.addEventListener("pointermove", function(e){ if (x0 == null) return; var x = Math.max(0, Math.min(max, e.clientX - x0)); knob.style.transform = "translateX(" + x + "px)"; });
+    n.addEventListener("pointerup", function(e){ if (x0 == null) return; var x = e.clientX - x0; x0 = null; knob.style.transition = ""; if (x >= max * .9){ knob.style.transform = "translateX(" + max + "px)"; cb && cb(); setTimeout(function(){ knob.style.transform = ""; }, 900); } else knob.style.transform = ""; });
+  }
+
+  /* ---------- Menu ---------- */
+  var openMenu = null;
+  function closeMenu(){ if (!openMenu) return; var m = openMenu; openMenu = null; m.classList.add("mk-closing"); setTimeout(function(){ m.remove(); }, 170); }
+  function menu(anchor, cfg){
+    if (openMenu){ closeMenu(); return; }
+    var m = el("div", {"class":"mk-menu", role:"menu"}), r = anchor.getBoundingClientRect();
+    if (cfg.title){ var h = el("div", {"class":"mk-mh"}); h.innerHTML = (cfg.avatar || "") + "<div><b></b><small></small></div>"; h.querySelector("b").textContent = cfg.title; h.querySelector("small").textContent = cfg.sub || ""; m.appendChild(h); }
+    (cfg.items || []).forEach(function(it){
+      if (it.sep){ m.appendChild(el("hr")); return; }
+      var b = el("button", {role: it.checked != null ? "menuitemradio" : "menuitem"}); if (it.checked != null) b.setAttribute("aria-checked", it.checked ? "true" : "false");
+      if (it.danger) b.className = "mk-danger";
+      b.innerHTML = it.icon || ""; b.appendChild(d.createTextNode(it.label));
+      b.addEventListener("click", function(){ closeMenu(); it.on && it.on(); });
+      m.appendChild(b);
+    });
+    d.body.appendChild(m);
+    var w = m.offsetWidth, left = Math.min(window.innerWidth - w - 12, Math.max(12, r.right - w)), top = r.bottom + 8;
+    if (top + m.offsetHeight > window.innerHeight - 12){ top = Math.max(12, r.top - m.offsetHeight - 8); m.style.setProperty("--mk-o", "bottom right"); }
+    m.style.left = left + "px"; m.style.top = top + "px"; openMenu = m;
+    var first = m.querySelector("button"); first && first.focus({preventScroll:true});
+    setTimeout(function(){ d.addEventListener("pointerdown", function out(e){ if (openMenu && !openMenu.contains(e.target) && !anchor.contains(e.target)){ closeMenu(); } if (!openMenu) d.removeEventListener("pointerdown", out); }); }, 0);
+    m.addEventListener("keydown", function(e){
+      var bs = [].slice.call(m.querySelectorAll("button")), i = bs.indexOf(d.activeElement);
+      if (e.key === "Escape"){ closeMenu(); anchor.focus(); } else if (e.key === "ArrowDown"){ e.preventDefault(); bs[(i + 1) % bs.length].focus(); } else if (e.key === "ArrowUp"){ e.preventDefault(); bs[(i - 1 + bs.length) % bs.length].focus(); }
+    });
+    return m;
+  }
+
+  /* ---------- Loading ---------- */
+  function loading(title, sub, icon){
+    var o = el("div", {"class":"mk-loading", role:"status", "aria-live":"polite"},
+      '<div class="mk-lw"><svg viewBox="0 0 120 60" aria-hidden="true"><path class="mk-dots" d="M10 50 Q60 -10 110 50"/>' +
+      '<g class="mk-ico">' + (icon || '<path d="' + STAR + '" fill="currentColor" transform="scale(.8)"/>') + '</g></svg><b></b><small></small></div>');
+    o.querySelector("b").textContent = title || "Loading"; o.querySelector("small").textContent = sub || "";
+    d.body.appendChild(o);
+    return { done: function(){ o.classList.add("mk-gone"); setTimeout(function(){ o.remove(); }, 360); } };
+  }
+
+  window.MokeKit = { intro:intro, reveal:reveal, count:count, shrink:shrink, busy:busy, done:done, shake:shake, pop:pop, toast:toast, hold:hold, slide:slide, menu:menu, closeMenu:closeMenu, loading:loading };
+  d.documentElement.classList.add("mk-polish");
+  if (d.documentElement.getAttribute("data-mk-intro") !== "manual" && d.documentElement.getAttribute("data-mk-intro") !== "off"){
+    if (d.body) intro(); else d.addEventListener("DOMContentLoaded", function(){ intro(); });
+  }
+})();

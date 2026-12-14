@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mk-intro="manual">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -12,8 +12,17 @@
 <meta name="apple-mobile-web-app-title" content="Forty20">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#0B5D3B">
+<meta name="description" content="Forty20: the NRL Fantasy and SuperCoach engine. Who to buy, who to hold and who to sell, on your phone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Forty20">
+<meta property="og:title" content="Forty20 · NRL Fantasy Engine">
+<meta property="og:description" content="Who to buy, who to hold and who to sell for NRL Fantasy and SuperCoach.">
+<meta property="og:url" content="https://www.forty20.au/">
+<meta property="og:image" content="https://www.forty20.au/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="moke-kit.css">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#E7EBE5}
@@ -421,15 +430,11 @@ body.dragging{user-select:none;-webkit-user-select:none}.dragsrc{opacity:.35}
 @media (min-width:100000px){.etabs{flex-wrap:wrap;overflow:visible}}section.etabhide{display:none!important}section.etabbed>.sechead .coll{display:none}section.etabbed>.sechead h2{font-size:18px!important}
 .secic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#10261C;color:#F5B700;flex:0 0 auto}.secic .ico{width:18px;height:18px}.etab span{display:grid;place-items:center}.etab .secic{width:22px;height:22px;border-radius:7px}.etab .secic .ico{width:14px;height:14px}.etab.on .secic{background:#F5B700;color:#10261C}
 /* ===== MOKE Apps phone layer (Dec 2026): intro, packs, floating nav ===== */
-#moke{position:fixed;inset:0;z-index:1000;background:#F7F5F0;display:grid;place-items:center;cursor:pointer;transition:opacity .5s ease;-webkit-tap-highlight-color:transparent}
-#moke.out{opacity:0;pointer-events:none}
-#moke .mk{position:relative;display:flex;flex-direction:column;align-items:center;transition:transform .5s ease}
-#moke.out .mk{transform:scale(1.05)}
-#moke b{font:800 36px/1 Inter,-apple-system,system-ui,sans-serif;color:#111;letter-spacing:-.015em;opacity:0;animation:mkin .75s .15s ease-out forwards}
-#moke .mk-star{position:absolute;top:-34px;right:-58px;opacity:0;animation:mkstar 1.25s .5s cubic-bezier(.2,.7,.3,1) forwards}
-@keyframes mkin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes mkstar{0%{opacity:0;transform:translate(-80px,26px) scale(.7)}25%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(12px,-4px) scale(1)}}
-@media (prefers-reduced-motion:reduce){#moke b{opacity:1}#moke .mk-star{opacity:1}}
+/* MOKE kit theme for Forty20 (intro and kit live in moke-kit.css / moke-kit.js) */
+:root{--mk-focus:#F5B700;--mk-btn:#0B5D3B;--mk-menu-ink:#10261C}
+html.mk-scrolled header{padding-top:8px;padding-bottom:6px;box-shadow:0 8px 22px -14px rgba(11,93,59,.6)}
+header{transition:padding .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.mk-menu .gi{display:inline-grid;place-items:center;width:20px;height:20px}
 
 /* phone frame: one column, phone width on any screen */
 html,body{background:#F3F5F0}
@@ -503,12 +508,10 @@ body.wide main{padding-top:6px}
 </style>
 </head>
 <body>
-<div id="moke" role="img" aria-label="MOKE Apps"><div class="mk"><svg class="mk-star" width="132" height="44" viewBox="0 0 132 44" aria-hidden="true"><defs><linearGradient id="mkt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#111" stop-opacity="0"/><stop offset="1" stop-color="#111" stop-opacity=".5"/></linearGradient></defs><path d="M4 40L104 12" stroke="url(#mkt)" stroke-width="2.2" stroke-linecap="round"/><path transform="translate(110 10) scale(.55) translate(-12 -12)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#111"/></svg><b>MOKE Apps</b></div></div>
-<script>(function(){var el=document.getElementById("moke"),t0=Date.now(),gone=false;
-function hide(){if(gone||!el)return;gone=true;el.classList.add("out");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},520);}
-window.mokeReady=function(){var w=Math.max(0,2000-(Date.now()-t0));setTimeout(hide,w);};
-el.addEventListener("click",hide);el.addEventListener("touchend",function(e){if(e.cancelable)e.preventDefault();hide();});
-setTimeout(hide,6000);})();</script>
+<script src="moke-kit.js"></script>
+<script>/* MOKE intro: plays in full (no skip), then fades into Forty20 once players.json is in. */
+(function(){var go;var ready=new Promise(function(r){go=r;});window.mokeReady=function(){go();};
+MokeKit.intro({ready:ready});})();</script>
 
 <div class="app" id="app"><main><div class="skel" style="height:120px"></div><div class="skel" style="height:96px"></div><div class="skel" style="height:96px"></div><div class="skel" style="height:96px"></div></main></div>
 <script>
@@ -1403,17 +1406,20 @@ send:["M4 12h15","M13 6l6 6-6 6"],up:["M7 11v9H4v-9z","M7 11l4-7c1.5 0 2.5 1 2 3
 down:["M7 13V4H4v9z","M7 13l4 7c1.5 0 2.5-1 2-3l-1-3h6a2 2 0 0 0 2-2.3l-1.2-6A2 2 0 0 0 16.8 4H7"]});
 var G=(function(){
 try{localStorage.removeItem("mb-play");}catch(e){}
-function menu(){closeMenu();const w=document.createElement("div");w.id="gmenu";
- w.innerHTML=`<div class="gscrim" data-gm="x"></div><div class="gmenu" role="menu"><button data-gm="legend" role="menuitem"><i>${svgI("🎯",17)}</i>What the symbols mean</button><button data-gm="coffee" role="menuitem"><i>${svgI("☕",17)}</i>Shout me a coffee</button></div>`;document.body.appendChild(w);}
-function closeMenu(){const w=document.getElementById("gmenu");if(w)w.remove();}
+function menu(){const b=document.querySelector("[data-gmenu]");if(!b)return;
+ MokeKit.menu(b,{items:[{icon:`<i class="gi">${svgI("🎯",17)}</i>`,label:"What the symbols mean",on:()=>set({legend:true})},{sep:1},{icon:`<i class="gi">${svgI("☕",17)}</i>`,label:"Shout me a coffee",on:()=>showTip()}]});}
+function closeMenu(){MokeKit.closeMenu();}
 // a new filter, sort or tab starts the list again at 30 players
 document.addEventListener("click",(e)=>{if(e.target.closest("[data-view],[data-sort],[data-sym],[data-pos],[data-max],[data-club],[data-clear],[data-unpill],[data-tab],[data-etab]"))st.lim=30;},true);
 document.addEventListener("input",(e)=>{if(e.target.id==="q")st.lim=30;},true);
 document.addEventListener("click",(e)=>{const b=e.target.closest("[data-gmenu],[data-gm],[data-more]");if(!b)return;const d=b.dataset;
  if(d.more!==undefined){st.lim=(st.lim||30)+30;return render();}
- if(d.gmenu!==undefined)return document.getElementById("gmenu")?closeMenu():menu();
+ if(d.gmenu!==undefined)return menu();
  if(d.gm){closeMenu();if(d.gm==="legend")set({legend:true});else if(d.gm==="coffee")showTip();}});
 document.addEventListener("keydown",(e)=>{if(e.key==="Escape")closeMenu();});
+// cards rise in (staggered) when a screen opens, not on every filter tap
+var _render=render,lastShown="";render=function(){_render.apply(this,arguments);var k=st.tab+"|"+st.game+"|"+(st.etab||"");if(k!==lastShown){lastShown=k;var m=document.querySelector("#app main");if(m)MokeKit.reveal([].slice.call(m.children,0,10),"rise");}};
+MokeKit.shrink();
 return {};})();
 
 </script>

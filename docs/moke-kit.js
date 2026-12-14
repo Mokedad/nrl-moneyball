@@ -8,6 +8,7 @@
   if (window.MokeKit) return;
   var d = document, RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var STAR = "M0 -9 L2.4 -2.6 L9 -2.2 L3.8 2 L5.6 8.6 L0 4.8 L-5.6 8.6 L-3.8 2 L-9 -2.2 L-2.4 -2.6Z";
+  var ARC = "M40 96 C 110 10, 250 4, 318 34";
   var INTRO_MS = 3100, FADE_MS = 750, MAX_WAIT = 7000;
 
   function el(tag, attrs, html){ var n = d.createElement(tag); for (var k in attrs||{}) n.setAttribute(k, attrs[k]); if (html != null) n.innerHTML = html; return n; }
@@ -22,9 +23,11 @@
       '<svg viewBox="0 0 360 120" aria-hidden="true"><defs>' +
         '<linearGradient id="mkTrailG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff6d6" stop-opacity=".9"/></linearGradient>' +
         '<radialGradient id="mkHaloG"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd76a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>' +
-        '<path class="mk-trail" d="M40 96 C 110 10, 250 4, 318 34"/>' +
+        '<path class="mk-trail" pathLength="1" d="' + ARC + '"/>' +
         '<circle class="mk-halo" cx="318" cy="34" r="34" fill="url(#mkHaloG)"/>' +
-        '<path class="mk-s" transform="translate(318 34)" d="' + STAR + '" fill="#fff6d6"/>' +
+        // one star only: it rides the arc to the end of the wordmark, then lights up there
+        '<g class="mk-sg"' + (RM ? ' transform="translate(318 34)"' : '') + '>' + (RM ? '' : '<animateMotion class="mk-move" dur="1.1s" begin="indefinite" fill="freeze" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".2 .8 .2 1" path="' + ARC + '"/>') +
+        '<path class="mk-s" d="' + STAR + '" fill="#fff6d6"/></g>' +
       '</svg>');
     // block every tap for the whole intro: it always plays in full
     ["click","pointerdown","touchstart","keydown"].forEach(function(t){ root.addEventListener(t, function(e){ e.stopPropagation(); if (t !== "touchstart") e.preventDefault(); }, {passive: t === "touchstart"}); });
@@ -34,7 +37,10 @@
     window.addEventListener("keydown", keyBlock, true);
     var t0 = Date.now(), resolveFn, p = new Promise(function(r){ resolveFn = r; });
     introState = {promise: p, root: root};
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.add("go"); }); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.add("go");
+      var mv = root.querySelector(".mk-move"), sg = root.querySelector(".mk-sg");
+      if (mv && mv.beginElement) setTimeout(function(){ try { mv.beginElement(); } catch(e){ sg.setAttribute("transform", "translate(318 34)"); } }, 1400);
+      else if (sg) sg.setAttribute("transform", "translate(318 34)"); }); });
 
     var ready = opts.ready;
     var readyP = typeof ready === "function" ? new Promise(ready) : (ready && ready.then ? ready : new Promise(function(r){ if (d.readyState === "complete") r(); else window.addEventListener("load", r); }));

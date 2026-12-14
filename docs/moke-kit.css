@@ -19,13 +19,13 @@
   letter-spacing:-.02em;opacity:0;filter:blur(10px);transform:translateY(6px);white-space:nowrap}
 #mk-intro .mk-word i{font-style:normal;font-weight:400;opacity:.78;margin-left:.22em}
 #mk-intro svg{position:absolute;left:50%;top:50%;width:min(360px,92vw);height:auto;transform:translate(-50%,-58%);overflow:visible;pointer-events:none}
-#mk-intro .mk-trail{fill:none;stroke:url(#mkTrailG);stroke-width:2;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;opacity:.95}
+#mk-intro .mk-trail{fill:none;stroke:url(#mkTrailG);stroke-width:2;stroke-linecap:butt;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:.95}
 #mk-intro .mk-s{opacity:0;transform-box:fill-box;transform-origin:center}
 #mk-intro .mk-halo{opacity:0;transform-box:fill-box;transform-origin:center}
 /* timeline (3.9 s): word in .0-.7, pause .7-1.4, star travels 1.4-2.5, lights up 2.5-3.1, fade 3.1-3.85 */
 #mk-intro.go .mk-word{animation:mkWord .7s var(--mk-ease) forwards}
 #mk-intro.go .mk-trail{animation:mkTrail 1.1s 1.4s var(--mk-ease) forwards,mkTrailOut .5s 2.55s ease forwards}
-#mk-intro.go .mk-s{animation:mkStarIn .2s 1.4s ease forwards,mkStarLit .6s 2.5s var(--mk-spring) forwards}
+#mk-intro.go .mk-s{animation:mkStarIn .2s 1.45s ease forwards,mkStarLit .6s 2.5s var(--mk-spring) forwards}
 #mk-intro.go .mk-halo{animation:mkHalo .8s 2.5s var(--mk-ease) forwards}
 #mk-intro.go .mk-bloom{animation:mkBloom 1s 2.5s var(--mk-ease) forwards}
 #mk-intro.out{opacity:0;filter:blur(8px);transform:scale(1.04);pointer-events:none}

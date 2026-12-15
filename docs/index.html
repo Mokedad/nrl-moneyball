@@ -1428,7 +1428,7 @@ return {};})();
 <script>/* Game feel for Forty20 (moke-juice.js): picks climb in pitch toward a full squad */
 (function(){
   var J=window.MokeJuice; if(!J) return;
-  J.init({app:'forty20', accent:'#F5B700', pill:{slot:function(){ return document.querySelector('[data-gmenu]'); }}, goal:3, goalWord:'picks',
+  J.init({app:'forty20', giftZone:'bottom', bottomGap:92, cardZone:'top', topGap:12, accent:'#F5B700', pill:{slot:function(){ return document.querySelector('[data-gmenu]'); }}, goal:3, goalWord:'picks',
     teaser:'Tomorrow: fresh form and price moves in the Engine.',
     items:[['rugby','Golden ball'],['trophy','Premiership cup'],['medal','Dally M medal'],['crown','Captain crown'],['bolt','Breakaway bolt'],['diamond','Bargain gem'],['eagle','Eagle'],['dragon','Rare dragon']]});
   var lastXY=[innerWidth/2,innerHeight/2], prev={}, R=null;

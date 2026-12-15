@@ -12,7 +12,9 @@
      tick:false,                  // soft click on every tap (off by default: haptic and bounce only)
      flat:false,                  // flat gold icons (BadgeFit / PCT look) instead of glossy MOKE icons
      tapSel:"",                   // extra selectors that should bounce on tap
-     tapSkip:""                   // selectors that must never bounce (game boards, canvases)
+     tapSkip:"",                  // selectors that must never bounce (game boards, canvases)
+     cardZone:"bottom", toastZone:"top", giftZone:"bottom", topGap:12, bottomGap:16, giftAt:()=>[x,y]
+                                  // where rewards sit: always an edge strip (or a spot the app gives), never the middle
    })
    MokeJuice.done(k, x, y)        // one step of the daily goal (fills the ring, celebrates at the goal)
    MokeJuice.riser(n)             // rising pop pitch toward a level change: r.hit(x,y), r.level(x,y), r.reset(), r.to(i)
@@ -94,20 +96,22 @@
     ".mj-shelf span{aspect-ratio:1;border-radius:14px;background:#f2f4f9;display:grid;place-items:center}.mj-shelf .no{filter:grayscale(1) brightness(.2);opacity:.18}",
     "@keyframes mjPop{0%{opacity:0;scale:.6}100%{opacity:1;scale:1}}",
     ".mj-gift{position:fixed;left:50%;top:42%;z-index:2147481700;translate:-50% -50%;display:grid;justify-items:center;gap:8px;pointer-events:none;text-align:center}",
+    ".mj-gift.mj-row{translate:-50% 0;grid-auto-flow:column;align-items:center;gap:10px;max-width:calc(100vw - 24px)}.mj-gift.mj-row .lbl{font-size:13px;text-align:left}",
     ".mj-gift .box{animation:mjWobble .75s ease-in-out}.mj-gift .box.open{animation:mjOpen .35s cubic-bezier(.34,1.56,.64,1) forwards}",
     "@keyframes mjWobble{0%{scale:0;rotate:0}25%{scale:1.1;rotate:-12deg}45%{rotate:12deg}65%{rotate:-9deg}85%{rotate:6deg}100%{scale:1;rotate:0}}",
     "@keyframes mjOpen{0%{scale:1}100%{scale:1.6;opacity:0}}",
     ".mj-gift .item{animation:mjPop .45s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 10px 24px rgba(255,190,40,.7))}",
     ".mj-gift .lbl{padding:8px 14px;border-radius:999px;background:rgba(16,22,42,.82);color:#fff;font:800 14px/1.2 ui-rounded,system-ui,sans-serif;animation:mjPop .35s .1s both cubic-bezier(.34,1.56,.64,1)}",
     ".mj-gift .lbl small{display:block;font-weight:600;opacity:.75;font-size:12px;margin-top:2px}",
-    ".mj-card{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147481800;translate:-50% 0;width:min(300px,calc(100vw - 32px));",
-    "  padding:18px 16px 14px;border-radius:24px;background:#fff;color:#18203a;text-align:center;box-shadow:0 30px 70px -18px rgba(16,24,64,.6);",
-    "  font:600 14px/1.35 ui-rounded,system-ui,-apple-system,sans-serif;animation:mjUp .45s cubic-bezier(.34,1.56,.64,1)}",
-    "@keyframes mjUp{0%{opacity:0;transform:translateY(40px) scale(.9)}100%{opacity:1;transform:none}}",
-    ".mj-card .big{display:grid;place-items:center;margin:-46px auto 6px;width:64px;height:64px;border-radius:22px;background:#fff;box-shadow:0 12px 30px -10px rgba(16,24,64,.5)}",
-    ".mj-card h3{margin:2px 0 4px;font-size:20px;font-weight:800}.mj-card p{margin:2px 0;opacity:.75}",
-    ".mj-card .nx{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 12px;border-radius:999px;background:#f2f4f9;font-weight:700;font-size:13px}",
-    ".mj-card .x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#f2f4f9;color:#18203a;font:700 16px/1 system-ui;cursor:pointer}",
+    ".mj-card{position:fixed;left:50%;z-index:2147481800;translate:-50% 0;width:min(340px,calc(100vw - 24px));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;",
+    "  padding:10px 10px 10px 10px;border-radius:20px;background:#fff;color:#18203a;text-align:left;box-shadow:0 18px 44px -16px rgba(16,24,64,.55);border:1px solid rgba(20,24,40,.08);",
+    "  font:600 14px/1.3 ui-rounded,system-ui,-apple-system,sans-serif;animation:mjUp .4s cubic-bezier(.34,1.56,.64,1)}",
+    ".mj-card.mj-top{animation-name:mjDown}",
+    "@keyframes mjUp{0%{opacity:0;transform:translateY(30px) scale(.95)}100%{opacity:1;transform:none}}@keyframes mjDown{0%{opacity:0;transform:translateY(-30px) scale(.95)}100%{opacity:1;transform:none}}",
+    ".mj-card .big{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#fff6dc}",
+    ".mj-card h3{margin:0;font-size:15px;font-weight:800}.mj-card p{margin:1px 0 0;opacity:.7;font-size:12.5px}",
+    ".mj-card .nx{grid-column:1/-1;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#f2f4f9;font-weight:700;font-size:12.5px}",
+    ".mj-card .x{width:28px;height:28px;border-radius:50%;border:0;background:#f2f4f9;color:#18203a;font:700 15px/1 system-ui;cursor:pointer;align-self:start}",
     ".mj-hint{position:fixed;z-index:2147480500;pointer-events:none;border-radius:18px;box-shadow:0 0 0 3px var(--mj-acc,#ffb020);animation:mjHint 1.2s ease-in-out infinite}",
     "@keyframes mjHint{0%,100%{box-shadow:0 0 0 3px var(--mj-acc,#ffb020),0 0 0 0 rgba(255,176,32,.5)}50%{box-shadow:0 0 0 3px var(--mj-acc,#ffb020),0 0 0 12px rgba(255,176,32,0)}}",
     ".mj-bub{position:fixed;z-index:2147480600;pointer-events:none;max-width:220px;padding:8px 12px;border-radius:14px;background:#18203a;color:#fff;font:700 13px/1.3 ui-rounded,system-ui,sans-serif;translate:-50% 0;animation:mjPop .3s cubic-bezier(.34,1.56,.64,1)}",
@@ -209,7 +213,10 @@
     if (!running) { running = true; requestAnimationFrame(loop); }
   }
   function float(x, y, text, color){ var f = el("div", "mj-float"); f.textContent = text; f.style.left = x + "px"; f.style.top = y + "px"; if (color) f.style.color = color; d.body.appendChild(f); setTimeout(function(){ f.remove(); }, 1000); }
-  function toast(html){ d.querySelectorAll(".mj-toast").forEach(function(t){ t.remove(); }); var t = el("div", "mj-toast", html); t.setAttribute("role", "status"); d.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2700); }
+  function toast(html){ d.querySelectorAll(".mj-toast").forEach(function(t){ t.remove(); }); var t = el("div", "mj-toast", html); t.setAttribute("role", "status");
+    if (cfg.toastZone === "bottom") { t.style.top = "auto"; t.style.bottom = "calc(env(safe-area-inset-bottom) + " + (cfg.bottomGap || 16) + "px)"; }
+    else if (cfg.topGap) t.style.top = "calc(env(safe-area-inset-top) + " + cfg.topGap + "px)";
+    d.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2700); }
 
   /* ---------- screen shake and hit-stop ---------- */
   function shake(n, px, ms){
@@ -324,14 +331,19 @@
     var left = items.filter(function(it){ return (S.items || []).indexOf(it[0]) < 0; });
     var it = left.length ? left[Math.floor(Math.random()*left.length)] : items[Math.floor(Math.random()*items.length)];
     var isNew = left.length > 0; if (isNew) S.items.push(it[0]); save();
-    var g = el("div", "mj-gift", '<div class="box">' + icon("gift", 84) + "</div>");
+    // giftAt: an app can show the surprise somewhere quieter, e.g. under a game board, as a compact row
+    var at = null; try { at = cfg.giftAt ? cfg.giftAt() : null; } catch(e){}
+    if (!at) at = cfg.giftZone === "top" ? [innerWidth/2, (cfg.topGap || 12) + 8] : [innerWidth/2, innerHeight - (cfg.bottomGap || 16) - 64];
+    var big = at ? 48 : 84, small = at ? 40 : 76;
+    var g = el("div", "mj-gift" + (at ? " mj-row" : ""), '<div class="box">' + icon("gift", big) + "</div>");
+    if (at) { g.style.left = at[0] + "px"; g.style.top = at[1] + "px"; }
     d.body.appendChild(g); sfx("chirp"); buzz(12);
     setTimeout(function(){
       var b = g.querySelector(".box"); b.classList.add("open"); sfx("sparkle"); sfx("coin"); buzz([10, 30, 20]);
       var c = center(g); burst(c[0], c[1], {n: 36, kind:"star", power: 1.3});
       setTimeout(function(){
         b.remove();
-        g.insertAdjacentHTML("beforeend", '<div class="item">' + icon(it[0], 76) + '</div><div class="lbl">' + (isNew ? "Rare find: " : "Another ") + it[1] +
+        g.insertAdjacentHTML("beforeend", '<div class="item">' + icon(it[0], small) + '</div><div class="lbl">' + (isNew ? "Rare find: " : "Another ") + it[1] +
           "<small>" + (isNew ? "Added to your collection (" + S.items.length + " of " + items.length + ")" : "You've found them all!") + "</small></div>");
       }, 200);
     }, 780);
@@ -342,13 +354,17 @@
   /* ---------- end on a high ---------- */
   function high(o){
     o = o || {}; var old = d.querySelector(".mj-card"); if (old) old.remove();
-    var c = el("div", "mj-card",
-      '<button class="x" type="button" aria-label="Close" data-mj-skip>×</button><div class="big">' + icon(o.icon || "trophy", 44) + "</div>" +
-      "<h3>" + (o.title || "Great session!") + "</h3>" + (o.line ? "<p>" + o.line + "</p>" : "") +
-      ((o.next || cfg.teaser) ? '<div class="nx">' + icon("rocket", 18) + "<span>" + (o.next || cfg.teaser) + "</span></div>" : ""));
+    // a compact strip at the top or bottom edge (cardZone), never in the middle of the play area
+    var top = cfg.cardZone === "top";
+    var c = el("div", "mj-card" + (top ? " mj-top" : ""),
+      '<div class="big">' + icon(o.icon || "trophy", 32) + "</div><div><h3>" + (o.title || "Great session!") + "</h3>" + (o.line ? "<p>" + o.line + "</p>" : "") + "</div>" +
+      '<button class="x" type="button" aria-label="Close" data-mj-skip>×</button>' +
+      ((o.next || cfg.teaser) ? '<div class="nx">' + icon("rocket", 16) + "<span>" + (o.next || cfg.teaser) + "</span></div>" : ""));
+    if (top) c.style.top = "calc(env(safe-area-inset-top) + " + (cfg.topGap || 12) + "px)";
+    else c.style.bottom = "calc(env(safe-area-inset-bottom) + " + (cfg.bottomGap || 16) + "px)";
     c.setAttribute("role", "status"); d.body.appendChild(c);
     if (!o.quiet) { sfx("win"); confetti(); buzz([12, 40, 24]); }
-    var close = function(){ c.style.transition = "opacity .25s, transform .25s"; c.style.opacity = "0"; c.style.transform = "translateY(20px)"; setTimeout(function(){ c.remove(); }, 260); };
+    var close = function(){ c.style.transition = "opacity .25s, transform .25s"; c.style.opacity = "0"; c.style.transform = top ? "translateY(-16px)" : "translateY(16px)"; setTimeout(function(){ c.remove(); }, 260); };
     c.querySelector(".x").onclick = close; setTimeout(close, o.ms || 6500);
     return c;
   }

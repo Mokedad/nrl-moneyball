@@ -165,7 +165,13 @@ async function route(request, env, ctx, cors) {
     if (path === "/breakevens") return kvJson(await env.STATUS.get("be:data"), cors);
     if (path === "/points") return kvJson(await env.STATUS.get("zt:points"), cors);
     if (path === "/supercoach") return supercoachResponse(new URL(request.url).searchParams.get("year"), env, cors);
-    if (path === "/feedback") return kvJson(await env.STATUS.get("fb:log"), cors);
+    // People's questions are in this log, so it is not public: it needs the FEEDBACK_KEY secret
+    // as ?key=..., and with no secret set it is closed to everyone.
+    if (path === "/feedback") {
+      const key = new URL(request.url).searchParams.get("key") || "";
+      if (!env.FEEDBACK_KEY || key !== env.FEEDBACK_KEY) return json({ error: "not found" }, 404, cors);
+      return kvJson(await env.STATUS.get("fb:log"), cors);
+    }
     return json({ error: "not found" }, 404, cors);
   }
   if (request.method !== "POST") return json({ error: "POST only" }, 405, cors);

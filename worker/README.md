@@ -19,3 +19,6 @@ One Worker, one file: `ask-worker.js`. It does three things:
 5. Deploy.
 
 Statuses are only changed when Gemini returns a valid status. "out" or "dropped" from a non-NRL host is saved as unconfirmed.
+
+## Feedback log is private (Dec 2026)
+`GET /feedback` now needs `?key=` matching the secret `FEEDBACK_KEY` (`wrangler secret put FEEDBACK_KEY`). Without the secret it answers 404 to everyone, because the log holds people's questions.

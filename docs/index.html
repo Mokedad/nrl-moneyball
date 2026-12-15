@@ -1450,5 +1450,73 @@ return {};})();
   setTimeout(function(){ try{ var T=loadTeam(); prev[st.game]=Object.keys(T.s||{}).filter(function(k){ return T.s[k]; }).length; }catch(e){} },1500);
 })();
 </script>
+
+<!-- MOKE Apps legal page: swipe down from the top edge to open -->
+<style>
+#mkLegalHint{position:fixed;top:5px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(120,120,120,.35);z-index:2147483000;pointer-events:none}
+#mkLegal{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.35);display:flex;align-items:flex-start;justify-content:center}
+#mkLegal[hidden]{display:none}
+#mkLegal .mkl-in{width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#f6f3ec;color:#141414;border-radius:0 0 24px 24px;padding:calc(18px + env(safe-area-inset-top)) 22px 18px;font:15px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;text-align:left;animation:mklIn .28s ease-out;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+@keyframes mklIn{from{transform:translateY(-100%)}to{transform:none}}
+#mkLegal .mkl-grab{width:36px;height:5px;border-radius:3px;background:rgba(0,0,0,.2);margin:0 auto 12px}
+#mkLegal .mkl-brand{margin:0;font-weight:900;letter-spacing:.04em;font-size:13px;text-transform:uppercase}
+#mkLegal h2{margin:2px 0 4px;font-size:22px;line-height:1.2;color:inherit}
+#mkLegal h3{margin:16px 0 4px;font-size:15px;color:inherit}
+#mkLegal p{margin:4px 0;color:inherit}
+#mkLegal ul{margin:4px 0;padding-left:20px}
+#mkLegal li{margin:3px 0}
+#mkLegal .mkl-draft{font-size:13px;opacity:.6}
+#mkLegal .mkl-full{margin-top:12px;font-size:13px;opacity:.7}
+#mkLegal .mkl-close{margin-top:14px;text-align:center;font-size:13px;opacity:.55}
+@media(prefers-color-scheme:dark){#mkLegal .mkl-in{background:#1c1b19;color:#f1ede6}#mkLegal .mkl-grab{background:rgba(255,255,255,.25)}}
+.mkl-agree{font-size:12px;line-height:1.4;opacity:.7;margin:10px auto 0;max-width:320px;text-align:center}
+</style>
+<div id="mkLegal" role="dialog" aria-modal="true" aria-label="About, Terms and Privacy" hidden>
+ <div class="mkl-in" tabindex="-1">
+  <div class="mkl-grab" aria-hidden="true"></div>
+  <p class="mkl-brand">MOKE Apps</p>
+  <h2>Forty20</h2>
+  
+  <h3>About</h3>
+  <p>Forty20 is made by MOKE Apps, a business of Ces-Ron Moke, ABN [ABN].<br>Contact: clupomoke@gmail.com</p>
+  <h3>Terms of use</h3>
+  <p>By using Forty20 you agree to these terms and our Privacy Policy.</p>
+  <ul><li>Use the app for your own personal use. Don&#x27;t copy, resell or misuse it.</li><li>Forty20 is an independent fan tool. It is not connected to, or approved by, the NRL, NRL Fantasy or SuperCoach, and those names belong to their owners.</li><li>Prices, scores and tips are our own estimates and can be wrong. Check the official game before you make a trade. Forty20 is not betting advice.</li><li>Ask&#x27;s answers are written by AI and can be wrong.</li><li>Our goods and services come with guarantees that cannot be excluded under the Australian Consumer Law. Nothing here takes those rights away.</li><li>These terms are governed by the law of New South Wales, Australia.</li></ul>
+  <h3>Privacy Policy</h3>
+  <ul><li>Your team, watchlist and settings are saved on this device only. There are no accounts.</li><li>When you use Ask, your question and your team (squad, cash and trades, no name) go through our Cloudflare server to Google Gemini for the answer. Google may process it in the United States.</li><li>If you tap thumbs up or down on an answer, we keep your question, the answer and your rating, without your name, and only the last 300.</li><li>No ads, no trackers and no analytics.</li><li>We never sell your information or use it for advertising.</li><li>Clear it any time by deleting the app, or ask us at clupomoke@gmail.com to delete anything shared.</li></ul>
+  <p>Questions or complaints: clupomoke@gmail.com. You can also contact the Office of the Australian Information Commissioner.</p>
+  <p class="mkl-full">Full Terms and Privacy Policy: www.forty20.au/privacy.html</p>
+  <p class="mkl-close">Swipe sideways or up to close</p>
+ </div>
+</div>
+<script>
+(() => {
+  const L = document.getElementById("mkLegal"), box = L && L.querySelector(".mkl-in"); if (!L) return;
+  const hint = document.createElement("div"); hint.id = "mkLegalHint"; hint.setAttribute("aria-hidden", "true"); document.body.appendChild(hint);
+  let last = null;
+  let eat = 0, mouse = false;
+  addEventListener("click", e => { if (Date.now() < eat) { e.stopPropagation(); e.preventDefault(); } }, true);
+  const open = () => { if (!L.hidden) return; if (mouse) eat = Date.now() + 400; last = document.activeElement; L.hidden = false; hint.hidden = true; box.scrollTop = 0; box.focus({ preventScroll: true }); };
+  const close = () => { if (L.hidden) return; if (mouse) eat = Date.now() + 400; L.hidden = true; hint.hidden = false; if (last && last.focus) try { last.focus({ preventScroll: true }); } catch (e) {} };
+  window.mkLegalOpen = open; window.mkLegalClose = close;
+  let s = null;
+  const start = (x, y) => { s = { x, y, open: !L.hidden, edge: L.hidden && y < 44, bottom: !L.hidden && box.getBoundingClientRect().bottom - y < 90, done: false }; };
+  const move = (x, y) => {
+    if (!s || s.done) return; const dx = x - s.x, dy = y - s.y;
+    if (s.edge && dy > 60 && Math.abs(dx) < 60) { s.done = true; open(); }
+    else if (s.open && Math.abs(dx) > 70 && Math.abs(dy) < 50) { s.done = true; close(); }
+    else if (s.open && (s.bottom || box.scrollTop + box.clientHeight >= box.scrollHeight - 2) && dy < -70 && Math.abs(dx) < 60) { s.done = true; close(); }
+  };
+  addEventListener("touchstart", e => { const t = e.touches[0]; if (e.touches.length === 1) start(t.clientX, t.clientY); else s = null; }, { passive: true, capture: true });
+  addEventListener("touchmove", e => { const t = e.touches[0]; move(t.clientX, t.clientY); }, { passive: true, capture: true });
+  addEventListener("touchend", () => { s = null; }, { passive: true, capture: true });
+  addEventListener("mousedown", e => { if (e.button) return; mouse = true; start(e.clientX, e.clientY); }, true);
+  addEventListener("mousemove", e => { if (mouse) move(e.clientX, e.clientY); }, true);
+  addEventListener("mouseup", () => { mouse = false; s = null; }, true);
+  L.addEventListener("click", e => { if (e.target === L) close(); });
+  ["touchstart", "touchmove", "touchend", "mousedown", "mouseup", "click", "pointerdown", "pointerup", "wheel"].forEach(t => L.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  addEventListener("keydown", e => { if (e.key === "Escape" && !L.hidden) { e.stopPropagation(); close(); } }, true);
+})();
+</script>
 </body>
 </html>

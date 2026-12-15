@@ -726,7 +726,7 @@ function byePlay(T,r){const ps=slots().map((x)=>byId(T.s[x.id])).filter(Boolean)
 function loadTeam(){let T;try{T=JSON.parse(localStorage.getItem("mb-team-"+st.game)||"null");}catch(e){}T=T||{s:{},c:null,v:null,cap:"",trades:[]};
 // SuperCoach bench went from 4 open slots to 12 position-locked ones: drop the old bench picks once
 if(st.game==="supercoach"&&!T.v2){for(const k2 of Object.keys(T.s))if(k2.indexOf("BEN")===0)delete T.s[k2];T.v2=1;}return T;}
-function saveTeam(T){try{localStorage.setItem("mb-team-"+st.game,JSON.stringify(T));}catch(e){}}
+function saveTeam(T){window.FJ&&FJ.team(T);try{localStorage.setItem("mb-team-"+st.game,JSON.stringify(T));}catch(e){}}
 const byId=(id)=>DATA.find((p)=>p.player_id===id);
 const MAGIC=12327; // fitted from 2026 prices vs averages (engine CONFIG)
 const est27=(p)=>p.matches>=3?Math.round(MAGIC*p.avg_score/1000)*1000:null;
@@ -1423,6 +1423,32 @@ var _render=render,lastShown="";render=function(){_render.apply(this,arguments);
 MokeKit.shrink();
 return {};})();
 
+</script>
+<script src="moke-juice.js"></script>
+<script>/* Game feel for Forty20 (moke-juice.js): picks climb in pitch toward a full squad */
+(function(){
+  var J=window.MokeJuice; if(!J) return;
+  J.init({app:'forty20', accent:'#F5B700', pill:{slot:function(){ return document.querySelector('[data-gmenu]'); }}, goal:3, goalWord:'picks',
+    teaser:'Tomorrow: fresh form and price moves in the Engine.',
+    items:[['rugby','Golden ball'],['trophy','Premiership cup'],['medal','Dally M medal'],['crown','Captain crown'],['bolt','Breakaway bolt'],['diamond','Bargain gem'],['eagle','Eagle'],['dragon','Rare dragon']]});
+  var lastXY=[innerWidth/2,innerHeight/2], prev={}, R=null;
+  document.addEventListener('pointerup',function(e){ lastXY=[e.clientX,e.clientY]; },true);
+  // filling the squad builds up: every pick pops a step higher, the last spot plays the level change
+  window.FJ={team:function(T){
+    try{
+      var total=slots().length, n=Object.keys(T.s||{}).filter(function(k){ return T.s[k]; }).length, key=st.game;
+      if(prev[key]==null){ prev[key]=n; return; }
+      var was=prev[key]; prev[key]=n; if(n<=was) return;
+      if(!R||R.n!==total) R=J.riser(total);
+      R.to(Math.max(0,n-1)); var x=lastXY[0], y=lastXY[1];
+      if(n>=total){ R.level(x,y); J.hitstop(80); setTimeout(function(){ J.high({title:'Squad complete!', icon:'rugby', line:'All '+total+' spots filled. Your team is ready.', next:'Next: compare captains before round 1'}); },400); }
+      else { R.hit(x,y); J.float(x,y-30,n+' of '+total,'#F5B700'); J.combo(x,y); }
+      J.done(1,x,y); J.surprise(x,y);
+    }catch(e){}
+  }};
+  // load the current team count without a sound
+  setTimeout(function(){ try{ var T=loadTeam(); prev[st.game]=Object.keys(T.s||{}).filter(function(k){ return T.s[k]; }).length; }catch(e){} },1500);
+})();
 </script>
 </body>
 </html>

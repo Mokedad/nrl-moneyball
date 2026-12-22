@@ -1135,7 +1135,11 @@ async function runSupercoach(now, env) {
       res = await fetchScRound(year, String(rd).padStart(2, "0"));
     }
     if (res.error) { report[year] = res.error; await env.STATUS.put("sc:log", JSON.stringify({ at: nowMs, year, rd, error: res.error })); continue; }
-    if (res.missing || !res.rows.length) { report[year] = "nothing new"; continue; }
+    if (res.missing || !res.rows.length) {
+      // Before round 1 the site lists each player once (Rd "Totals") with his starting price.
+      report[year] = year === seasonNow && state.lastRd === 0 ? await runScPreseason(year, seasonPast, env) : "nothing new";
+      continue;
+    }
 
     const compact = compactScRows(res.rows);
     const hash = await sha256(JSON.stringify(compact));
@@ -1150,6 +1154,74 @@ async function runSupercoach(now, env) {
     report[year] = `round ${rd}: ${compact.length} rows`;
   }
   return { ran: true, report };
+}
+
+// ---- Preseason starting prices (before round 1 of the new season) ----
+// The new season's table first holds one "Totals" row per player: club, positions and starting price, no games.
+// Until round 1 is played, /supercoach serves last season's scores with the new starting prices on top, so the
+// app's SuperCoach mode shows the new prices straight away. "year" stays the scores' season (old app versions
+// compare it with the Fantasy season); "priceYear" says whose prices they are. Round 1 replaces this summary.
+async function fetchScPreseason(year) {
+  const filters = JSON.stringify({ groupOp: "AND", rules: [{ field: "Rd", op: "eq", data: "Totals" }] });
+  const url = `${SC_SITE}?year=${year}&grid_id=list1&rows=1000&jqgrid_page=1&sidx=Name&sord=asc&_search=true&filters=${encodeURIComponent(filters)}`;
+  try {
+    const r = await fetch(url, { headers: { "user-agent": SC_UA, accept: "application/json" }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) return { error: `http ${r.status}` };
+    const text = await r.text();
+    if (text[0] !== "{") return { missing: true };
+    const data = JSON.parse(text);
+    return { rows: Array.isArray(data.rows) ? data.rows : [] };
+  } catch (e) {
+    return { error: String(e && e.message || e) };
+  }
+}
+
+// Compact preseason row: [name, team, pos1, pos2, startPrice]. Rows without a price are left out.
+function compactScPreseason(rows) {
+  return rows
+    .filter((r) => r && r.Name2 && String(r.Rd || "") === "Totals" && (Number(r.StartPrice) || Number(r.Price)) > 0)
+    .map((r) => [scName(r.Name2), String(r.Team || ""), String(r.Posn1 || ""), String(r.Posn2 || ""), Number(r.StartPrice) || Number(r.Price) || 0]);
+}
+
+// Last season's per-player numbers (history, averages) with the new season's club, positions and starting price.
+// Players new to SuperCoach have g: 0 and no history. Players with no new price are dropped (not in the new game).
+function buildScPreseasonSummary(priceYear, past, compact) {
+  const pastPlayers = (past && past.players) || {};
+  const players = {};
+  for (const [name, team, pos1, pos2, price] of compact) {
+    const old = pastPlayers[name];
+    const base = old
+      ? JSON.parse(JSON.stringify(old))
+      : { h: [], g: 0, avg: 0, a3: 0, m3: 0, am: 0, f5: 0, base: 0, fav: 0, f3: 0, ppm: 0 };
+    players[name] = Object.assign(base, { team, pos: [pos1, pos2].filter(Boolean), price, be: 0, spc: 0, isNew: !old });
+  }
+  return {
+    year: Number((past && past.year) || Number(priceYear) - 1),
+    priceYear: Number(priceYear),
+    preseason: true,
+    lastRd: Number((past && past.lastRd) || 0),
+    updated: new Date().toISOString(),
+    credit: SC_CREDIT,
+    source: `${SC_SITE}?year=${priceYear}`,
+    players,
+  };
+}
+
+async function runScPreseason(year, pastYear, env) {
+  const res = await fetchScPreseason(year);
+  if (res.error) { await env.STATUS.put("sc:log", JSON.stringify({ at: Date.now(), year, rd: "pre", error: res.error })); return `preseason ${res.error}`; }
+  if (res.missing || !res.rows.length) return "nothing new";
+  const compact = compactScPreseason(res.rows);
+  if (!compact.length) return "nothing new";
+  const hashKey = `sc:${year}:pre:hash`;
+  const hash = await sha256(JSON.stringify(compact));
+  if (hash === (await env.STATUS.get(hashKey)) && (await env.STATUS.get(`sc:${year}:summary`))) return `preseason prices unchanged (${compact.length})`;
+  const past = await env.STATUS.get(`sc:${pastYear}:summary`, "json");
+  const summary = buildScPreseasonSummary(year, past, compact);
+  await env.STATUS.put(`sc:${year}:pre`, JSON.stringify(compact));
+  await env.STATUS.put(`sc:${year}:summary`, JSON.stringify(summary));
+  await env.STATUS.put(hashKey, hash);
+  return `preseason prices: ${compact.length} players`;
 }
 
 // Per player: season numbers in the app's own field names, plus round history [rd, score, mins, base, 1, fantasyEst].

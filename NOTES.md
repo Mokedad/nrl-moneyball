@@ -70,3 +70,10 @@
 - Once a cap is set and pushed, each saved team is checked once (`T.season`): cap applied, trades reset, notice shown.
 - Over the cap: "Fix it for me" removes the fewest players needed (one player who clears the gap if possible, worst $/point first), with Undo. "I'll do it myself" leaves a red banner with a Fix it button until under.
 - Fantasy prices come from players.json (manual). SuperCoach check waits until the Worker's SuperCoach data is loaded.
+
+## SuperCoach 2027 starting prices (22 Dec 2026)
+- nrlsupercoachstats.com now has the 2027 table: 468 players, each one row with Rd "Totals", Price/StartPrice, club and positions, no games yet.
+- The Worker only read rounds 01-27, so it missed these. New `runScPreseason` (inside `runSupercoach`, minute 30): while the new season has no round 1, it reads the "Totals" rows and writes `sc:2027:summary` = 2026 scores and history + 2027 club, positions and starting price (`preseason: true`, `priceYear: 2027`, `year` stays 2026 so the app's Fantasy history is untouched). KV `sc:2027:pre` (rows) and `sc:2027:pre:hash`. Players not in the 2027 game are dropped; players new to SuperCoach have `g: 0`, `isNew: true`. Round 1 replaces the summary as before.
+- App: SuperCoach note and Engine banner say "2027 prices, 2026 scores" in preseason; players with no 2026 SuperCoach games use their 2027 price (`sc_new`) instead of the Fantasy price.
+- Test: `node worker/tests/supercoach-preseason.test.mjs`.
+- Still not hand-copied: prices come from the source, as before.

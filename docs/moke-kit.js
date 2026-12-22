@@ -3,6 +3,8 @@
         MokeKit.reveal(selectorOrNodes, kind)   MokeKit.count(el)   MokeKit.shrink(el)
         MokeKit.busy(btn) / MokeKit.done(btn) / MokeKit.shake(el) / MokeKit.pop(el) / MokeKit.toast(text)
         MokeKit.menu(anchor, {title, sub, items:[{icon,label,on,checked,danger,sep}]})
+        MokeKit.music(fn)  starts an app's music by itself after the intro (and again on the first touch if the browser held the sound back)
+        window.mkMuted = () => true  tells the kit this person turned sound off, so the star stays quiet
         MokeKit.loading(title, sub) -> {done()}   MokeKit.hold(el, ms, cb)   MokeKit.slide(el, cb) */
 (function(){
   if (window.MokeKit) return;
@@ -12,6 +14,44 @@
   var INTRO_MS = 3100, FADE_MS = 750, MAX_WAIT = 7000;
 
   function el(tag, attrs, html){ var n = d.createElement(tag); for (var k in attrs||{}) n.setAttribute(k, attrs[k]); if (html != null) n.innerHTML = html; return n; }
+
+  /* ---------- Sound (22 Dec 2026): the star's shing, and music that starts by itself ---------- */
+  var RAC = window.AudioContext || window.webkitAudioContext, ctxs = [], kc = null, woke = false, waiting = [];
+  // every sound engine the app opens is remembered, so the very first touch anywhere can wake it (phones hold sound back until then)
+  if (RAC && !RAC.mkWrapped) try {
+    var WAC = function(o){ var c = o ? new RAC(o) : new RAC(); ctxs.push(c); return c; };
+    WAC.prototype = RAC.prototype; WAC.mkWrapped = true; window.AudioContext = window.webkitAudioContext = WAC;
+  } catch(e){}
+  function wake(){
+    ctxs.forEach(function(c){ if (c.state === "suspended" && !c.mkRan) try { var p = c.resume(); p && p.catch && p.catch(function(){}); } catch(e){} if (c.state === "running") c.mkRan = true; });
+    if (woke) return; woke = true;
+    var w = waiting; waiting = []; w.forEach(function(f){ try { f(); } catch(e){} });
+    setTimeout(function(){ if (!ctxs.length || ctxs.every(function(c){ return c.state !== "suspended"; })) GEST.forEach(function(t){ window.removeEventListener(t, wake, true); }); else woke = false; }, 600);
+  }
+  var GEST = ["touchend", "pointerup", "click", "keydown"];
+  GEST.forEach(function(t){ window.addEventListener(t, wake, true); });
+  function music(fn){
+    var go = function(){ try { fn(); } catch(e){} };
+    if (d.getElementById("mk-intro") || (introState && !introState.over)) window.addEventListener("mk-intro-done", go, {once:true}); else setTimeout(go, 0);
+    waiting.push(function(){ if (!d.getElementById("mk-intro")) go(); });
+  }
+  // an original little bell: a breath of air, then glassy notes that ring and shimmer away
+  function shingOn(c, out, t){
+    var hp = c.createBiquadFilter(), m = c.createGain(), dl = c.createDelay(.5), fb = c.createGain(); hp.type = "highpass"; hp.frequency.value = 1100; m.gain.value = .3;
+    dl.delayTime.value = .13; fb.gain.value = .3; hp.connect(m); m.connect(out); m.connect(dl); dl.connect(fb); fb.connect(dl); fb.connect(out);
+    var n = c.createBufferSource(), len = Math.floor(c.sampleRate * .3), b = c.createBuffer(1, len, c.sampleRate), a = b.getChannelData(0); for (var i = 0; i < len; i++) a[i] = Math.random() * 2 - 1;
+    var bp = c.createBiquadFilter(), ng = c.createGain(); bp.type = "bandpass"; bp.Q.value = 1.4; bp.frequency.setValueAtTime(3200, t); bp.frequency.exponentialRampToValueAtTime(11000, t + .16);
+    ng.gain.setValueAtTime(.0001, t); ng.gain.exponentialRampToValueAtTime(.5, t + .11); ng.gain.exponentialRampToValueAtTime(.0001, t + .28); n.buffer = b; n.connect(bp); bp.connect(ng); ng.connect(hp); n.start(t);
+    [[2349,.5,1.5,0],[2355,.32,1.4,0],[3523,.34,1.2,0],[4722,.26,.95,0],[6437,.16,.6,0],[8830,.09,.4,0],[4699,.16,.9,.09],[7040,.1,.7,.17]].forEach(function(q){
+      var o = c.createOscillator(), g = c.createGain(), s = t + .1 + q[3]; o.type = "sine"; o.frequency.value = q[0];
+      g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(q[1], s + .006); g.gain.exponentialRampToValueAtTime(.0001, s + q[2]); o.connect(g); g.connect(hp); o.start(s); o.stop(s + q[2] + .05); });
+  }
+  function shing(){
+    if (!RAC || (window.mkMuted && window.mkMuted())) return;
+    try { kc = kc || new (window.AudioContext || RAC)(); var play = function(){ shingOn(kc, kc.destination, kc.currentTime + .01); };
+      if (kc.state === "running") play();
+      else { var late = Date.now(), p = kc.resume(); if (p && p.then) p.then(function(){ if (Date.now() - late < 500) play(); }).catch(function(){}); } } catch(e){}
+  }
 
   /* ---------- Intro ---------- */
   var introState = null;
@@ -40,7 +80,8 @@
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.add("go");
       var mv = root.querySelector(".mk-move"), sg = root.querySelector(".mk-sg");
       if (mv && mv.beginElement) setTimeout(function(){ try { mv.beginElement(); } catch(e){ sg.setAttribute("transform", "translate(318 34)"); } }, 1400);
-      else if (sg) sg.setAttribute("transform", "translate(318 34)"); }); });
+      else if (sg) sg.setAttribute("transform", "translate(318 34)");
+      if (!opts.quiet) setTimeout(shing, 2400); }); });
 
     var ready = opts.ready;
     var readyP = typeof ready === "function" ? new Promise(ready) : (ready && ready.then ? ready : new Promise(function(r){ if (d.readyState === "complete") r(); else window.addEventListener("load", r); }));
@@ -50,8 +91,8 @@
       setTimeout(function(){
         root.classList.add("out");
         // the app behind settles in as the intro fades, so it reads as one move (Web Animations: leaves the app's own CSS animations alone)
-        if (!RM && d.body && d.body.animate) Array.prototype.forEach.call((opts.into || d.body).children, function(c){ if (c !== root && c.tagName !== "SCRIPT" && c.tagName !== "STYLE") try { c.animate([{opacity:0, transform:"scale(.985)"},{opacity:1, transform:"none"}], {duration:FADE_MS + 50, easing:"cubic-bezier(.2,.8,.2,1)"}); } catch(e){} });
-        setTimeout(function(){ root.remove(); resolveFn(); try { window.dispatchEvent(new Event("mk-intro-done")); } catch(e){} }, FADE_MS + 60);
+        if (!RM && d.body && d.body.animate) Array.prototype.forEach.call((opts.into || d.body).children, function(c){ if (c !== root && c.tagName !== "SCRIPT" && c.tagName !== "STYLE") try { var cs2 = getComputedStyle(c); if (cs2.display === "none" || cs2.visibility === "hidden" || +cs2.opacity < 1 || c.hasAttribute("inert")) return; /* closed sheets stay closed: no flash as the intro fades */ c.animate([{opacity:0, transform:"scale(.985)"},{opacity:1, transform: cs2.transform === "none" ? "none" : cs2.transform}], {duration:FADE_MS + 50, easing:"cubic-bezier(.2,.8,.2,1)"}); } catch(e){} });
+        setTimeout(function(){ root.remove(); introState && (introState.over = true); resolveFn(); try { window.dispatchEvent(new Event("mk-intro-done")); } catch(e){} }, FADE_MS + 60);
       }, wait);
     });
     return p;
@@ -146,7 +187,7 @@
 
   function replayIntro(opts){ if (introState && d.getElementById("mk-intro")) return introState.promise; introState = null; return intro(opts); }
 
-  window.MokeKit = { intro:intro, replayIntro:replayIntro, reveal:reveal, count:count, shrink:shrink, busy:busy, done:done, shake:shake, pop:pop, toast:toast, hold:hold, slide:slide, menu:menu, closeMenu:closeMenu, loading:loading };
+  window.MokeKit = { intro:intro, replayIntro:replayIntro, reveal:reveal, count:count, shrink:shrink, busy:busy, done:done, shake:shake, pop:pop, toast:toast, hold:hold, slide:slide, menu:menu, closeMenu:closeMenu, loading:loading, music:music, shing:shing, shingOn:shingOn };
   d.documentElement.classList.add("mk-polish");
   if (d.documentElement.getAttribute("data-mk-intro") !== "manual" && d.documentElement.getAttribute("data-mk-intro") !== "off"){
     if (d.body) intro(); else d.addEventListener("DOMContentLoaded", function(){ intro(); });

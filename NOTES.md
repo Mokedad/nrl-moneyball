@@ -77,3 +77,13 @@
 - App: SuperCoach note and Engine banner say "2027 prices, 2026 scores" in preseason; players with no 2026 SuperCoach games use their 2027 price (`sc_new`) instead of the Fantasy price.
 - Test: `node worker/tests/supercoach-preseason.test.mjs`.
 - Still not hand-copied: prices come from the source, as before.
+
+## App rebuild: closer to the real fantasy apps (22 Dec 2026)
+- docs/index.html is rewritten (still one file, no build step). Same four screens, menu and swipe order; every screen is laid out to fit the phone upright and sideways (`fitField` sizes the field).
+- SuperCoach mode now uses SuperCoach's own positions, prices, scores, notes and signals. A player with no SuperCoach line shows dashes, never Fantasy numbers (`toSC`). Feed order: Worker, then the last feed this phone saw (`mb-sc-feed`), then `docs/supercoach.json` if one is there (not in the repo on purpose: prices come from the source), else dashes and a Try again button. Names are matched in `scLink` (`SC_ALIAS`); B. Burns, B. Smith, S. Fainu, M. Feagai and S. Su'a have no SuperCoach numbers because the feed line mixes two people or isn't there.
+- Opponents: `matchups.json` has `dates2027` (round dates) and `conceded` (points each club gave up to each position in 2026 against normal), both written by engine/build_app_json.py.
+- Estimated scores (`est`): (games x average + 2 x position mean) / (games + 2) + 0.44 x conceded (x 1.35 in SuperCoach). On 2026 Fantasy it misses by about 12 points a player a game. Always labelled as an estimate; "How it works" is on the EST tile.
+- Drafts: several teams per game. `mb-teams-<game>` is the list, `mb-team-<game>` stays Draft 1 (old saves open), others are `mb-team-<game>-<id>`. A backup link opens as its own draft.
+- Ask: ten tiles answered on the phone from the app's own numbers (`ANS`), typed questions go to the Worker as before. If the Worker can't be reached, `local()` answers comparisons, one player and lists. The app sends five-eighth as "5-8" because the Worker splits positions on "/". No Worker change needed.
+- Once a season: set `ROUND_NOW`, `SEASON` caps and `FAN_YEAR`.
+- Streak pill and daily goal removed; only the pick sounds and the squad-complete card stay.

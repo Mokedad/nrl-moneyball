@@ -13,7 +13,7 @@
      flat:false,                  // flat gold icons (BadgeFit / PCT look) instead of glossy MOKE icons
      tapSel:"",                   // extra selectors that should bounce on tap
      tapSkip:"",                  // selectors that must never bounce (game boards, canvases)
-     cardZone:"bottom", toastZone:"top", giftZone:"bottom", topGap:12, bottomGap:16, giftAt:()=>[x,y]
+     cardZone:"bottom", toastZone:"top", giftZone:"bottom", topGap:12, bottomGap:16, giftAt:()=>[x,y], edgeX:()=>x
                                   // where rewards sit: always an edge strip (or a spot the app gives), never the middle
    })
    MokeJuice.done(k, x, y)        // one step of the daily goal (fills the ring, celebrates at the goal)
@@ -82,7 +82,7 @@
     ".mj-pill.mj-dark{background:rgba(16,22,42,.62);color:#fff;border-color:rgba(255,255,255,.14)}",
     ".mj-pill.mj-hide{opacity:0;translate:0 -8px;pointer-events:none}",
     ".mj-pill.mj-in{position:absolute}.mj-pill.mj-slot{position:relative;z-index:1;margin:0 6px;box-shadow:0 4px 14px -8px rgba(16,24,64,.45)}",
-    ".mj-ring{position:relative;width:28px;height:28px;flex:none}.mj-ring svg{width:28px;height:28px;rotate:-90deg}",
+    ".mj-ring{position:relative;width:28px;height:28px;flex:none}.mj-ring>svg{width:28px;height:28px;rotate:-90deg}",
     ".mj-ring circle{fill:none;stroke-width:3.4}.mj-ring .bg{stroke:rgba(120,130,160,.25)}.mj-ring .fg{stroke:var(--mj-acc,#ffb020);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.34,1.56,.64,1)}",
     ".mj-ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 10.5px/1 system-ui,sans-serif}",
     ".mj-pill .mj-st{display:flex;align-items:center;gap:2px}",
@@ -213,7 +213,9 @@
     if (!running) { running = true; requestAnimationFrame(loop); }
   }
   function float(x, y, text, color){ var f = el("div", "mj-float"); f.textContent = text; f.style.left = x + "px"; f.style.top = y + "px"; if (color) f.style.color = color; d.body.appendChild(f); setTimeout(function(){ f.remove(); }, 1000); }
+  function edgeX(){ try { return cfg.edgeX ? cfg.edgeX() : null; } catch(e){ return null; } }
   function toast(html){ d.querySelectorAll(".mj-toast").forEach(function(t){ t.remove(); }); var t = el("div", "mj-toast", html); t.setAttribute("role", "status");
+    var tx = edgeX(); if (tx != null) t.style.left = tx + "px";
     if (cfg.toastZone === "bottom") { t.style.top = "auto"; t.style.bottom = "calc(env(safe-area-inset-bottom) + " + (cfg.bottomGap || 16) + "px)"; }
     else if (cfg.topGap) t.style.top = "calc(env(safe-area-inset-top) + " + cfg.topGap + "px)";
     d.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2700); }
@@ -314,7 +316,8 @@
     var msg;
     if (cfg.gentle) msg = S.first ? "Hello! Every day you " + (cfg.dayVerb || "play") + " adds a star" : "Welcome back! Day " + (S.played || 1) + " of " + (cfg.dayNoun || "play");
     else if ((S.streak || 1) > 1) msg = "Day " + S.streak + " in a row. Nice!";
-    else msg = S.first ? "Day 1. Come back tomorrow to start a streak" : "Day 1 of a new streak";
+    else if (S.first) return; /* 22 Dec 2026: nothing to nag about on day one */
+    else msg = "Good to see you again";
     toast(icon(cfg.gentle ? "star" : "flame", 22) + "<span>" + msg + "</span>");
     if (pill) { var c = center(pill); setTimeout(function(){ burst(c[0], c[1], {n: 12, kind:"star", power: .8}); }, 200); }
   }
@@ -333,7 +336,7 @@
     var isNew = left.length > 0; if (isNew) S.items.push(it[0]); save();
     // giftAt: an app can show the surprise somewhere quieter, e.g. under a game board, as a compact row
     var at = null; try { at = cfg.giftAt ? cfg.giftAt() : null; } catch(e){}
-    if (!at) at = cfg.giftZone === "top" ? [innerWidth/2, (cfg.topGap || 12) + 8] : [innerWidth/2, innerHeight - (cfg.bottomGap || 16) - 64];
+    if (!at) { var gx = edgeX(); if (gx == null) gx = innerWidth/2; at = cfg.giftZone === "top" ? [gx, (cfg.topGap || 12) + 8] : [gx, innerHeight - (cfg.bottomGap || 16) - 64]; }
     var big = at ? 48 : 84, small = at ? 40 : 76;
     var g = el("div", "mj-gift" + (at ? " mj-row" : ""), '<div class="box">' + icon("gift", big) + "</div>");
     if (at) { g.style.left = at[0] + "px"; g.style.top = at[1] + "px"; }
@@ -360,6 +363,7 @@
       '<div class="big">' + icon(o.icon || "trophy", 32) + "</div><div><h3>" + (o.title || "Great session!") + "</h3>" + (o.line ? "<p>" + o.line + "</p>" : "") + "</div>" +
       '<button class="x" type="button" aria-label="Close" data-mj-skip>×</button>' +
       ((o.next || cfg.teaser) ? '<div class="nx">' + icon("rocket", 16) + "<span>" + (o.next || cfg.teaser) + "</span></div>" : ""));
+    var cxp = edgeX(); if (cxp != null) c.style.left = cxp + "px";
     if (top) c.style.top = "calc(env(safe-area-inset-top) + " + (cfg.topGap || 12) + "px)";
     else c.style.bottom = "calc(env(safe-area-inset-bottom) + " + (cfg.bottomGap || 16) + "px)";
     c.setAttribute("role", "status"); d.body.appendChild(c);
